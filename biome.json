@@ -15,7 +15,8 @@
       "!.claude",
       "!tests/reference",
       "!psmc-*.md",
-      "!agent/skills/**/SKILL.md"
+      "!agent/skills/**/SKILL.md",
+      "!.changeset/*.md"
     ]
   },
   "overrides": [
