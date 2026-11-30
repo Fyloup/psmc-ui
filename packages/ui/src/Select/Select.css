@@ -70,21 +70,34 @@
 }
 
 /* The list surface: as wide as the trigger (--trigger-width is set by React Aria), padding space-2,
-   at most listbox-max-height high, then it scrolls. The Popover surface supplies the colours and border. */
+   at most listbox-max-height high, then the list scrolls. The Popover surface supplies the colours and
+   border. React Aria sets an inline max-height on the popover (the room left in the viewport), which
+   overrides any stylesheet max-height there, so the cap sits on the list: listbox-max-height minus the
+   surface padding and border. The popover is a flex column so the list also shrinks when the
+   viewport leaves less room than the cap. */
 .psmc-ui-select__popover {
+  display: flex;
+  flex-direction: column;
   width: var(--trigger-width);
   min-width: 0;
-  max-height: var(--psmc-ui-listbox-max-height);
   padding: var(--psmc-ui-space-2);
-  overflow: auto;
 }
 
 .psmc-ui-select__list {
   display: flex;
   flex-direction: column;
   gap: var(--psmc-ui-hairline-gap);
+  min-height: 0;
+  max-height: calc(
+    var(--psmc-ui-listbox-max-height) -
+    2 *
+    var(--psmc-ui-space-2) -
+    2 *
+    var(--psmc-ui-border-thin)
+  );
   margin: 0;
   padding: 0;
+  overflow: auto;
   list-style: none;
   outline: none;
 }

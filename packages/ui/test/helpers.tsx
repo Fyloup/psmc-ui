@@ -39,7 +39,9 @@ export async function expectNoAxeViolations(container: Element): Promise<void> {
   expect(results).toHaveNoViolations();
 }
 
-export const pressTab = () => userEvent.tab();
+export function pressTab() {
+  return userEvent.tab();
+}
 
 export const keyboard = {
   tab: () => userEvent.tab(),

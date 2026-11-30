@@ -84,8 +84,14 @@ for (const story of stories) {
           )
           .toBe(true);
       }
+      // Foundations pages are generated documentation up to 4,000px tall, mostly monospace text, where
+      // Chromium's rasterisation wobbles by a few pixels per glyph (118 scattered pixels seen). Their
+      // content is checked by the data tests, so they get a wider margin. Component stories keep the
+      // strict config default (10 pixels).
+      const isFoundations = story.id.startsWith("foundations-");
       await expect(page).toHaveScreenshot(`${story.id}-${theme}.png`, {
         fullPage: true,
+        ...(isFoundations ? { maxDiffPixels: 500 } : {}),
       });
     });
   }

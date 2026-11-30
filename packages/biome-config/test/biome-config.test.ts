@@ -152,7 +152,9 @@ describe("raw native controls (noRestrictedElements and GritQL plugins)", () => 
 });
 
 describe("CSS colours and shadows", () => {
-  const css = (body: string) => ({ "src/a.css": `.a {\n  ${body}\n}\n` });
+  function css(body: string) {
+    return { "src/a.css": `.a {\n  ${body}\n}\n` };
+  }
   it("flags hex colours", () => {
     expectFlagged(css("color: #2462f2;"), "Unexpected hex color");
   });
@@ -212,8 +214,9 @@ describe("repository-only rules do not ship with the shared config", () => {
 
 describe("repository-only rules (biome/repo.biome.json)", () => {
   // The temporary project mirrors packages/ui so that the includes globs match.
-  const repoLint = (path: string, body: string) =>
-    lint({ [path]: body }, [sharedConfig, repoConfig]);
+  function repoLint(path: string, body: string) {
+    return lint({ [path]: body }, [sharedConfig, repoConfig]);
+  }
 
   it("flags a length literal in packages/ui CSS", () => {
     const { status, output } = repoLint(

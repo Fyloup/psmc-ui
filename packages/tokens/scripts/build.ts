@@ -67,11 +67,11 @@ function requireString(value: Json, where: string): string {
 export function parseTokens(json: Json): ParsedTokens {
   if (!isRecord(json)) fail("root must be an object");
   const seen = new Map<string, string>();
-  const claim = (name: string, where: string) => {
+  function claim(name: string, where: string) {
     if (seen.has(name))
       fail(`duplicate token name "${name}" (${seen.get(name)} and ${where})`);
     seen.set(name, where);
-  };
+  }
 
   const colors: ColorEntry[] = [];
   const color = json.color;
@@ -319,8 +319,11 @@ export function emitIndexJs(parsed: ParsedTokens): string {
 }
 
 export function emitIndexDts(parsed: ParsedTokens): string {
-  const unionOf = (names: string[]) =>
-    names.length ? names.map((n) => JSON.stringify(n)).join(" | ") : "never";
+  function unionOf(names: string[]) {
+    return names.length
+      ? names.map((n) => JSON.stringify(n)).join(" | ")
+      : "never";
+  }
   const colorNames = parsed.colors.map((c) => c.name);
   const valueNames = parsed.values.map((v) => v.name);
   const typeNames = parsed.typeStyles.map((s) => s.name);

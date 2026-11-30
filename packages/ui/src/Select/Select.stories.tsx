@@ -64,6 +64,37 @@ export const Open: Story = {
   play: open,
 };
 
+// A long list: 15 options open in a surface capped at listbox-max-height (320px), which scrolls
+// (choice spec, "Long list scrolls").
+const COUNTRIES = [
+  "Austria",
+  "Belgium",
+  "Croatia",
+  "Denmark",
+  "Estonia",
+  "Finland",
+  "France",
+  "Germany",
+  "Greece",
+  "Ireland",
+  "Italy",
+  "Netherlands",
+  "Portugal",
+  "Spain",
+  "Sweden",
+];
+
+export const LongList: Story = {
+  args: {
+    children: COUNTRIES.map((country) => (
+      <SelectItem key={country} id={country.toLowerCase()}>
+        {country}
+      </SelectItem>
+    )),
+  },
+  play: open,
+};
+
 export const Invalid: Story = {
   args: {
     label: "Language",
