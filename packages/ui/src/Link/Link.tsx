@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "@<owner>/psmc-icons";
+import { ArrowUpRight } from "@fyloup/psmc-icons";
 import { type ForwardedRef, forwardRef } from "react";
 import {
   Link as AriaLink,

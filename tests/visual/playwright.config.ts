@@ -21,7 +21,11 @@ export default defineConfig({
   expect: {
     toHaveScreenshot: {
       animations: "disabled",
-      maxDiffPixelRatio: 0.001,
+      // Strict: baselines are rendered only in the pinned Docker image, which is deterministic. A
+      // ratio tolerance (0.1% of 1280x800 is 1,024 pixels) let a missing icon or a text colour change
+      // pass, so no pixel may differ and the per-pixel colour threshold is tight.
+      maxDiffPixels: 0,
+      threshold: 0.05,
     },
   },
   projects: [

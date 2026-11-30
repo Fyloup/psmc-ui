@@ -1,6 +1,6 @@
 // Utilities re-exported unchanged from React Aria (library-conventions spec).
-// PortalProvider is not exported by react-aria-components 1.22.1 or react-aria 3.53.1, so it is not
-// re-exported here (see openspec tasks 4.4 notes).
+// React Aria's UNSAFE_PortalProvider is deliberately not re-exported (owner decision): overlays
+// portal to document.body by default.
 export { FocusRing, FocusScope } from "react-aria";
 export {
   Group,

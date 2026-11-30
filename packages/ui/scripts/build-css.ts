@@ -1,7 +1,7 @@
 // Writes dist/styles.css and dist/<component>.css.
 //
 // styles.css lists its imports in order (src/styles.css). Package imports such as
-// @<owner>/psmc-tokens/tokens.css are resolved through their exports map and inlined, so consumers
+// @fyloup/psmc-tokens/tokens.css are resolved through their exports map and inlined, so consumers
 // import one stylesheet. Each component folder's <Name>.css is inlined into dist/<kebab-name>.css, so
 // a component stylesheet may @import a shared file (for example shared/field/field.css). A file is
 // inlined once per output, so a shared import repeated across the list appears only once.

@@ -1,4 +1,4 @@
-import { Check, ChevronDown } from "@<owner>/psmc-icons";
+import { Check, ChevronDown } from "@fyloup/psmc-icons";
 import { type ForwardedRef, forwardRef, type ReactNode } from "react";
 import {
   Select as AriaSelect,

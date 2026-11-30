@@ -12,49 +12,49 @@
           "level": "error",
           "options": {
             "paths": {
-              "react-aria-components": "Import this from @<owner>/psmc-ui instead. psmc-ui wraps React Aria Components with the PSMC styling and keeps their props and behaviour.",
-              "react-aria": "Import this from @<owner>/psmc-ui instead. psmc-ui wraps React Aria Components with the PSMC styling and keeps their props and behaviour.",
-              "react-stately": "Import this from @<owner>/psmc-ui instead. psmc-ui wraps React Aria Components with the PSMC styling and keeps their props and behaviour.",
-              "lucide-react": "Import icons from @<owner>/psmc-icons (Lucide components with the PSMC stroke), not from another icon library.",
-              "material-symbols": "Import icons from @<owner>/psmc-icons (Lucide components with the PSMC stroke), not from another icon library.",
-              "react-icons": "Import icons from @<owner>/psmc-icons (Lucide components with the PSMC stroke), not from another icon library."
+              "react-aria-components": "Import this from @fyloup/psmc-ui instead. psmc-ui wraps React Aria Components with the PSMC styling and keeps their props and behaviour.",
+              "react-aria": "Import this from @fyloup/psmc-ui instead. psmc-ui wraps React Aria Components with the PSMC styling and keeps their props and behaviour.",
+              "react-stately": "Import this from @fyloup/psmc-ui instead. psmc-ui wraps React Aria Components with the PSMC styling and keeps their props and behaviour.",
+              "lucide-react": "Import icons from @fyloup/psmc-icons (Lucide components with the PSMC stroke), not from another icon library.",
+              "material-symbols": "Import icons from @fyloup/psmc-icons (Lucide components with the PSMC stroke), not from another icon library.",
+              "react-icons": "Import icons from @fyloup/psmc-icons (Lucide components with the PSMC stroke), not from another icon library."
             },
             "patterns": [
               {
                 "group": ["@mui/**"],
-                "message": "Third-party UI kits are not used in PSMC apps. Use the equivalent component from @<owner>/psmc-ui."
+                "message": "Third-party UI kits are not used in PSMC apps. Use the equivalent component from @fyloup/psmc-ui."
               },
               {
                 "group": ["@chakra-ui/**"],
-                "message": "Third-party UI kits are not used in PSMC apps. Use the equivalent component from @<owner>/psmc-ui."
+                "message": "Third-party UI kits are not used in PSMC apps. Use the equivalent component from @fyloup/psmc-ui."
               },
               {
                 "group": ["@radix-ui/**"],
-                "message": "Third-party UI kits are not used in PSMC apps. Use the equivalent component from @<owner>/psmc-ui."
+                "message": "Third-party UI kits are not used in PSMC apps. Use the equivalent component from @fyloup/psmc-ui."
               },
               {
                 "group": ["@headlessui/**"],
-                "message": "Third-party UI kits are not used in PSMC apps. Use the equivalent component from @<owner>/psmc-ui."
+                "message": "Third-party UI kits are not used in PSMC apps. Use the equivalent component from @fyloup/psmc-ui."
               },
               {
                 "group": ["@/components/ui/**"],
-                "message": "shadcn/ui components are not used in PSMC apps. Use @<owner>/psmc-ui."
+                "message": "shadcn/ui components are not used in PSMC apps. Use @fyloup/psmc-ui."
               },
               {
                 "group": ["@material-symbols/**"],
-                "message": "Import icons from @<owner>/psmc-icons (Lucide components with the PSMC stroke), not from another icon library."
+                "message": "Import icons from @fyloup/psmc-icons (Lucide components with the PSMC stroke), not from another icon library."
               },
               {
                 "group": ["@heroicons/**"],
-                "message": "Import icons from @<owner>/psmc-icons (Lucide components with the PSMC stroke), not from another icon library."
+                "message": "Import icons from @fyloup/psmc-icons (Lucide components with the PSMC stroke), not from another icon library."
               },
               {
                 "group": ["@tabler/icons-react"],
-                "message": "Import icons from @<owner>/psmc-icons (Lucide components with the PSMC stroke), not from another icon library."
+                "message": "Import icons from @fyloup/psmc-icons (Lucide components with the PSMC stroke), not from another icon library."
               },
               {
                 "group": ["@phosphor-icons/**"],
-                "message": "Import icons from @<owner>/psmc-icons (Lucide components with the PSMC stroke), not from another icon library."
+                "message": "Import icons from @fyloup/psmc-icons (Lucide components with the PSMC stroke), not from another icon library."
               },
               {
                 "group": [
@@ -62,11 +62,11 @@
                   "react-aria/*",
                   "react-stately/*"
                 ],
-                "message": "Import this from @<owner>/psmc-ui instead. psmc-ui wraps React Aria Components with the PSMC styling and keeps their props and behaviour."
+                "message": "Import this from @fyloup/psmc-ui instead. psmc-ui wraps React Aria Components with the PSMC styling and keeps their props and behaviour."
               },
               {
                 "group": ["lucide-react/**"],
-                "message": "Import icons from @<owner>/psmc-icons (Lucide components with the PSMC stroke), not from another icon library."
+                "message": "Import icons from @fyloup/psmc-icons (Lucide components with the PSMC stroke), not from another icon library."
               }
             ]
           }
@@ -77,9 +77,9 @@
           "level": "error",
           "options": {
             "elements": {
-              "button": "Use Button from @<owner>/psmc-ui instead of a raw <button>.",
-              "dialog": "Use Modal with Dialog from @<owner>/psmc-ui instead of a raw <dialog>.",
-              "select": "Use Select from @<owner>/psmc-ui instead of a raw <select>."
+              "button": "Use Button from @fyloup/psmc-ui instead of a raw <button>.",
+              "dialog": "Use Modal with Dialog from @fyloup/psmc-ui instead of a raw <dialog>.",
+              "select": "Use Select from @fyloup/psmc-ui instead of a raw <select>."
             }
           }
         }

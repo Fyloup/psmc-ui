@@ -1,4 +1,4 @@
-import { ArrowRight } from "@<owner>/psmc-icons";
+import { ArrowRight } from "@fyloup/psmc-icons";
 import {
   type ForwardedRef,
   forwardRef,

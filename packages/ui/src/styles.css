@@ -1,11 +1,11 @@
 /* Single stylesheet for the whole library (inlined into dist/styles.css by scripts/build-css.ts).
    Order matters: fonts first (its @import must stay at the top), then tokens, typography, grid,
    the icon stroke, then each component stylesheet. */
-@import "@<owner>/psmc-tokens/fonts.css";
-@import "@<owner>/psmc-tokens/tokens.css";
-@import "@<owner>/psmc-tokens/typography.css";
-@import "@<owner>/psmc-tokens/grid.css";
-@import "@<owner>/psmc-icons/icons.css";
+@import "@fyloup/psmc-tokens/fonts.css";
+@import "@fyloup/psmc-tokens/tokens.css";
+@import "@fyloup/psmc-tokens/typography.css";
+@import "@fyloup/psmc-tokens/grid.css";
+@import "@fyloup/psmc-icons/icons.css";
 @import "./Separator/Separator.css";
 @import "./SectionLabel/SectionLabel.css";
 @import "./TechTag/TechTag.css";

@@ -1,4 +1,4 @@
-import { Check, Search } from "@<owner>/psmc-icons";
+import { Check, Search } from "@fyloup/psmc-icons";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { userEvent, within } from "storybook/test";
 import { TextArea, TextField } from "./TextField.tsx";

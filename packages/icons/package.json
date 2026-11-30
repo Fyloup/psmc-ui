@@ -1,6 +1,6 @@
 {
-  "name": "@<owner>/psmc-icons",
-  "version": "0.0.0",
+  "name": "@fyloup/psmc-icons",
+  "version": "0.1.0",
   "private": false,
   "type": "module",
   "description": "PSMC icon set: Lucide icons re-exported with the PSMC stroke.",
@@ -32,5 +32,9 @@
   "peerDependencies": {
     "react": "^19.0.0"
   },
-  "devDependencies": {}
+  "devDependencies": {},
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com",
+    "access": "public"
+  }
 }

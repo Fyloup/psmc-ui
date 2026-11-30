@@ -1,12 +1,12 @@
-# @<owner>/psmc-icons
+# @fyloup/psmc-icons
 
 The PSMC icon set. It re-exports [Lucide](https://lucide.dev) (ISC licence) under its Lucide
 names, pinned to one version (`lucide-react` 1.82.0), and ships `icons.css`, which draws every
 icon with the PSMC stroke.
 
 ```tsx
-import { Download, TriangleExclamationPoint } from "@<owner>/psmc-icons";
-import "@<owner>/psmc-icons/icons.css";
+import { Download, TriangleExclamationPoint } from "@fyloup/psmc-icons";
+import "@fyloup/psmc-icons/icons.css";
 
 <Download />                                   {/* decorative, aria-hidden */}
 <TriangleExclamationPoint aria-label="Error" /> {/* labelled, exposed with its name */}

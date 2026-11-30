@@ -1,0 +1,31 @@
+/* App layout only: tokens and psmc-ui- classes. No colours, lengths or shadows are written here. */
+.psmc-ui-example {
+  box-sizing: border-box;
+  display: grid;
+  gap: var(--psmc-ui-space-10);
+  max-width: var(--psmc-ui-form-width);
+  margin-inline: auto;
+  padding: var(--psmc-ui-space-10);
+  min-height: 100dvh;
+  background: var(--psmc-ui-surface);
+  color: var(--psmc-ui-ink);
+}
+
+.psmc-ui-example__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--psmc-ui-space-6);
+}
+
+.psmc-ui-example__section {
+  display: grid;
+  gap: var(--psmc-ui-space-6);
+  justify-items: start;
+}
+
+.psmc-ui-example__section > .psmc-ui-form,
+.psmc-ui-example__section > .psmc-ui-tabs {
+  width: 100%;
+}

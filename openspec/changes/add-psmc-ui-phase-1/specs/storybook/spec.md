@@ -21,11 +21,11 @@ Every story SHALL render on the `psmc-ui-grid-bg` background by default. A story
 - **THEN** it renders on the `surface` colour with the cross grid
 
 ### Requirement: Accessibility addon on every story
-`@storybook/addon-a11y` SHALL run on every story. A story with an axe violation SHALL be reported as failing in the Storybook test run unless the rule is disabled in that story with a written reason.
+`@storybook/addon-a11y` SHALL run on every story and show axe violations in its panel, as information only (`test: "todo"`). Stories SHALL NOT be an accessibility gate: the gate is the axe check in each component's own tests (quality-gates).
 
 #### Scenario: Violation reported
 - **WHEN** a story renders a control without an accessible name
-- **THEN** the a11y panel shows a violation and the Storybook test run fails
+- **THEN** the a11y panel shows the violation, and no build or test fails because of the story
 
 ### Requirement: Stories cover every reference state
 Each Phase 1 component SHALL have stories covering every variant, size and state shown in its `design/psmc/components/<Name>/preview.html` (for example default, hover, focus, disabled, pending, invalid, selected, indeterminate, open). Hover and focus SHALL be produced by real interaction in the story, not by faking state attributes.

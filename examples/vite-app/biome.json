@@ -1,0 +1,7 @@
+{
+  "root": false,
+  "extends": ["@fyloup/psmc-biome-config"],
+  "files": {
+    "includes": ["**", "!**/dist", "!**/node_modules"]
+  }
+}

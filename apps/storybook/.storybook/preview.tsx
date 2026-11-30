@@ -38,7 +38,7 @@ const preview: Preview = {
   decorators: [withTheme, withGrid],
   parameters: {
     layout: "fullscreen",
-    a11y: { test: "error" },
+    a11y: { test: "todo" },
   },
 };
 

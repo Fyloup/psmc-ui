@@ -1,4 +1,4 @@
-import { X } from "@<owner>/psmc-icons";
+import { X } from "@fyloup/psmc-icons";
 import {
   createContext,
   type ForwardedRef,

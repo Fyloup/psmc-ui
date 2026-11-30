@@ -1,4 +1,17 @@
 /* Storybook frame only. Values come from the psmc-ui tokens. */
+
+/* Default page colours, as an app would set them, so story text never falls back to the browser's
+   black or white. Portalled overlays inherit them too. */
+body {
+  color: var(--psmc-ui-ink);
+  background-color: var(--psmc-ui-surface);
+}
+
+/* Running text in ink-muted, like the reference previews' prose. */
+.psmc-ui-story-prose {
+  color: var(--psmc-ui-ink-muted);
+}
+
 .psmc-ui-story-frame {
   box-sizing: border-box;
   min-height: 100vh;

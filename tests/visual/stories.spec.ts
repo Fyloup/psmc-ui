@@ -24,8 +24,10 @@ interface IndexEntry {
 const index = JSON.parse(
   readFileSync(join(STORYBOOK, "index.json"), "utf8"),
 ) as { entries: Record<string, IndexEntry> };
+// Stories tagged visual-skip (the full icon gallery, too tall for one screenshot) run in Storybook's
+// a11y check only.
 const stories = Object.values(index.entries).filter(
-  (entry) => entry.type === "story",
+  (entry) => entry.type === "story" && !entry.tags?.includes("visual-skip"),
 );
 
 for (const story of stories) {

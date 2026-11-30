@@ -4,5 +4,5 @@ or {
   `<$name $attrs />` where { $attrs <: contains `role="dialog"` },
   `<$name $attrs>$_</$name>` where { $attrs <: contains `role="dialog"` }
 } as $el where {
-  register_diagnostic(span=$el, message="Use Modal or Popover with Dialog from @<owner>/psmc-ui instead of a dialog role.")
+  register_diagnostic(span=$el, message="Use Modal or Popover with Dialog from @fyloup/psmc-ui instead of a dialog role.")
 }

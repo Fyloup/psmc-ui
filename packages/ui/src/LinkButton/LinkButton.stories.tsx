@@ -1,4 +1,4 @@
-import { ArrowRight, Download } from "@<owner>/psmc-icons";
+import { ArrowRight, Download } from "@fyloup/psmc-icons";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { userEvent, within } from "storybook/test";
 import { LinkButton } from "./LinkButton.tsx";

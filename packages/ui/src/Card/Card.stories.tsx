@@ -1,4 +1,4 @@
-import { Download } from "@<owner>/psmc-icons";
+import { Download } from "@fyloup/psmc-icons";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Card } from "./Card.tsx";
 

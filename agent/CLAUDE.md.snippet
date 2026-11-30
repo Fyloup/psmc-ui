@@ -1,0 +1,11 @@
+## PSMC UI (psmc-ui)
+- Build all UI with the PSMC design system: components from `@fyloup/psmc-ui`, icons from `@fyloup/psmc-icons`.
+- Before writing UI code, load the `psmc-design-system` skill and follow it.
+- Never import React Aria or other UI kits directly in app code (`react-aria`, `react-aria-components`, `react-stately`, MUI, Chakra, Radix, shadcn).
+- Never hand-build component behaviour such as focus, keyboard handling, overlays or ARIA state.
+- Missing component rule: if no psmc-ui component fits, do not build it in app code. Compose it inside psmc-ui from React Aria Components, propose adding it to psmc-ui, and ask before using a substitute.
+- Props keep their React Aria names: `onPress`, `isDisabled`, `isPending`. Never use `onClick`, `disabled` or `loading`.
+- Use one primary `Button` per view.
+- Colour, spacing and size come from `var(--psmc-ui-*)` tokens. Never add hex colours or shadows.
+- The theme is the `data-theme` attribute on `<html>` (`light` or `dark`), set by the app.
+- Run the Biome config from `@fyloup/psmc-biome-config` and fix what it reports. Never disable its rules.

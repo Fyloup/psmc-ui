@@ -46,7 +46,7 @@ export const InlineActions: Story = {
 export const Reference: Story = {
   parameters: { grid: true },
   render: (args) => (
-    <div className="psmc-ui-story-measure psmc-ui-story-stack psmc-ui-story-tight">
+    <div className="psmc-ui-story-measure psmc-ui-story-stack psmc-ui-story-tight psmc-ui-story-prose">
       <div className="psmc-ui-text-body">
         Design systems and internal tools.
       </div>

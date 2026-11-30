@@ -1,4 +1,4 @@
-import { Search } from "@<owner>/psmc-icons";
+import { Search } from "@fyloup/psmc-icons";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createRef } from "react";

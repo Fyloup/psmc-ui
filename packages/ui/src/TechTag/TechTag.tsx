@@ -7,7 +7,7 @@ import {
 import { joinClasses } from "../shared/classes.ts";
 
 export interface TechTagProps extends HTMLAttributes<HTMLSpanElement> {
-  /** Optional 16px icon before the label. Pass a Lucide icon from @<owner>/psmc-icons. */
+  /** Optional 16px icon before the label. Pass a Lucide icon from @fyloup/psmc-icons. */
   icon?: ReactNode;
   children?: ReactNode;
 }

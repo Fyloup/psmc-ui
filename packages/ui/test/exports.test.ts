@@ -4,6 +4,7 @@ import * as ariaHooks from "react-aria";
 import * as rac from "react-aria-components";
 import { describe, expect, it } from "vitest";
 import * as ui from "../src/index.ts";
+import { componentEntries } from "../vite.config.ts";
 
 describe("utility re-exports (4.4)", () => {
   it("re-exports the React Aria references, not copies", () => {
@@ -39,6 +40,14 @@ describe("utility re-exports (4.4)", () => {
 
   it("does not re-export PortalProvider (overlays portal to document.body)", () => {
     expect("PortalProvider" in ui).toBe(false);
+  });
+
+  it("builds an entry module for every component folder (subpath imports need dist/<Name>/index.js)", () => {
+    const srcDir = join(import.meta.dirname, "..", "src");
+    const folders = readdirSync(srcDir).filter((e) => /^[A-Z]/.test(e));
+    expect(Object.keys(componentEntries(srcDir)).sort()).toEqual(
+      folders.map((folder) => `${folder}/index`).sort(),
+    );
   });
 
   it("maps one entry and one stylesheet per component folder in package.json", () => {

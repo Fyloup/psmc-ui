@@ -1,6 +1,6 @@
 # Reference parity
 
-Each entry compares a component's `Reference` story (light and dark baselines in `tests/visual/stories.spec.ts-snapshots/`) with its reference capture `tests/reference/<Name>-<theme>.png`, which renders `design/psmc/components/<Name>/preview.html` with the reference `bundle.css` and `tokens.css` (design.md D13). Entries exist for the components of task group 5. Other Phase 1 components get their entry in their own group.
+Each entry compares a component's `Reference` story (light and dark baselines in `tests/visual/stories.spec.ts-snapshots/`) with its reference capture `tests/reference/<Name>-<theme>.png`, which renders `design/psmc/components/<Name>/preview.html` with the reference `bundle.css` and `tokens.css` (design.md D13). Every Phase 1 component folder in `packages/ui/src` has an entry, and `packages/ui/test/parity.test.ts` fails when one is missing. Both themes were compared by eye in the task group 13 review (13.4), with the Docker baselines and the reference captures side by side. The Fieldset and LinkButton entries explain why they have no capture.
 
 ## Accepted for every component
 
@@ -36,6 +36,8 @@ Compared in light and dark. The uppercase, letter-spacing, 22px size and `ink-su
 ## Separator
 
 Compared in light and dark. The horizontal rule and the 24px vertical rules between inline actions sit at the same positions as in the reference (rule at 66px, row at 83px from the top of the frame). The vertical rules inside the reference row are inside a React Aria `Toolbar`, which gives the 24px height (the toolbar rule in `Separator.css`).
+
+The text colour deviation found in the 13.4 review is resolved: the `Reference` story sets its prose and labels in `ink-muted`, like the preview.
 
 ## Tooltip
 

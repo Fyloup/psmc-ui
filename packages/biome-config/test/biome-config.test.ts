@@ -53,8 +53,8 @@ function expectClean(files: Record<string, string>) {
   expect(status, output).toBe(0);
 }
 
-const PSMC_IMPORT = "Import this from @<owner>/psmc-ui instead.";
-const ICON_IMPORT = "Import icons from @<owner>/psmc-icons";
+const PSMC_IMPORT = "Import this from @fyloup/psmc-ui instead.";
+const ICON_IMPORT = "Import icons from @fyloup/psmc-icons";
 const KIT_IMPORT = "Third-party UI kits are not used in PSMC apps.";
 
 describe("forbidden imports (built-in noRestrictedImports)", () => {
@@ -92,7 +92,7 @@ describe("forbidden imports (built-in noRestrictedImports)", () => {
   it("allows PSMC imports", () => {
     expectClean({
       "src/a.tsx":
-        'import { Button } from "@<owner>/psmc-ui";\nimport { Download } from "@<owner>/psmc-icons";\nexport const x = [Button, Download];\n',
+        'import { Button } from "@fyloup/psmc-ui";\nimport { Download } from "@fyloup/psmc-icons";\nexport const x = [Button, Download];\n',
     });
   });
 });
@@ -101,7 +101,7 @@ describe("raw native controls (noRestrictedElements and GritQL plugins)", () => 
   it("flags raw button", () => {
     expectFlagged(
       { "src/a.tsx": "export const x = <button>Save</button>;\n" },
-      "Use Button from @<owner>/psmc-ui",
+      "Use Button from @fyloup/psmc-ui",
     );
   });
   it("flags raw dialog", () => {
@@ -113,14 +113,14 @@ describe("raw native controls (noRestrictedElements and GritQL plugins)", () => 
   it("flags raw select", () => {
     expectFlagged(
       { "src/a.tsx": "export const x = <select />;\n" },
-      "Use Select from @<owner>/psmc-ui",
+      "Use Select from @fyloup/psmc-ui",
     );
   });
   it("flags raw checkbox, radio, range and date inputs", () => {
     const cases: [string, string][] = [
-      ["checkbox", "Use Checkbox from @<owner>/psmc-ui"],
+      ["checkbox", "Use Checkbox from @fyloup/psmc-ui"],
       ["radio", "Use RadioGroup and Radio"],
-      ["range", "Use Slider from @<owner>/psmc-ui"],
+      ["range", "Use Slider from @fyloup/psmc-ui"],
       ["date", "Use DateField or DatePicker"],
     ];
     for (const [type, message] of cases) {
@@ -146,7 +146,7 @@ describe("raw native controls (noRestrictedElements and GritQL plugins)", () => 
   it("allows psmc-ui components", () => {
     expectClean({
       "src/a.tsx":
-        'import { Checkbox } from "@<owner>/psmc-ui";\nexport const x = <Checkbox />;\n',
+        'import { Checkbox } from "@fyloup/psmc-ui";\nexport const x = <Checkbox />;\n',
     });
   });
 });

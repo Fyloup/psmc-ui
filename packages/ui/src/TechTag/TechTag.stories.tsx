@@ -1,4 +1,4 @@
-import { Check } from "@<owner>/psmc-icons";
+import { Check } from "@fyloup/psmc-icons";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { TechTag } from "./TechTag.tsx";
 

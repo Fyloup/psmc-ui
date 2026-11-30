@@ -1,4 +1,4 @@
-import { TriangleExclamationPoint } from "@<owner>/psmc-icons";
+import { TriangleExclamationPoint } from "@fyloup/psmc-icons";
 import type { ReactNode } from "react";
 import {
   FieldError as AriaFieldError,

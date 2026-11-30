@@ -1,4 +1,4 @@
-import { ArrowUp, AtSign, Download, Save } from "@<owner>/psmc-icons";
+import { ArrowUp, AtSign, Download, Save } from "@fyloup/psmc-icons";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { userEvent, within } from "storybook/test";
 import { IconButton } from "./IconButton.tsx";

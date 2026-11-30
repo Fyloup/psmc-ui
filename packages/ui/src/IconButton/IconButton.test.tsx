@@ -1,4 +1,4 @@
-import { AtSign, X } from "@<owner>/psmc-icons";
+import { AtSign, X } from "@fyloup/psmc-icons";
 import { render, screen } from "@testing-library/react";
 import { createRef } from "react";
 import { describe, expect, expectTypeOf, it, vi } from "vitest";

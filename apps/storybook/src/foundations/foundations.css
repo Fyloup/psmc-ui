@@ -1,0 +1,155 @@
+/* Foundations stories only. Every length, colour and opacity is a psmc-ui token (design.md D1). */
+
+.psmc-ui-foundations-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--psmc-ui-space-4);
+  min-width: 0;
+}
+
+.psmc-ui-foundations-panel {
+  background-color: var(--psmc-ui-surface-raised);
+  border: var(--psmc-ui-border-thin) solid var(--psmc-ui-line);
+  border-radius: var(--psmc-ui-radius-sm);
+  padding: var(--psmc-ui-space-4);
+  overflow-x: auto;
+}
+
+.psmc-ui-foundations-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.psmc-ui-foundations-table th,
+.psmc-ui-foundations-table td {
+  text-align: left;
+  vertical-align: middle;
+  padding: var(--psmc-ui-space-2) var(--psmc-ui-space-3);
+  border-bottom: var(--psmc-ui-border-thin) solid var(--psmc-ui-line);
+}
+
+.psmc-ui-foundations-table th {
+  color: var(--psmc-ui-ink-muted);
+}
+
+.psmc-ui-foundations-table tbody th {
+  white-space: nowrap;
+}
+
+.psmc-ui-foundations-table code,
+.psmc-ui-foundations-meta {
+  font-family: var(--psmc-ui-text-mono-family);
+  font-size: var(--psmc-ui-text-caption-size);
+  line-height: var(--psmc-ui-text-caption-line-height);
+  color: var(--psmc-ui-ink-muted);
+}
+
+.psmc-ui-foundations-usage {
+  font-family: var(--psmc-ui-text-caption-family);
+  font-size: var(--psmc-ui-text-caption-size);
+  line-height: var(--psmc-ui-text-caption-line-height);
+  color: var(--psmc-ui-ink-muted);
+  max-width: var(--psmc-ui-text-measure);
+}
+
+/* A colour column: a swatch with its hex value. The swatch takes its colour from the theme wrapper
+   that holds it (data-theme on the cell), so the light and dark columns show both values at once. */
+.psmc-ui-foundations-swatch-cell {
+  display: flex;
+  align-items: center;
+  gap: var(--psmc-ui-space-2);
+}
+
+.psmc-ui-foundations-swatch {
+  flex: none;
+  width: var(--psmc-ui-control-sm);
+  height: var(--psmc-ui-control-sm);
+  border-radius: var(--psmc-ui-radius-xs);
+  border: var(--psmc-ui-border-thin) solid var(--psmc-ui-line);
+}
+
+.psmc-ui-foundations-theme-cell {
+  background-color: var(--psmc-ui-surface);
+  color: var(--psmc-ui-ink);
+}
+
+/* Length samples: spacing and size as a bar, stroke as a rule, radius as a corner, opacity as a layer. */
+.psmc-ui-foundations-bar {
+  display: block;
+  height: var(--psmc-ui-space-3);
+  /* Long sizes (card-max-width) are capped so the table keeps its usage column; the value column gives the exact length. */
+  max-width: var(--psmc-ui-field-width);
+  background-color: var(--psmc-ui-brand-strong);
+  border-radius: var(--psmc-ui-radius-xs);
+}
+
+.psmc-ui-foundations-rule {
+  display: block;
+  width: 100%;
+  max-width: var(--psmc-ui-text-measure);
+  background-color: var(--psmc-ui-ink);
+}
+
+.psmc-ui-foundations-corner {
+  display: block;
+  width: var(--psmc-ui-control-sm);
+  height: var(--psmc-ui-control-sm);
+  background-color: var(--psmc-ui-brand-strong);
+}
+
+.psmc-ui-foundations-layer {
+  display: block;
+  width: var(--psmc-ui-control-sm);
+  height: var(--psmc-ui-control-sm);
+  background-color: var(--psmc-ui-ink);
+}
+
+.psmc-ui-foundations-type-sample {
+  margin: 0;
+  color: var(--psmc-ui-ink);
+  overflow-wrap: anywhere;
+}
+
+.psmc-ui-foundations-type-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--psmc-ui-space-4);
+  align-items: baseline;
+  padding-block: var(--psmc-ui-space-3);
+  border-bottom: var(--psmc-ui-border-thin) solid var(--psmc-ui-line);
+}
+
+.psmc-ui-foundations-icon-cell {
+  color: var(--psmc-ui-ink);
+}
+
+.psmc-ui-foundations-gallery {
+  display: grid;
+  grid-template-columns: repeat(
+      auto-fill,
+      minmax(var(--psmc-ui-popover-min-width), 1fr)
+    );
+  gap: var(--psmc-ui-space-2);
+}
+
+.psmc-ui-foundations-gallery-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--psmc-ui-space-1);
+  padding: var(--psmc-ui-space-2);
+  border: var(--psmc-ui-border-thin) solid var(--psmc-ui-line);
+  border-radius: var(--psmc-ui-radius-xs);
+  color: var(--psmc-ui-ink);
+  overflow: hidden;
+}
+
+.psmc-ui-foundations-gallery-name {
+  font-family: var(--psmc-ui-text-mono-family);
+  font-size: var(--psmc-ui-text-caption-size);
+  line-height: var(--psmc-ui-text-caption-line-height);
+  color: var(--psmc-ui-ink-muted);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-align: center;
+}

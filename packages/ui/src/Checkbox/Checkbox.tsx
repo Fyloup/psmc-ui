@@ -1,4 +1,4 @@
-import { Check, Minus } from "@<owner>/psmc-icons";
+import { Check, Minus } from "@fyloup/psmc-icons";
 import { type ForwardedRef, forwardRef, type ReactNode } from "react";
 import {
   Checkbox as AriaCheckbox,

@@ -4,5 +4,5 @@ or {
   `<input $attrs />` where { $attrs <: contains `type="date"` },
   `<input $attrs>$_</input>` where { $attrs <: contains `type="date"` }
 } as $el where {
-  register_diagnostic(span=$el, message="Use DateField or DatePicker from @<owner>/psmc-ui instead of a raw date input.")
+  register_diagnostic(span=$el, message="Use DateField or DatePicker from @fyloup/psmc-ui instead of a raw date input.")
 }
