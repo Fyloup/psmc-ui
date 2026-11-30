@@ -1,0 +1,28 @@
+/* Single stylesheet for the whole library (inlined into dist/styles.css by scripts/build-css.ts).
+   Order matters: fonts first (its @import must stay at the top), then tokens, typography, grid,
+   the icon stroke, then each component stylesheet. */
+@import "@<owner>/psmc-tokens/fonts.css";
+@import "@<owner>/psmc-tokens/tokens.css";
+@import "@<owner>/psmc-tokens/typography.css";
+@import "@<owner>/psmc-tokens/grid.css";
+@import "@<owner>/psmc-icons/icons.css";
+@import "./Separator/Separator.css";
+@import "./SectionLabel/SectionLabel.css";
+@import "./TechTag/TechTag.css";
+@import "./Button/Button.css";
+@import "./LinkButton/LinkButton.css";
+@import "./Link/Link.css";
+@import "./Card/Card.css";
+@import "./Tooltip/Tooltip.css";
+@import "./IconButton/IconButton.css";
+@import "./Modal/Modal.css";
+@import "./Popover/Popover.css";
+@import "./shared/field/field.css";
+@import "./TextField/TextField.css";
+@import "./Checkbox/Checkbox.css";
+@import "./RadioGroup/RadioGroup.css";
+@import "./Switch/Switch.css";
+@import "./Form/Form.css";
+@import "./Fieldset/Fieldset.css";
+@import "./Select/Select.css";
+@import "./Tabs/Tabs.css";

@@ -1,0 +1,18 @@
+language css
+
+or {
+  `rgb($_)`,
+  `rgba($_)`,
+  `rgb($_, $_, $_)`,
+  `rgba($_, $_, $_, $_)`,
+  `hsl($_)`,
+  `hsla($_)`,
+  `hwb($_)`,
+  `lab($_)`,
+  `lch($_)`,
+  `oklab($_)`,
+  `oklch($_)`,
+  `color($_)`
+} as $fn where {
+  register_diagnostic(span=$fn, message="Use a --psmc-ui- colour token (for example var(--psmc-ui-ink)) instead of a colour function.")
+}

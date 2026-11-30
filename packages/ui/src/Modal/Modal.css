@@ -1,0 +1,100 @@
+/* Scrim: the full viewport behind the card. */
+.psmc-ui-modal-overlay {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--psmc-ui-space-8);
+  background: var(--psmc-ui-scrim);
+  overflow: auto;
+}
+
+/* Card: flat surface with no shadow. The close button is positioned against it. */
+.psmc-ui-modal {
+  box-sizing: border-box;
+  position: relative;
+  width: var(--psmc-ui-modal-sm);
+  max-width: 100%;
+  padding: var(--psmc-ui-space-8);
+  border-radius: var(--psmc-ui-radius-lg);
+  background: var(--psmc-ui-surface-raised);
+  color: var(--psmc-ui-ink);
+  outline: none;
+}
+
+.psmc-ui-modal--md {
+  width: var(--psmc-ui-modal-md);
+}
+
+/* Entry: the scrim and the card surface fade in from transparent, and the card moves up 8px. Opacity is
+   not used because the lint rule bans numeric opacity literals and the tokens have no zero opacity.
+   Reduced motion keeps the fade and drops the move. */
+.psmc-ui-modal-overlay[data-entering] {
+  animation: psmc-ui-scrim-in 0.15s ease-out;
+}
+
+.psmc-ui-modal[data-entering] {
+  animation: psmc-ui-modal-enter 0.2s ease-out;
+}
+
+@keyframes psmc-ui-scrim-in {
+  from {
+    background: transparent;
+  }
+}
+
+@keyframes psmc-ui-modal-enter {
+  from {
+    background: transparent;
+    transform: translateY(var(--psmc-ui-space-2));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .psmc-ui-modal[data-entering] {
+    animation-name: psmc-ui-scrim-in;
+  }
+}
+
+/* Dialog content. The same Dialog is used in a Popover, which overrides these (see Popover.css). */
+.psmc-ui-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: var(--psmc-ui-space-6);
+  min-width: 0;
+  outline: none;
+}
+
+.psmc-ui-dialog__title {
+  margin: 0;
+  padding-right: var(--psmc-ui-space-10);
+  color: var(--psmc-ui-ink);
+  font-family: var(--psmc-ui-text-heading-family);
+  font-size: var(--psmc-ui-text-heading-size);
+  line-height: var(--psmc-ui-text-heading-line-height);
+  font-weight: var(--psmc-ui-text-heading-weight);
+}
+
+.psmc-ui-dialog__content {
+  margin: 0;
+  color: var(--psmc-ui-ink-muted);
+  font-family: var(--psmc-ui-text-body-family);
+  font-size: var(--psmc-ui-text-body-size);
+  line-height: var(--psmc-ui-text-body-line-height);
+  font-weight: var(--psmc-ui-text-body-weight);
+}
+
+.psmc-ui-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--psmc-ui-space-3);
+}
+
+.psmc-ui-dialog__close {
+  position: absolute;
+  top: var(--psmc-ui-space-4);
+  right: var(--psmc-ui-space-4);
+}

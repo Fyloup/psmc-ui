@@ -1,0 +1,56 @@
+/* Ink tooltip. Its colours invert with the theme because ink and surface are theme tokens. */
+.psmc-ui-tooltip {
+  box-sizing: border-box;
+  max-width: var(--psmc-ui-tooltip-max-width);
+  padding: var(--psmc-ui-tooltip-padding-y) var(--psmc-ui-tooltip-padding-x);
+  border-radius: var(--psmc-ui-radius-sm);
+  background: var(--psmc-ui-ink);
+  color: var(--psmc-ui-surface);
+  font-family: var(--psmc-ui-text-caption-family);
+  font-size: var(--psmc-ui-text-caption-size);
+  line-height: var(--psmc-ui-text-caption-line-height);
+  font-weight: var(--psmc-ui-text-caption-weight);
+}
+
+/* The gap between the tooltip and its trigger is twice the arrow height, as in the reference. React
+   Aria places the tooltip with no offset, so the gap is a margin on the side facing the trigger. */
+.psmc-ui-tooltip[data-placement^="top"] {
+  margin-bottom: calc(var(--psmc-ui-tooltip-arrow) * 2);
+}
+
+.psmc-ui-tooltip[data-placement^="bottom"] {
+  margin-top: calc(var(--psmc-ui-tooltip-arrow) * 2);
+}
+
+.psmc-ui-tooltip[data-placement^="left"] {
+  margin-right: calc(var(--psmc-ui-tooltip-arrow) * 2);
+}
+
+.psmc-ui-tooltip[data-placement^="right"] {
+  margin-left: calc(var(--psmc-ui-tooltip-arrow) * 2);
+}
+
+/* The arrow points at the trigger. React Aria places it on the edge of the tooltip (data-placement is
+   the tooltip's side) and centres it with its own transform. Borders draw the triangle. */
+.psmc-ui-tooltip__arrow {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border: var(--psmc-ui-tooltip-arrow) solid transparent;
+}
+
+.psmc-ui-tooltip__arrow[data-placement="top"] {
+  border-top-color: var(--psmc-ui-ink);
+}
+
+.psmc-ui-tooltip__arrow[data-placement="bottom"] {
+  border-bottom-color: var(--psmc-ui-ink);
+}
+
+.psmc-ui-tooltip__arrow[data-placement="left"] {
+  border-left-color: var(--psmc-ui-ink);
+}
+
+.psmc-ui-tooltip__arrow[data-placement="right"] {
+  border-right-color: var(--psmc-ui-ink);
+}

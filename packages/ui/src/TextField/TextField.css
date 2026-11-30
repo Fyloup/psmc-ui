@@ -1,0 +1,70 @@
+@import "../shared/field/field.css";
+
+/* TextField and TextArea (openspec task 7.2). The label, description, error and control box come from
+   shared/field/field.css. Only the layout and the input and adornment parts are styled here. */
+
+.psmc-ui-text-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--psmc-ui-space-2);
+  box-sizing: border-box;
+  width: var(--psmc-ui-field-width);
+  max-width: 100%;
+}
+
+.psmc-ui-text-field__control {
+  display: flex;
+  align-items: center;
+  gap: var(--psmc-ui-space-2);
+  cursor: text;
+}
+
+.psmc-ui-text-field__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.psmc-ui-text-field__input:read-only {
+  cursor: default;
+}
+
+.psmc-ui-text-field__adornment {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  color: var(--psmc-ui-ink-subtle);
+}
+
+.psmc-ui-text-field__adornment > svg {
+  width: var(--psmc-ui-icon-md);
+  height: var(--psmc-ui-icon-md);
+}
+
+.psmc-ui-text-field__input::placeholder,
+.psmc-ui-text-area::placeholder {
+  color: var(--psmc-ui-ink-subtle);
+}
+
+/* A multi-line control: 112px minimum, vertical resize only. */
+.psmc-ui-text-area {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  min-height: var(--psmc-ui-textarea-min-height);
+  margin: 0;
+  padding: var(--psmc-ui-textarea-padding-y) var(--psmc-ui-space-4);
+  resize: vertical;
+}
+
+.psmc-ui-text-area:read-only {
+  cursor: default;
+}

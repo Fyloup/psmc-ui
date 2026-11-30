@@ -1,0 +1,8 @@
+language js
+
+or {
+  `<input $attrs />` where { $attrs <: contains `type="radio"` },
+  `<input $attrs>$_</input>` where { $attrs <: contains `type="radio"` }
+} as $el where {
+  register_diagnostic(span=$el, message="Use RadioGroup and Radio from @<owner>/psmc-ui instead of a raw radio input.")
+}

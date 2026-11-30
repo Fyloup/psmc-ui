@@ -1,0 +1,8 @@
+language js
+
+or {
+  `<input $attrs />` where { $attrs <: contains `type="range"` },
+  `<input $attrs>$_</input>` where { $attrs <: contains `type="range"` }
+} as $el where {
+  register_diagnostic(span=$el, message="Use Slider from @<owner>/psmc-ui instead of a raw range input.")
+}

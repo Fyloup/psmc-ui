@@ -1,0 +1,30 @@
+{
+  "name": "@<owner>/psmc-tokens",
+  "version": "0.0.0",
+  "private": false,
+  "type": "module",
+  "description": "PSMC design tokens as CSS custom properties, typography, fonts, grid and typed names.",
+  "license": "UNLICENSED",
+  "scripts": {
+    "build": "bun scripts/build.ts",
+    "typecheck": "bun scripts/build.ts && tsc -p tsconfig.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./tokens.css": "./dist/tokens.css",
+    "./typography.css": "./dist/typography.css",
+    "./fonts.css": "./dist/fonts.css",
+    "./grid.css": "./dist/grid.css"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ]
+}

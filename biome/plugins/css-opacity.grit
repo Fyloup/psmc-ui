@@ -1,0 +1,6 @@
+language css
+
+`opacity: $v` as $d where {
+  $v <: r"^[0-9.]+$",
+  register_diagnostic(span=$d, message="Use the opacity token (--psmc-ui-*) instead of a numeric opacity.")
+}

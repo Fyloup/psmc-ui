@@ -1,0 +1,20 @@
+{
+  "name": "@<owner>/psmc-storybook",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "storybook dev -p 6006",
+    "build-storybook": "storybook build -o storybook-static",
+    "test:visual": "playwright test -c ../../tests/visual/playwright.config.ts",
+    "test:visual:docker": "../../tests/visual/docker.sh",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@storybook/addon-a11y": "10.6.9",
+    "@storybook/react": "10.6.9",
+    "@storybook/react-vite": "10.6.9",
+    "storybook": "10.6.9",
+    "vite": "8.4.0"
+  }
+}

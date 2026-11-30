@@ -1,0 +1,100 @@
+/* Storybook frame only. Values come from the psmc-ui tokens. */
+.psmc-ui-story-frame {
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding: var(--psmc-ui-space-6);
+}
+
+/* Layout helpers for stories only. */
+.psmc-ui-story-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--psmc-ui-space-6);
+  align-items: flex-start;
+}
+
+.psmc-ui-story-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--psmc-ui-space-4);
+  align-items: center;
+}
+
+.psmc-ui-story-width {
+  width: var(--psmc-ui-card-max-width);
+  max-width: 100%;
+}
+
+/* A 640px reference width (the Tabs preview), taken from the modal-md token. */
+.psmc-ui-story-width-md {
+  width: var(--psmc-ui-modal-md);
+  max-width: 100%;
+}
+
+/* Grid layout for the reference matrices (label column, then state columns). */
+.psmc-ui-story-grid {
+  display: grid;
+  grid-template-columns: repeat(4, max-content);
+  gap: var(--psmc-ui-space-4) var(--psmc-ui-space-6);
+  align-items: center;
+}
+
+/* Row and column labels of the reference matrices: the caption style in ink-subtle, as the preview's
+   .psmc-state-grid > span rule. */
+.psmc-ui-story-grid > span {
+  font-family: var(--psmc-ui-text-caption-family);
+  font-size: var(--psmc-ui-text-caption-size);
+  line-height: var(--psmc-ui-text-caption-line-height);
+  color: var(--psmc-ui-ink-subtle);
+}
+
+/* Reference layouts: the preview's 560px text measure and its 16px stack gap. */
+.psmc-ui-story-measure {
+  max-width: var(--psmc-ui-text-measure);
+}
+
+.psmc-ui-story-tight {
+  gap: var(--psmc-ui-space-4);
+}
+
+/* Tighter row for chip-like lists (reference tag rows use a 12px gap). */
+.psmc-ui-story-chips {
+  gap: var(--psmc-ui-space-3);
+}
+
+/* Room above a reference row, so a tooltip above its trigger is not clipped by the frame edge. */
+.psmc-ui-story-room-top {
+  padding-top: var(--psmc-ui-space-10);
+}
+
+/* Reference layout of a preview's .psmc-cols: a wrapping row of fields with the space-8 gap. */
+.psmc-ui-story-cols {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--psmc-ui-space-8);
+  align-items: flex-start;
+}
+
+/* Reference columns: a caption above a vertical list, as a preview's .psmc-fieldset (space-2 gap) and
+   .psmc-group (space-1 gap). Story layout only. */
+.psmc-ui-story-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--psmc-ui-space-2);
+  align-items: flex-start;
+}
+
+.psmc-ui-story-caption {
+  margin: 0;
+  font-family: var(--psmc-ui-text-caption-family);
+  font-size: var(--psmc-ui-text-caption-size);
+  line-height: var(--psmc-ui-text-caption-line-height);
+  color: var(--psmc-ui-ink-subtle);
+}
+
+.psmc-ui-story-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--psmc-ui-space-1);
+  align-items: flex-start;
+}

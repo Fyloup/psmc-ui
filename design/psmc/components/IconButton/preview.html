@@ -1,0 +1,24 @@
+<!-- @dsCard group="Actions" height=300 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>IconButton — states and sizes</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var P = window.PSMC, h = React.createElement;
+  var variants = [['primary', 'Primary', 'download'], ['secondary', 'Secondary', 'at'], ['tertiary', 'Tertiary', 'arrow-up']];
+  var states = [['Default', ''], ['Hover', 'is-hover'], ['Focus', 'is-focus'], ['Disabled', 'disabled'], ['Loading', 'loading']];
+  var cells = [h('span', { key: 'c' })].concat(states.map(function (s) { return h('span', { key: 'h' + s[0] }, s[0]); }));
+  variants.forEach(function (v) {
+    cells.push(h('span', { key: v[0] }, v[1]));
+    states.forEach(function (s) {
+      cells.push(h(P.IconButton, { key: v[0] + s[0], variant: v[0], label: v[1] + ' ' + s[0], className: (s[1] === 'disabled' || s[1] === 'loading') ? undefined : s[1], disabled: s[1] === 'disabled', loading: s[1] === 'loading', tabIndex: -1 }, h(P.Icon, { name: v[2] })));
+    });
+  });
+  var sizes = [h('span', { key: 's', style: { fontSize: 12, color: 'var(--ink-subtle)', width: 88 } }, 'Sizes')].concat(['sm', 'md', 'lg'].map(function (z) { return h(P.IconButton, { key: z, size: z, variant: 'secondary', label: 'Back to top, ' + z, tabIndex: -1 }, h(P.Icon, { name: 'arrow-up' })); }));
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div', null,
+    h('div', { className: 'psmc-state-grid', style: { gridTemplateColumns: '88px repeat(5, 64px)' } }, cells),
+    h('div', { className: 'psmc-row', style: { paddingTop: 0 } }, sizes)));
+</script>
+</body>
+</html>

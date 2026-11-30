@@ -1,0 +1,5 @@
+language css
+
+`box-shadow: $_` as $d where {
+  register_diagnostic(span=$d, message="Elevation comes from surfaces and 1px borders, not shadows. Use a border with a --psmc-ui- colour.")
+}

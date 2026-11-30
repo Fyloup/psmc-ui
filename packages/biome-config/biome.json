@@ -1,0 +1,105 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
+  "root": false,
+  "formatter": { "enabled": true, "indentStyle": "space", "indentWidth": 2 },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "recommended",
+      "style": {
+        "noHexColors": "error",
+        "noRestrictedImports": {
+          "level": "error",
+          "options": {
+            "paths": {
+              "react-aria-components": "Import this from @<owner>/psmc-ui instead. psmc-ui wraps React Aria Components with the PSMC styling and keeps their props and behaviour.",
+              "react-aria": "Import this from @<owner>/psmc-ui instead. psmc-ui wraps React Aria Components with the PSMC styling and keeps their props and behaviour.",
+              "react-stately": "Import this from @<owner>/psmc-ui instead. psmc-ui wraps React Aria Components with the PSMC styling and keeps their props and behaviour.",
+              "lucide-react": "Import icons from @<owner>/psmc-icons (Lucide components with the PSMC stroke), not from another icon library.",
+              "material-symbols": "Import icons from @<owner>/psmc-icons (Lucide components with the PSMC stroke), not from another icon library.",
+              "react-icons": "Import icons from @<owner>/psmc-icons (Lucide components with the PSMC stroke), not from another icon library."
+            },
+            "patterns": [
+              {
+                "group": ["@mui/**"],
+                "message": "Third-party UI kits are not used in PSMC apps. Use the equivalent component from @<owner>/psmc-ui."
+              },
+              {
+                "group": ["@chakra-ui/**"],
+                "message": "Third-party UI kits are not used in PSMC apps. Use the equivalent component from @<owner>/psmc-ui."
+              },
+              {
+                "group": ["@radix-ui/**"],
+                "message": "Third-party UI kits are not used in PSMC apps. Use the equivalent component from @<owner>/psmc-ui."
+              },
+              {
+                "group": ["@headlessui/**"],
+                "message": "Third-party UI kits are not used in PSMC apps. Use the equivalent component from @<owner>/psmc-ui."
+              },
+              {
+                "group": ["@/components/ui/**"],
+                "message": "shadcn/ui components are not used in PSMC apps. Use @<owner>/psmc-ui."
+              },
+              {
+                "group": ["@material-symbols/**"],
+                "message": "Import icons from @<owner>/psmc-icons (Lucide components with the PSMC stroke), not from another icon library."
+              },
+              {
+                "group": ["@heroicons/**"],
+                "message": "Import icons from @<owner>/psmc-icons (Lucide components with the PSMC stroke), not from another icon library."
+              },
+              {
+                "group": ["@tabler/icons-react"],
+                "message": "Import icons from @<owner>/psmc-icons (Lucide components with the PSMC stroke), not from another icon library."
+              },
+              {
+                "group": ["@phosphor-icons/**"],
+                "message": "Import icons from @<owner>/psmc-icons (Lucide components with the PSMC stroke), not from another icon library."
+              },
+              {
+                "group": [
+                  "react-aria-components/*",
+                  "react-aria/*",
+                  "react-stately/*"
+                ],
+                "message": "Import this from @<owner>/psmc-ui instead. psmc-ui wraps React Aria Components with the PSMC styling and keeps their props and behaviour."
+              },
+              {
+                "group": ["lucide-react/**"],
+                "message": "Import icons from @<owner>/psmc-icons (Lucide components with the PSMC stroke), not from another icon library."
+              }
+            ]
+          }
+        }
+      },
+      "correctness": {
+        "noRestrictedElements": {
+          "level": "error",
+          "options": {
+            "elements": {
+              "button": "Use Button from @<owner>/psmc-ui instead of a raw <button>.",
+              "dialog": "Use Modal with Dialog from @<owner>/psmc-ui instead of a raw <dialog>.",
+              "select": "Use Select from @<owner>/psmc-ui instead of a raw <select>."
+            }
+          }
+        }
+      }
+    }
+  },
+  "css": { "formatter": { "enabled": true }, "linter": { "enabled": true } },
+  "javascript": { "formatter": { "quoteStyle": "double" } },
+  "plugins": [
+    { "path": "./plugins/no-raw-checkbox.grit", "resolutionKind": "config" },
+    { "path": "./plugins/no-raw-radio.grit", "resolutionKind": "config" },
+    { "path": "./plugins/no-raw-range.grit", "resolutionKind": "config" },
+    { "path": "./plugins/no-raw-date.grit", "resolutionKind": "config" },
+    { "path": "./plugins/no-role-dialog.grit", "resolutionKind": "config" },
+    {
+      "path": "./plugins/css-colour-functions.grit",
+      "resolutionKind": "config"
+    },
+    { "path": "./plugins/css-named-colours.grit", "resolutionKind": "config" },
+    { "path": "./plugins/css-shadows.grit", "resolutionKind": "config" },
+    { "path": "./plugins/css-drop-shadow.grit", "resolutionKind": "config" }
+  ]
+}

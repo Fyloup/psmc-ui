@@ -1,0 +1,8 @@
+language js
+
+or {
+  `<input $attrs />` where { $attrs <: contains `type="checkbox"` },
+  `<input $attrs>$_</input>` where { $attrs <: contains `type="checkbox"` }
+} as $el where {
+  register_diagnostic(span=$el, message="Use Checkbox from @<owner>/psmc-ui instead of a raw checkbox input.")
+}

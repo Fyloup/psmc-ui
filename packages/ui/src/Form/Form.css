@@ -1,0 +1,54 @@
+/* Form (openspec task 7.6). Layout only: a space-6 stack, an optional card, a title, an intro and an
+   actions row at the bottom left. Fields keep their own styles. */
+
+.psmc-ui-form {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--psmc-ui-space-6);
+  width: var(--psmc-ui-form-width);
+  max-width: 100%;
+}
+
+.psmc-ui-form--card {
+  padding: var(--psmc-ui-space-10);
+  border-radius: var(--psmc-ui-radius-lg);
+  background: var(--psmc-ui-surface-raised);
+}
+
+/* Fields fill the form, and the form is 440px at most. */
+.psmc-ui-form .psmc-ui-text-field {
+  width: 100%;
+}
+
+.psmc-ui-form__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--psmc-ui-space-2);
+}
+
+.psmc-ui-form__title {
+  margin: 0;
+  font-family: var(--psmc-ui-text-heading-family);
+  font-size: var(--psmc-ui-text-heading-size);
+  line-height: var(--psmc-ui-text-heading-line-height);
+  font-weight: var(--psmc-ui-text-heading-weight);
+  color: var(--psmc-ui-ink);
+}
+
+.psmc-ui-form__intro {
+  margin: 0;
+  font-family: var(--psmc-ui-text-body-family);
+  font-size: var(--psmc-ui-text-body-size);
+  line-height: var(--psmc-ui-text-body-line-height);
+  font-weight: var(--psmc-ui-text-body-weight);
+  color: var(--psmc-ui-ink-muted);
+}
+
+.psmc-ui-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--psmc-ui-space-3);
+}

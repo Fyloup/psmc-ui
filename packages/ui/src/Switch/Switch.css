@@ -1,0 +1,94 @@
+/* Switch (openspec task 7.5). A 44x24 pill track with a thumb. The thumb transition is removed under
+   reduced motion. Colours and states come from tokens and React Aria data attributes. */
+
+.psmc-ui-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--psmc-ui-space-3);
+  /* The 24px label line plus 4px above and below gives the 32px minimum row. */
+  padding: var(--psmc-ui-space-1) 0;
+  color: var(--psmc-ui-ink);
+  cursor: pointer;
+}
+
+.psmc-ui-switch__label {
+  font-family: var(--psmc-ui-text-body-sm-family);
+  font-size: var(--psmc-ui-text-body-sm-size);
+  line-height: var(--psmc-ui-text-body-sm-line-height);
+  font-weight: var(--psmc-ui-text-body-sm-weight);
+}
+
+.psmc-ui-switch__track {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-block;
+  flex: none;
+  width: var(--psmc-ui-switch-width);
+  height: var(--psmc-ui-switch-height);
+  border: var(--psmc-ui-border-strong) solid var(--psmc-ui-line-strong);
+  border-radius: var(--psmc-ui-radius-pill);
+  background: var(--psmc-ui-surface-raised);
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+
+.psmc-ui-switch__thumb {
+  position: absolute;
+  top: var(--psmc-ui-switch-thumb-inset);
+  left: var(--psmc-ui-switch-thumb-inset);
+  width: var(--psmc-ui-switch-thumb);
+  height: var(--psmc-ui-switch-thumb);
+  border-radius: 50%;
+  background: var(--psmc-ui-ink-subtle);
+  transition: transform 0.15s;
+}
+
+/* States, in ascending specificity: hover first, so a selected switch keeps its brand border. */
+.psmc-ui-switch[data-hovered] .psmc-ui-switch__track {
+  border-color: var(--psmc-ui-ink-subtle);
+}
+
+.psmc-ui-switch[data-selected] .psmc-ui-switch__track {
+  background: var(--psmc-ui-brand);
+  border-color: var(--psmc-ui-brand);
+}
+
+.psmc-ui-switch[data-selected] .psmc-ui-switch__thumb {
+  background: var(--psmc-ui-on-brand);
+  transform: translateX(var(--psmc-ui-switch-travel));
+}
+
+.psmc-ui-switch[data-focus-visible] .psmc-ui-switch__track {
+  outline: var(--psmc-ui-focus-ring-width) solid var(--psmc-ui-brand-strong);
+  outline-offset: var(--psmc-ui-focus-ring-offset);
+}
+
+.psmc-ui-switch[data-disabled] {
+  color: var(--psmc-ui-ink-subtle);
+  cursor: not-allowed;
+}
+
+.psmc-ui-switch[data-disabled] .psmc-ui-switch__track {
+  background: transparent;
+  border-color: var(--psmc-ui-line);
+}
+
+.psmc-ui-switch[data-disabled] .psmc-ui-switch__thumb {
+  background: var(--psmc-ui-line-strong);
+}
+
+.psmc-ui-switch[data-disabled][data-selected] .psmc-ui-switch__track {
+  background: var(--psmc-ui-line);
+}
+
+.psmc-ui-switch[data-disabled][data-selected] .psmc-ui-switch__thumb {
+  background: var(--psmc-ui-surface-raised);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .psmc-ui-switch__track,
+  .psmc-ui-switch__thumb {
+    transition: none;
+  }
+}

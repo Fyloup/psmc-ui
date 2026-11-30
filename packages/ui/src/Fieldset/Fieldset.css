@@ -1,0 +1,24 @@
+/* Fieldset (openspec task 7.6). A native fieldset, with the uppercase label style on its legend. */
+
+.psmc-ui-fieldset {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--psmc-ui-space-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.psmc-ui-fieldset__legend {
+  padding: 0;
+  margin: 0 0 var(--psmc-ui-space-2);
+  font-family: var(--psmc-ui-text-label-family);
+  font-size: var(--psmc-ui-text-label-size);
+  line-height: var(--psmc-ui-text-label-line-height);
+  font-weight: var(--psmc-ui-text-label-weight);
+  letter-spacing: var(--psmc-ui-text-label-letter-spacing);
+  text-transform: var(--psmc-ui-text-label-transform);
+  color: var(--psmc-ui-ink-subtle);
+}

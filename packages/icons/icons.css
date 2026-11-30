@@ -1,0 +1,6 @@
+/* PSMC stroke for Lucide icons: 1.75 in the 24-unit grid, round caps and joins (brand book).
+   Stroke widths are SVG literals, which design.md D1 allows. The lucide class is the one documented
+   exception to the psmc-ui- class prefix rule (biome/plugins/css-class-prefix.grit). */
+svg.lucide {
+  stroke-width: 1.75;
+}

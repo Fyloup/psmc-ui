@@ -1,0 +1,25 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
+  "plugins": [
+    {
+      "path": "./plugins/css-lengths.grit",
+      "resolutionKind": "config",
+      "includes": ["packages/ui/**/*.css", "packages/icons/**/*.css"]
+    },
+    {
+      "path": "./plugins/css-opacity.grit",
+      "resolutionKind": "config",
+      "includes": ["packages/ui/**/*.css", "packages/icons/**/*.css"]
+    },
+    {
+      "path": "./plugins/css-class-prefix.grit",
+      "resolutionKind": "config",
+      "includes": ["packages/ui/**/*.css", "packages/icons/**/*.css"]
+    },
+    {
+      "path": "./plugins/css-state-classes.grit",
+      "resolutionKind": "config",
+      "includes": ["packages/ui/**/*.css", "packages/icons/**/*.css"]
+    }
+  ]
+}

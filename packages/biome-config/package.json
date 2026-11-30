@@ -1,0 +1,25 @@
+{
+  "name": "@<owner>/psmc-biome-config",
+  "version": "0.0.0",
+  "private": false,
+  "type": "module",
+  "description": "Biome shareable config that steers consumers to psmc-ui and the PSMC design tokens.",
+  "license": "UNLICENSED",
+  "files": [
+    "biome.json",
+    "plugins",
+    "README.md"
+  ],
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com",
+    "access": "public"
+  },
+  "scripts": {
+    "build": "echo \"biome-config has no build step\"",
+    "typecheck": "echo \"biome-config has no TypeScript sources\""
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.9"
+  },
+  "main": "./biome.json"
+}

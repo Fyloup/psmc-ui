@@ -1,0 +1,36 @@
+{
+  "name": "@<owner>/psmc-icons",
+  "version": "0.0.0",
+  "private": false,
+  "type": "module",
+  "description": "PSMC icon set: Lucide icons re-exported with the PSMC stroke.",
+  "license": "UNLICENSED",
+  "scripts": {
+    "build": "vite build && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "lucide-react": "1.82.0"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./icons.css": "./icons.css"
+  },
+  "files": [
+    "dist",
+    "icons.css",
+    "README.md"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "peerDependencies": {
+    "react": "^19.0.0"
+  },
+  "devDependencies": {}
+}

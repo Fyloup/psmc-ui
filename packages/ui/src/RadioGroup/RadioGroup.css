@@ -1,0 +1,97 @@
+@import "../shared/field/field.css";
+
+/* RadioGroup and Radio (openspec task 7.4). The label, description and error come from
+   shared/field/field.css. The circle is 20px, and its focus ring surrounds the circle. */
+
+.psmc-ui-radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--psmc-ui-space-2);
+}
+
+.psmc-ui-radio-group__options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--psmc-ui-space-1);
+}
+
+/* The horizontal layout puts the options in one row with space-6 between them. */
+.psmc-ui-radio-group[data-orientation="horizontal"]
+  .psmc-ui-radio-group__options {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: var(--psmc-ui-space-6);
+}
+
+.psmc-ui-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--psmc-ui-space-3);
+  /* The 24px label line plus 4px above and below gives the 32px minimum row. */
+  padding: var(--psmc-ui-space-1) 0;
+  color: var(--psmc-ui-ink);
+  cursor: pointer;
+}
+
+.psmc-ui-radio__label {
+  font-family: var(--psmc-ui-text-body-sm-family);
+  font-size: var(--psmc-ui-text-body-sm-size);
+  line-height: var(--psmc-ui-text-body-sm-line-height);
+  font-weight: var(--psmc-ui-text-body-sm-weight);
+}
+
+.psmc-ui-radio__circle {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-block;
+  flex: none;
+  width: var(--psmc-ui-check-size);
+  height: var(--psmc-ui-check-size);
+  border: var(--psmc-ui-border-strong) solid var(--psmc-ui-line-strong);
+  border-radius: 50%;
+  background: var(--psmc-ui-surface-raised);
+}
+
+/* The selected dot: radio-dot (10px) in brand, centred. */
+.psmc-ui-radio[data-selected] .psmc-ui-radio__circle::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--psmc-ui-radio-dot);
+  height: var(--psmc-ui-radio-dot);
+  border-radius: 50%;
+  background: var(--psmc-ui-brand);
+  transform: translate(-50%, -50%);
+}
+
+.psmc-ui-radio[data-hovered] .psmc-ui-radio__circle {
+  border-color: var(--psmc-ui-ink-subtle);
+}
+
+.psmc-ui-radio[data-selected] .psmc-ui-radio__circle {
+  border-color: var(--psmc-ui-brand);
+}
+
+.psmc-ui-radio[data-focus-visible] .psmc-ui-radio__circle {
+  outline: var(--psmc-ui-focus-ring-width) solid var(--psmc-ui-brand-strong);
+  outline-offset: var(--psmc-ui-focus-ring-offset);
+}
+
+.psmc-ui-radio[data-invalid] .psmc-ui-radio__circle {
+  border-color: var(--psmc-ui-danger);
+}
+
+.psmc-ui-radio[data-disabled] {
+  color: var(--psmc-ui-ink-subtle);
+  cursor: not-allowed;
+}
+
+.psmc-ui-radio[data-disabled] .psmc-ui-radio__circle {
+  background: transparent;
+  border-color: var(--psmc-ui-line);
+}
+
+.psmc-ui-radio[data-disabled][data-selected] .psmc-ui-radio__circle::after {
+  background: var(--psmc-ui-line-strong);
+}

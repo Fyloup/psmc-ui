@@ -1,0 +1,7 @@
+language css
+
+CssClassSelector() as $s where {
+  // The lucide class is the one documented exception: icons.css styles the class Lucide puts on its SVGs.
+  $s <: not r"^\.(?:psmc-ui-.*|lucide)$",
+  register_diagnostic(span=$s, message="Class names must start with psmc-ui-.")
+}

@@ -1,0 +1,12 @@
+<!-- @dsCard group="Content" height=560 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Card — preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+  var P = window.PSMC, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div', { style: { padding: 24 } }, h(P.Card, { title: 'Card title', meta: 'Role - Organisation', description: 'One or two short, factual sentences that lead with what was delivered and include a number where possible.', points: ['First point, starting with a noun or an action verb', 'Second point, short and factual', 'Third point, with a figure if there is one'], tags: ['Tag one', 'Tag two', 'Tag three'], media: h('span', null), action: { label: 'Discover', href: '#' } })));
+</script>
+</body>
+</html>

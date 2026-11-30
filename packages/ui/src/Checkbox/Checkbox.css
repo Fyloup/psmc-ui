@@ -1,0 +1,96 @@
+@import "../shared/field/field.css";
+
+/* Checkbox and CheckboxGroup (openspec task 7.3). The label, description and error come from
+   shared/field/field.css. The box is 20px, and the focus ring surrounds the box, not the row. */
+
+.psmc-ui-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--psmc-ui-space-3);
+  /* The 24px label line plus 4px above and below gives the 32px minimum row. */
+  padding: var(--psmc-ui-space-1) 0;
+  color: var(--psmc-ui-ink);
+  cursor: pointer;
+}
+
+.psmc-ui-checkbox__label {
+  font-family: var(--psmc-ui-text-body-sm-family);
+  font-size: var(--psmc-ui-text-body-sm-size);
+  line-height: var(--psmc-ui-text-body-sm-line-height);
+  font-weight: var(--psmc-ui-text-body-sm-weight);
+}
+
+.psmc-ui-checkbox__box {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--psmc-ui-check-size);
+  height: var(--psmc-ui-check-size);
+  border: var(--psmc-ui-border-strong) solid var(--psmc-ui-line-strong);
+  border-radius: var(--psmc-ui-radius-xs);
+  background: var(--psmc-ui-surface-raised);
+  color: var(--psmc-ui-on-brand);
+}
+
+/* The SVG stroke is 2.5 in the 24-unit grid. It is more specific than the icon stroke in icons.css. */
+.psmc-ui-checkbox__box > .psmc-ui-checkbox__mark {
+  width: var(--psmc-ui-icon-xs);
+  height: var(--psmc-ui-icon-xs);
+  stroke-width: 2.5;
+}
+
+.psmc-ui-checkbox[data-hovered] .psmc-ui-checkbox__box {
+  border-color: var(--psmc-ui-ink-subtle);
+}
+
+.psmc-ui-checkbox[data-selected] .psmc-ui-checkbox__box,
+.psmc-ui-checkbox[data-indeterminate] .psmc-ui-checkbox__box {
+  background: var(--psmc-ui-brand);
+  border-color: var(--psmc-ui-brand);
+}
+
+.psmc-ui-checkbox[data-focus-visible] .psmc-ui-checkbox__box {
+  outline: var(--psmc-ui-focus-ring-width) solid var(--psmc-ui-brand-strong);
+  outline-offset: var(--psmc-ui-focus-ring-offset);
+}
+
+.psmc-ui-checkbox[data-invalid] .psmc-ui-checkbox__box {
+  border-color: var(--psmc-ui-danger);
+}
+
+.psmc-ui-checkbox[data-disabled] {
+  color: var(--psmc-ui-ink-subtle);
+  cursor: not-allowed;
+}
+
+.psmc-ui-checkbox[data-disabled] .psmc-ui-checkbox__box {
+  background: transparent;
+  border-color: var(--psmc-ui-line);
+}
+
+.psmc-ui-checkbox[data-disabled][data-selected] .psmc-ui-checkbox__box,
+.psmc-ui-checkbox[data-disabled][data-indeterminate] .psmc-ui-checkbox__box {
+  background: var(--psmc-ui-line);
+  border-color: var(--psmc-ui-line);
+  color: var(--psmc-ui-ink-muted);
+}
+
+.psmc-ui-checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--psmc-ui-space-2);
+}
+
+.psmc-ui-checkbox-group__options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--psmc-ui-space-1);
+}
+
+.psmc-ui-checkbox-group--horizontal .psmc-ui-checkbox-group__options {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: var(--psmc-ui-space-6);
+}

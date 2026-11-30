@@ -1,0 +1,48 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
+  "root": true,
+  "extends": ["@<owner>/psmc-biome-config", "./biome/repo.biome.json"],
+  "files": {
+    "includes": [
+      "**",
+      "!**/dist",
+      "!**/node_modules",
+      "!**/storybook-static",
+      "!**/test-results",
+      "!**/playwright-report",
+      "!design",
+      "!openspec",
+      "!.claude",
+      "!tests/reference",
+      "!psmc-*.md"
+    ]
+  },
+  "overrides": [
+    {
+      "includes": ["packages/ui/**", "packages/icons/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/*.test.{ts,tsx}", "**/test/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noNonNullAssertion": "off"
+          },
+          "suspicious": {
+            "noExplicitAny": "off"
+          },
+          "correctness": {
+            "noRestrictedElements": "off"
+          }
+        }
+      }
+    }
+  ]
+}

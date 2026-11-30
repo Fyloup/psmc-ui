@@ -1,0 +1,6 @@
+language css
+
+CssClassSelector() as $s where {
+  $s <: r"^\.is-.*$",
+  register_diagnostic(span=$s, message="Do not use .is-* state classes. Style React Aria data attributes such as [data-hovered] instead.")
+}

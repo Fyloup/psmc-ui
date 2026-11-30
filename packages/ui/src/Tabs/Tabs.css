@@ -1,0 +1,71 @@
+/* Tabs (openspec task 8.2, reference .psmc-tablist, .psmc-tab and .psmc-tabpanel). Labels use the label
+   type style on a 1px line rule. Tabs overlap that rule by the rule's width, so the active underline sits
+   on it. States come from React Aria data attributes only (library-conventions spec). */
+
+.psmc-ui-tabs {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.psmc-ui-tab-list {
+  display: flex;
+  gap: var(--psmc-ui-space-6);
+  border-bottom: var(--psmc-ui-border-thin) solid var(--psmc-ui-line);
+}
+
+.psmc-ui-tab {
+  box-sizing: border-box;
+  margin-bottom: calc(-1 * var(--psmc-ui-border-thin));
+  padding: var(--psmc-ui-space-3) 0;
+  border-bottom: var(--psmc-ui-underline-thick) solid transparent;
+  font-family: var(--psmc-ui-text-label-family);
+  font-size: var(--psmc-ui-text-label-size);
+  line-height: var(--psmc-ui-text-label-line-height);
+  font-weight: var(--psmc-ui-text-label-weight);
+  letter-spacing: var(--psmc-ui-text-label-letter-spacing);
+  text-transform: var(--psmc-ui-text-label-transform);
+  color: var(--psmc-ui-ink-subtle);
+  cursor: pointer;
+  outline: none;
+}
+
+.psmc-ui-tab[data-hovered] {
+  color: var(--psmc-ui-ink);
+}
+
+.psmc-ui-tab[data-selected] {
+  color: var(--psmc-ui-ink);
+  border-bottom-color: var(--psmc-ui-brand-strong);
+}
+
+/* Disabled comes last, so a disabled tab stays line-strong even when the pointer is over it. */
+.psmc-ui-tab[data-disabled] {
+  color: var(--psmc-ui-line-strong);
+  cursor: not-allowed;
+}
+
+.psmc-ui-tab[data-focus-visible] {
+  outline: var(--psmc-ui-focus-ring-width) solid var(--psmc-ui-brand-strong);
+  outline-offset: var(--psmc-ui-focus-ring-offset);
+  border-radius: var(--psmc-ui-focus-ring-radius);
+}
+
+/* The panel starts space-6 below the rule and reads as body-sm text in ink-muted, at the text measure. */
+.psmc-ui-tab-panel {
+  box-sizing: border-box;
+  max-width: var(--psmc-ui-text-measure);
+  padding-top: var(--psmc-ui-space-6);
+  font-family: var(--psmc-ui-text-body-sm-family);
+  font-size: var(--psmc-ui-text-body-sm-size);
+  line-height: var(--psmc-ui-text-body-sm-line-height);
+  font-weight: var(--psmc-ui-text-body-sm-weight);
+  color: var(--psmc-ui-ink-muted);
+  outline: none;
+}
+
+.psmc-ui-tab-panel[data-focus-visible] {
+  outline: var(--psmc-ui-focus-ring-width) solid var(--psmc-ui-brand-strong);
+  outline-offset: var(--psmc-ui-focus-ring-offset);
+}

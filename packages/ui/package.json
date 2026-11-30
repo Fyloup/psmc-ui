@@ -1,0 +1,137 @@
+{
+  "name": "@<owner>/psmc-ui",
+  "version": "0.0.0",
+  "private": false,
+  "type": "module",
+  "description": "PSMC UI components built on React Aria Components.",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@<owner>/psmc-icons": "workspace:*",
+    "@<owner>/psmc-tokens": "workspace:*",
+    "react-aria": "3.53.1",
+    "react-aria-components": "1.22.1"
+  },
+  "scripts": {
+    "build": "vite build && tsc -p tsconfig.build.json && bun scripts/build-css.ts",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./button": {
+      "types": "./dist/Button/index.d.ts",
+      "import": "./dist/Button/index.js"
+    },
+    "./button.css": "./dist/button.css",
+    "./card": {
+      "types": "./dist/Card/index.d.ts",
+      "import": "./dist/Card/index.js"
+    },
+    "./card.css": "./dist/card.css",
+    "./icon-button": {
+      "types": "./dist/IconButton/index.d.ts",
+      "import": "./dist/IconButton/index.js"
+    },
+    "./icon-button.css": "./dist/icon-button.css",
+    "./link": {
+      "types": "./dist/Link/index.d.ts",
+      "import": "./dist/Link/index.js"
+    },
+    "./link-button": {
+      "types": "./dist/LinkButton/index.d.ts",
+      "import": "./dist/LinkButton/index.js"
+    },
+    "./link-button.css": "./dist/link-button.css",
+    "./link.css": "./dist/link.css",
+    "./modal": {
+      "types": "./dist/Modal/index.d.ts",
+      "import": "./dist/Modal/index.js"
+    },
+    "./modal.css": "./dist/modal.css",
+    "./popover": {
+      "types": "./dist/Popover/index.d.ts",
+      "import": "./dist/Popover/index.js"
+    },
+    "./popover.css": "./dist/popover.css",
+    "./section-label": {
+      "types": "./dist/SectionLabel/index.d.ts",
+      "import": "./dist/SectionLabel/index.js"
+    },
+    "./section-label.css": "./dist/section-label.css",
+    "./separator": {
+      "types": "./dist/Separator/index.d.ts",
+      "import": "./dist/Separator/index.js"
+    },
+    "./separator.css": "./dist/separator.css",
+    "./tech-tag": {
+      "types": "./dist/TechTag/index.d.ts",
+      "import": "./dist/TechTag/index.js"
+    },
+    "./tech-tag.css": "./dist/tech-tag.css",
+    "./tooltip": {
+      "types": "./dist/Tooltip/index.d.ts",
+      "import": "./dist/Tooltip/index.js"
+    },
+    "./tooltip.css": "./dist/tooltip.css",
+    "./text-field": {
+      "types": "./dist/TextField/index.d.ts",
+      "import": "./dist/TextField/index.js"
+    },
+    "./text-field.css": "./dist/text-field.css",
+    "./checkbox": {
+      "types": "./dist/Checkbox/index.d.ts",
+      "import": "./dist/Checkbox/index.js"
+    },
+    "./checkbox.css": "./dist/checkbox.css",
+    "./radio-group": {
+      "types": "./dist/RadioGroup/index.d.ts",
+      "import": "./dist/RadioGroup/index.js"
+    },
+    "./radio-group.css": "./dist/radio-group.css",
+    "./switch": {
+      "types": "./dist/Switch/index.d.ts",
+      "import": "./dist/Switch/index.js"
+    },
+    "./switch.css": "./dist/switch.css",
+    "./form": {
+      "types": "./dist/Form/index.d.ts",
+      "import": "./dist/Form/index.js"
+    },
+    "./form.css": "./dist/form.css",
+    "./fieldset": {
+      "types": "./dist/Fieldset/index.d.ts",
+      "import": "./dist/Fieldset/index.js"
+    },
+    "./fieldset.css": "./dist/fieldset.css",
+    "./select": {
+      "types": "./dist/Select/index.d.ts",
+      "import": "./dist/Select/index.js"
+    },
+    "./select.css": "./dist/select.css",
+    "./tabs": {
+      "types": "./dist/Tabs/index.d.ts",
+      "import": "./dist/Tabs/index.js"
+    },
+    "./tabs.css": "./dist/tabs.css"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@storybook/react-vite": "10.6.9",
+    "storybook": "10.6.9"
+  }
+}

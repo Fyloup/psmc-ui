@@ -1,0 +1,92 @@
+/* Shared field styling (library-conventions "Field-family shared styling", design.md D1). Every form
+   control uses the same label, 44px box, border and states. Component stylesheets add only their own
+   layout. States come from React Aria data attributes, never from classes psmc-ui toggles. */
+
+.psmc-ui-field__label {
+  display: block;
+  margin: 0;
+  font-family: var(--psmc-ui-text-label-family);
+  font-size: var(--psmc-ui-text-label-size);
+  line-height: var(--psmc-ui-text-label-line-height);
+  font-weight: var(--psmc-ui-text-label-weight);
+  letter-spacing: var(--psmc-ui-text-label-letter-spacing);
+  text-transform: var(--psmc-ui-text-label-transform);
+  color: var(--psmc-ui-ink-subtle);
+}
+
+/* "(optional)" is lowercase and regular weight, as the reference's .psmc-optional rule. */
+.psmc-ui-field__optional {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: var(--psmc-ui-text-body-weight);
+}
+
+.psmc-ui-field__description,
+.psmc-ui-field__error {
+  margin: 0;
+  font-family: var(--psmc-ui-text-caption-family);
+  font-size: var(--psmc-ui-text-caption-size);
+  line-height: var(--psmc-ui-text-caption-line-height);
+  font-weight: var(--psmc-ui-text-caption-weight);
+}
+
+.psmc-ui-field__description {
+  color: var(--psmc-ui-ink-subtle);
+}
+
+.psmc-ui-field__error {
+  display: flex;
+  align-items: center;
+  gap: var(--psmc-ui-space-1);
+  color: var(--psmc-ui-danger);
+}
+
+.psmc-ui-field__error-icon {
+  flex: none;
+  width: var(--psmc-ui-icon-sm);
+  height: var(--psmc-ui-icon-sm);
+}
+
+/* The control box. It is the Group around a TextField input (with prefix and suffix) or the TextArea
+   itself. Focus and hover are on the box, so a grouped input does not need its own outline. */
+/* Native outlines are off: the ring is drawn on the box for keyboard focus (below). */
+.psmc-ui-field-control {
+  outline: none;
+  box-sizing: border-box;
+  height: var(--psmc-ui-control-md);
+  padding: 0 var(--psmc-ui-space-4);
+  border: var(--psmc-ui-border-thin) solid var(--psmc-ui-line-strong);
+  border-radius: var(--psmc-ui-radius-sm);
+  background: var(--psmc-ui-surface-raised);
+  color: var(--psmc-ui-ink);
+  font-family: var(--psmc-ui-text-body-family);
+  font-size: var(--psmc-ui-text-body-size);
+  line-height: var(--psmc-ui-text-body-line-height);
+  font-weight: var(--psmc-ui-text-body-weight);
+}
+
+.psmc-ui-field-control[data-hovered] {
+  border-color: var(--psmc-ui-ink-subtle);
+}
+
+.psmc-ui-field-control[data-focus-within],
+.psmc-ui-field-control[data-focused] {
+  border-color: var(--psmc-ui-brand-strong);
+}
+
+/* The ring is for keyboard focus only (uniform focus ring rule). */
+.psmc-ui-field-control[data-focus-visible] {
+  outline: var(--psmc-ui-focus-ring-width) solid var(--psmc-ui-brand-strong);
+  outline-offset: var(--psmc-ui-focus-ring-offset);
+}
+
+.psmc-ui-field-control[data-invalid] {
+  border-color: var(--psmc-ui-danger);
+}
+
+.psmc-ui-field-control[data-disabled] {
+  background: transparent;
+  border-color: var(--psmc-ui-line);
+  color: var(--psmc-ui-ink-subtle);
+  cursor: not-allowed;
+}

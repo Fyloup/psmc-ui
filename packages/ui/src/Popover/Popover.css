@@ -1,0 +1,56 @@
+/* Surface: raised, with a 1px line border instead of a shadow. */
+.psmc-ui-popover {
+  box-sizing: border-box;
+  min-width: var(--psmc-ui-popover-min-width);
+  padding: var(--psmc-ui-space-6);
+  border: var(--psmc-ui-border-thin) solid var(--psmc-ui-line);
+  border-radius: var(--psmc-ui-radius-md);
+  background: var(--psmc-ui-surface-raised);
+  color: var(--psmc-ui-ink);
+  outline: none;
+}
+
+/* The gap from the trigger (--psmc-ui-popover-offset), on the side facing the trigger. */
+.psmc-ui-popover[data-placement^="bottom"] {
+  margin-top: var(--psmc-ui-popover-offset);
+}
+
+.psmc-ui-popover[data-placement^="top"] {
+  margin-bottom: var(--psmc-ui-popover-offset);
+}
+
+.psmc-ui-popover[data-placement^="left"] {
+  margin-right: var(--psmc-ui-popover-offset);
+}
+
+.psmc-ui-popover[data-placement^="right"] {
+  margin-left: var(--psmc-ui-popover-offset);
+}
+
+/* Dialog content in a popover: a body title, body-sm text and left-aligned actions, with no close
+   button (the Dialog shows one only inside a Modal). */
+.psmc-ui-popover .psmc-ui-dialog {
+  gap: var(--psmc-ui-space-2);
+}
+
+.psmc-ui-popover .psmc-ui-dialog__title {
+  padding-right: 0;
+  color: var(--psmc-ui-ink);
+  font-family: var(--psmc-ui-text-body-family);
+  font-size: var(--psmc-ui-text-body-size);
+  line-height: var(--psmc-ui-text-body-line-height);
+  font-weight: var(--psmc-ui-text-body-weight);
+}
+
+.psmc-ui-popover .psmc-ui-dialog__content {
+  color: var(--psmc-ui-ink-muted);
+  font-family: var(--psmc-ui-text-body-sm-family);
+  font-size: var(--psmc-ui-text-body-sm-size);
+  line-height: var(--psmc-ui-text-body-sm-line-height);
+  font-weight: var(--psmc-ui-text-body-sm-weight);
+}
+
+.psmc-ui-popover .psmc-ui-dialog__actions {
+  justify-content: flex-start;
+  margin-top: var(--psmc-ui-space-4);
+}

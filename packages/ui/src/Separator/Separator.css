@@ -1,0 +1,20 @@
+.psmc-ui-separator {
+  border: 0;
+  margin: 0;
+  height: var(--psmc-ui-border-thin);
+  width: 100%;
+  background: var(--psmc-ui-line);
+}
+
+/* A vertical rule stretches to the height of its row. */
+.psmc-ui-separator[aria-orientation="vertical"] {
+  width: var(--psmc-ui-border-thin);
+  height: auto;
+  align-self: stretch;
+}
+
+/* Inside a toolbar, between inline actions, the rule is a fixed 24px high (content spec). */
+[role="toolbar"] .psmc-ui-separator[aria-orientation="vertical"] {
+  align-self: center;
+  height: var(--psmc-ui-separator-vertical);
+}

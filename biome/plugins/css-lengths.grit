@@ -1,0 +1,6 @@
+language css
+
+`$p: $v` as $d where {
+  $v <: r"(?:^|[^a-zA-Z0-9.-])[0-9]*\.?[0-9]+(?:px|rem|em|vh|vw|vmin|vmax|ch|ex|pt|pc|cm|mm|in|q)\b",
+  register_diagnostic(span=$d, message="Use a size, spacing, radius, stroke or opacity token (--psmc-ui-*) instead of a length literal. Write 0 for zero. SVG stroke widths and durations are allowed.")
+}

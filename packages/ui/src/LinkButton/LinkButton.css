@@ -1,0 +1,5 @@
+/* Styled through the shared button rules in Button.css. The tertiary underline comes from Button.css,
+   so this file must not reset text-decoration. */
+.psmc-ui-link-button[data-disabled] {
+  cursor: not-allowed;
+}

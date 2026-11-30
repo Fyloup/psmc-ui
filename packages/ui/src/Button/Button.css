@@ -1,0 +1,171 @@
+.psmc-ui-button {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--psmc-ui-space-2);
+  height: var(--psmc-ui-control-md);
+  padding: 0 var(--psmc-ui-space-6);
+  border: var(--psmc-ui-border-thin) solid transparent;
+  border-radius: var(--psmc-ui-radius-pill);
+  font-family: var(--psmc-ui-text-button-family);
+  font-size: var(--psmc-ui-text-button-size);
+  line-height: var(--psmc-ui-text-button-line-height);
+  font-weight: var(--psmc-ui-text-button-weight);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.psmc-ui-button[data-focus-visible] {
+  outline: var(--psmc-ui-focus-ring-width) solid var(--psmc-ui-brand-strong);
+  outline-offset: var(--psmc-ui-focus-ring-offset);
+}
+
+.psmc-ui-button[data-pending] {
+  cursor: progress;
+}
+
+/* primary */
+.psmc-ui-button--primary {
+  background: var(--psmc-ui-brand);
+  color: var(--psmc-ui-on-brand);
+}
+
+.psmc-ui-button--primary[data-hovered] {
+  background: var(--psmc-ui-brand-hover);
+}
+
+.psmc-ui-button--primary[data-disabled] {
+  background: var(--psmc-ui-line);
+  color: var(--psmc-ui-ink-muted);
+  cursor: not-allowed;
+}
+
+/* secondary */
+.psmc-ui-button--secondary {
+  background: transparent;
+  color: var(--psmc-ui-brand-strong);
+  border: var(--psmc-ui-border-strong) solid var(--psmc-ui-brand-strong);
+}
+
+.psmc-ui-button--secondary[data-hovered] {
+  background: var(--psmc-ui-brand-soft);
+}
+
+.psmc-ui-button--secondary[data-disabled] {
+  background: transparent;
+  color: var(--psmc-ui-ink-subtle);
+  border-color: var(--psmc-ui-line);
+  cursor: not-allowed;
+}
+
+/* tertiary */
+.psmc-ui-button--tertiary {
+  background: transparent;
+  color: var(--psmc-ui-brand-strong);
+  border-color: transparent;
+  padding: 0 var(--psmc-ui-space-3);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: var(--psmc-ui-border-strong);
+  text-underline-offset: var(--psmc-ui-underline-offset-lg);
+}
+
+.psmc-ui-button--tertiary[data-hovered] {
+  text-decoration-color: currentColor;
+}
+
+.psmc-ui-button--tertiary[data-pending] {
+  text-decoration-color: transparent;
+}
+
+.psmc-ui-button--tertiary[data-disabled] {
+  color: var(--psmc-ui-ink-subtle);
+  text-decoration-color: transparent;
+  cursor: not-allowed;
+}
+
+/* sizes */
+.psmc-ui-button--sm {
+  height: var(--psmc-ui-control-sm);
+  padding: 0 var(--psmc-ui-space-4);
+  gap: var(--psmc-ui-space-1);
+  font-size: var(--psmc-ui-text-button-sm-size);
+  line-height: var(--psmc-ui-text-button-sm-line-height);
+  font-weight: var(--psmc-ui-text-button-sm-weight);
+}
+
+.psmc-ui-button--lg {
+  height: var(--psmc-ui-control-lg);
+  padding: 0 var(--psmc-ui-space-8);
+  font-size: var(--psmc-ui-text-button-lg-size);
+  line-height: var(--psmc-ui-text-button-lg-line-height);
+  font-weight: var(--psmc-ui-text-button-lg-weight);
+}
+
+.psmc-ui-button--tertiary.psmc-ui-button--sm {
+  padding: 0 var(--psmc-ui-space-2);
+}
+
+.psmc-ui-button--tertiary.psmc-ui-button--lg {
+  padding: 0 var(--psmc-ui-space-4);
+}
+
+/* icons and spinner */
+.psmc-ui-button__icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--psmc-ui-icon-md);
+  height: var(--psmc-ui-icon-md);
+}
+
+.psmc-ui-button__icon > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.psmc-ui-button--sm .psmc-ui-button__icon {
+  width: var(--psmc-ui-icon-sm);
+  height: var(--psmc-ui-icon-sm);
+}
+
+.psmc-ui-button--lg .psmc-ui-button__icon {
+  width: var(--psmc-ui-icon-lg);
+  height: var(--psmc-ui-icon-lg);
+}
+
+.psmc-ui-button__spinner {
+  box-sizing: border-box;
+  display: inline-block;
+  flex: none;
+  width: var(--psmc-ui-icon-md);
+  height: var(--psmc-ui-icon-md);
+  border: var(--psmc-ui-spinner-stroke) solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: psmc-ui-spin 0.8s linear infinite;
+}
+
+.psmc-ui-button--sm .psmc-ui-button__spinner {
+  width: var(--psmc-ui-icon-sm);
+  height: var(--psmc-ui-icon-sm);
+}
+
+.psmc-ui-button--lg .psmc-ui-button__spinner {
+  width: var(--psmc-ui-icon-lg);
+  height: var(--psmc-ui-icon-lg);
+}
+
+@keyframes psmc-ui-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .psmc-ui-button__spinner {
+    animation-duration: 2.4s;
+  }
+}
