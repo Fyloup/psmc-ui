@@ -1,0 +1,60 @@
+# Spec Delta
+
+## ADDED Requirements
+
+### Requirement: ProgressBar
+`ProgressBar` SHALL wrap React Aria `ProgressBar` with its props unchanged. It SHALL render its visual `label` in the uppercase `label` style and, when determinate, React Aria's value text on the right, above a `slider-track` high `line` track filled in `brand` to the current percentage.
+
+#### Scenario: Determinate
+- **WHEN** `<ProgressBar label="Uploading" value={3} maxValue={8} valueLabel="3 of 8 files" />` is rendered
+- **THEN** "3 of 8 files" is shown on the right and the fill covers 37.5% of the track
+
+### Requirement: Indeterminate ProgressBar
+With `isIndeterminate`, the ProgressBar SHALL show no value and a `brand` segment 30% of the track wide that travels across it. Under reduced motion the segment SHALL move more slowly.
+
+#### Scenario: Indeterminate
+- **WHEN** `<ProgressBar label="Loading" isIndeterminate />` is rendered
+- **THEN** no value text is shown, the segment animates across the track, and the element has no `aria-valuenow`
+
+### Requirement: Meter
+`Meter` SHALL wrap React Aria `Meter` with its props unchanged. It SHALL render its visual `label` in the uppercase `label` style, React Aria's value text on the right, and a `meter-track` high `line` track filled to the value. Its default width SHALL be `meter-width`. The value SHALL always be written, so colour never carries the information alone.
+
+#### Scenario: Storage meter
+- **WHEN** `<Meter label="Storage" value={62} />` is rendered
+- **THEN** "62%" is shown on the right and the fill covers 62% of the track
+
+### Requirement: Meter tone
+Meter SHALL accept a visual `tone` prop: `brand` (default), `success`, `warning` or `danger`, which colours the fill. With `danger`, the value text SHALL also be `danger`. psmc-ui SHALL NOT pick the tone from the value: the consumer chooses it.
+
+#### Scenario: Over the limit
+- **WHEN** `<Meter label="Quota" value={96} tone="danger" />` is rendered
+- **THEN** the fill and the value text are `danger`
+
+### Requirement: Toast keeps React Aria's unstable API
+psmc-ui SHALL export `UNSTABLE_ToastRegion`, `UNSTABLE_Toast` and `UNSTABLE_ToastQueue` under React Aria's `UNSTABLE_` names. `UNSTABLE_ToastQueue` is React Aria's queue, re-exported unchanged, including its `maxVisibleToasts` option and the per-toast `timeout`.
+
+#### Scenario: Unstable names only
+- **WHEN** consumer code imports `ToastRegion` from psmc-ui
+- **THEN** `tsc` reports that no such export exists, and `UNSTABLE_ToastRegion` resolves
+
+### Requirement: Toast appearance
+Each toast SHALL be a `toast-width` card on `surface-raised` with a 1px `line` border and `radius-md`, showing a 20px status icon, a `body-sm` `ink` title and an optional `ink-muted` description, at most one tertiary sm `Button` action, and a close IconButton (`X`) on the right. The toast content type SHALL be `{ title, description?, status?, action? }`, where `status` is `info` (default), `success` or `danger`.
+
+#### Scenario: Status colours only on the icon
+- **WHEN** a toast with `status: "danger"` is shown
+- **THEN** its icon is the `danger` `TriangleExclamationPoint` and the card keeps its `line` border and `surface-raised` background
+
+#### Scenario: Close button
+- **WHEN** the close button of a toast is pressed
+- **THEN** React Aria removes the toast from the queue
+
+### Requirement: Toast region
+`UNSTABLE_ToastRegion` SHALL take the queue and render each toast as a PSMC Toast, stacked bottom-right of the viewport with `space-3` gaps and `toast-width` wide. psmc-ui SHALL NOT choose timeouts or cap the stack: the consumer passes React Aria's `timeout` and `maxVisibleToasts`.
+
+#### Scenario: Region landmark
+- **WHEN** a toast is added to the queue
+- **THEN** it appears in the region, which React Aria exposes as a landmark reachable with F6
+
+#### Scenario: Timeout from the consumer
+- **WHEN** a toast is added with `{ timeout: 5000 }`
+- **THEN** React Aria closes it after 5 seconds, and a toast added without `timeout` stays until closed
