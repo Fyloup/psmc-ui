@@ -14,21 +14,29 @@ Provides the agent-facing kit (a Claude Code skill, a CLAUDE.md/AGENTS.md snippe
 - **THEN** it has frontmatter with `name` and `description`, and the description mentions building or styling UI in React
 
 ### Requirement: Skill content
-The skill SHALL cover: install and setup (`.npmrc`, `bun add`, the `styles.css` import, the theme attribute); the full Phase 1 inventory with import paths and key props; which component to use when, taken from the READMEs' usage rules; icons (Lucide components imported from the PSMC icons package, the reference icon mapping, no name-based icon component); token, theme and no-shadow rules; content tone; and the Biome config.
+The skill SHALL cover: install and setup (`.npmrc`, `bun add`, the `styles.css` import, the theme attribute); the inventory of every shipped component with import paths and key props; which component to use when, taken from the READMEs' usage rules; the README rules psmc-ui leaves to the consumer; icons (Lucide components from the PSMC icons package, the reference icon mapping, no name-based icon component); token, theme and no-shadow rules; content tone; and the Biome config.
 
 #### Scenario: Inventory complete
 - **WHEN** the skill's inventory is compared with the UI package's exports
-- **THEN** every exported Phase 1 component appears with its import path, and no unexported component is listed
+- **THEN** every exported component appears with its import path, and no unexported component is listed
 
 #### Scenario: Usage rule present
 - **WHEN** an agent reads the skill to choose between Checkbox and Switch
 - **THEN** the skill states that Switch is for settings applied immediately and Checkbox for choices confirmed by a submit
 
+#### Scenario: Consumer-side rules stated
+- **WHEN** an agent reads the skill to show a toast or a ComboBox
+- **THEN** the skill tells it to pass a 5000 ms `timeout` for info and success toasts and none for errors or toasts with an action, to set `maxVisibleToasts` to 3, and to wrap the matching text of a ComboBox option in `<mark>`
+
+#### Scenario: Shipped and unshipped components
+- **WHEN** an agent reads the skill's list of components the design describes but the package does not ship
+- **THEN** it lists only Phase 3 components, and no Phase 2 component
+
 ### Requirement: Missing-component rule
 The skill and the snippet SHALL state that when no psmc-ui component fits, the agent composes one from psmc-ui and React Aria Components, proposes adding it to the library, and never hand-builds behaviour.
 
 #### Scenario: Missing component guidance
-- **WHEN** an agent needs a component Phase 1 does not ship, such as a Menu
+- **WHEN** an agent needs a component the package does not ship, such as a Table
 - **THEN** the skill tells it to compose from psmc-ui and React Aria Components and propose adding it to psmc-ui
 
 ### Requirement: Inventory stays in sync

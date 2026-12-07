@@ -28,7 +28,7 @@ Every story SHALL render on the `psmc-ui-grid-bg` background by default. A story
 - **THEN** the a11y panel shows the violation, and no build or test fails because of the story
 
 ### Requirement: Stories cover every reference state
-Each Phase 1 component SHALL have stories covering every variant, size and state shown in its `design/psmc/components/<Name>/preview.html` (for example default, hover, focus, disabled, pending, invalid, selected, indeterminate, open). Hover and focus SHALL be produced by real interaction in the story, not by faking state attributes.
+Each component SHALL have stories covering every variant, size and state shown in its `design/psmc/components/<Name>/preview.html` (for example default, hover, focus, disabled, pending, invalid, selected, indeterminate, open, expanded, drop target). Hover and focus SHALL be produced by real interaction in the story, not by faking state attributes.
 
 #### Scenario: Button states
 - **WHEN** the Button stories are listed
@@ -37,6 +37,14 @@ Each Phase 1 component SHALL have stories covering every variant, size and state
 #### Scenario: Hover produced by interaction
 - **WHEN** a hover story finishes loading
 - **THEN** React Aria has set `data-hovered` on the component because a pointer hover was performed
+
+#### Scenario: Toast stories without timers
+- **WHEN** the Toast stories are captured
+- **THEN** their toasts are added without a `timeout`, so the screenshot never depends on a timer
+
+#### Scenario: Drop target story
+- **WHEN** the DropZone drop-target story finishes loading
+- **THEN** React Aria has set `data-drop-target` because a drag over the zone was performed
 
 ### Requirement: Foundations section
 Storybook SHALL contain a Foundations section that renders, from `tokens.json` and the icons package at build time, the colour tokens per theme with usage notes, the type scale, every other token family (spacing, radius, size, stroke, opacity), the grid background, and the PSMC reference icons with their Lucide component names.

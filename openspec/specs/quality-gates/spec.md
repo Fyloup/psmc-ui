@@ -18,7 +18,7 @@ The root `package.json` SHALL define `build`, `typecheck`, `test`, `lint`, `buil
 - **THEN** tests run under Vitest with a DOM available, not under the Bun test runner
 
 ### Requirement: Per-component test contract
-Each Phase 1 component SHALL have tests covering: rendering, keyboard interaction, disabled and (where it applies) invalid states, rendering under both themes, and an axe check with no violations.
+Each component SHALL have tests covering: rendering, keyboard interaction, disabled and (where it applies) invalid states, rendering under both themes, and an axe check with no violations. Re-exports of React Aria components without visuals (such as `MenuTrigger`, `SubmenuTrigger`, `FileTrigger` and `UNSTABLE_ToastQueue`) are covered by the tests of the component they serve.
 
 #### Scenario: Missing coverage detected
 - **WHEN** a component folder has no test exercising keyboard interaction or no axe assertion
@@ -27,6 +27,10 @@ Each Phase 1 component SHALL have tests covering: rendering, keyboard interactio
 #### Scenario: Axe check
 - **WHEN** a component's axe test runs on its default and invalid renders
 - **THEN** axe reports no violations
+
+#### Scenario: Open overlays checked
+- **WHEN** the axe test of Menu, ComboBox or Toast runs
+- **THEN** it runs with the menu, list or toast open, and axe reports no violations
 
 ### Requirement: Static checks for forbidden patterns
 `bun run lint` SHALL fail when any package outside tokens contains a `box-shadow`, a colour literal, a design size or radius literal, or a direct state class used instead of a React Aria data attribute.
@@ -54,11 +58,15 @@ Visual tests SHALL run in the official Playwright Docker image pinned to the ins
 - **THEN** the screenshots are produced inside the pinned Playwright container
 
 ### Requirement: Reference parity review
-For each Phase 1 component, a story SHALL reproduce the layout of its `preview.html`. Its light and dark screenshots SHALL be compared with screenshots of the reference preview (rendered with `components/bundle.css` and `tokens.css`) before the baseline is accepted, and the comparison SHALL be recorded.
+For each component with a `preview.html`, a story SHALL reproduce the layout of its preview. Its light and dark screenshots SHALL be compared with screenshots of the reference preview (rendered with `components/bundle.css` and `tokens.css`) before the baseline is accepted, and the comparison SHALL be recorded.
 
 #### Scenario: Parity checked before accepting a baseline
 - **WHEN** a new component baseline is proposed
 - **THEN** a side-by-side or diff of the story and the reference preview is produced for both themes and attached to the change
+
+#### Scenario: Phase 2 references captured
+- **WHEN** the reference capture script runs
+- **THEN** it captures every Phase 1 and Phase 2 preview in both themes, and each component folder has an entry in `tests/reference/PARITY.md`
 
 ### Requirement: Continuous integration on pull requests
 A GitHub Actions workflow using `oven-sh/setup-bun` SHALL run install (frozen lockfile), lint, typecheck, test, build, Storybook build and the visual tests on every pull request. Any failing step SHALL fail the workflow.
