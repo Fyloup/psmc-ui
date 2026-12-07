@@ -34,4 +34,13 @@ describe("typed token names (2.4)", () => {
     const style: TextStyle = "brand";
     expect(style).toBeDefined();
   });
+
+  it("types each value family as an array of its own names", () => {
+    expectTypeOf<(typeof tokens.radius)[number]>().toEqualTypeOf<
+      "radius-xs" | "radius-sm" | "radius-md" | "radius-lg" | "radius-pill"
+    >();
+    expectTypeOf(tokens.spacing).toMatchTypeOf<readonly ValueToken[]>();
+    const first: ValueToken | undefined = tokens.size[0];
+    expect(first).toBe("control-sm");
+  });
 });

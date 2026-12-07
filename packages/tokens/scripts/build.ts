@@ -341,7 +341,7 @@ export function emitIndexDts(parsed: ParsedTokens): string {
       const names = parsed.values
         .filter((v) => v.family === f)
         .map((v) => v.name);
-      return `  readonly ${f}: readonly ${unionOf(names)}[];`;
+      return `  readonly ${f}: readonly (${unionOf(names)})[];`;
     }),
     "};",
     // biome-ignore lint/suspicious/noTemplateCurlyInString: emitted TypeScript declaration
