@@ -107,3 +107,34 @@ test("the horizontal RadioGroup puts its options in one row with space-6 between
   expect(layout.columnGap).toBe("24px");
   expect(layout.sameRow).toBe(true);
 });
+
+// Slider hover (openspec task 3.3): a hovered thumb takes the slider-thumb-border-hover width, which React
+// Aria reports through data-hovered on the thumb.
+test("a hovered Slider thumb takes the slider-thumb-border-hover width", async ({
+  page,
+}) => {
+  await page.goto(
+    "/iframe.html?id=forms-slider--default&globals=theme:light&viewMode=story",
+  );
+  await page.waitForSelector('html[data-story-ready="true"]', {
+    timeout: 20_000,
+  });
+  await page.evaluate(() => document.fonts.ready);
+
+  const thumb = page.locator(".psmc-ui-slider__thumb").first();
+  await thumb.hover();
+  await expect(thumb).toHaveAttribute("data-hovered", "true");
+
+  const widths = await page.evaluate(() => {
+    const root = getComputedStyle(document.documentElement);
+    const thumbEl = document.querySelector(".psmc-ui-slider__thumb");
+    if (!thumbEl) throw new Error("no thumb");
+    return {
+      token: root.getPropertyValue("--psmc-ui-slider-thumb-border-hover"),
+      border: getComputedStyle(thumbEl).borderTopWidth,
+    };
+  });
+  expect(Number.parseFloat(widths.border)).toBe(
+    Number.parseFloat(widths.token),
+  );
+});

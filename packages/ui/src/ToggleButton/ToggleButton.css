@@ -1,0 +1,100 @@
+/* ToggleButton and ToggleButtonGroup (openspec task 2.1, reference .psmc-toggle and .psmc-segmented).
+   States come from React Aria data attributes only (library-conventions spec). */
+
+.psmc-ui-toggle-button {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--psmc-ui-space-2);
+  height: var(--psmc-ui-control-sm);
+  margin: 0;
+  padding: 0 var(--psmc-ui-space-4);
+  border: var(--psmc-ui-border-strong) solid var(--psmc-ui-line-strong);
+  border-radius: var(--psmc-ui-radius-pill);
+  background: transparent;
+  color: var(--psmc-ui-ink);
+  font-family: var(--psmc-ui-text-button-sm-family);
+  font-size: var(--psmc-ui-text-button-sm-size);
+  line-height: var(--psmc-ui-text-button-sm-line-height);
+  font-weight: var(--psmc-ui-text-button-sm-weight);
+  white-space: nowrap;
+  cursor: pointer;
+  outline: none;
+}
+
+.psmc-ui-toggle-button__icon {
+  display: inline-flex;
+  flex: none;
+  width: var(--psmc-ui-icon-sm);
+  height: var(--psmc-ui-icon-sm);
+}
+
+.psmc-ui-toggle-button__icon > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Icon only: a round control-sm square (design.md P9). */
+.psmc-ui-toggle-button--icon-only {
+  width: var(--psmc-ui-control-sm);
+  padding: 0;
+}
+
+.psmc-ui-toggle-button[data-hovered] {
+  border-color: var(--psmc-ui-ink-subtle);
+}
+
+.psmc-ui-toggle-button[data-selected] {
+  background: var(--psmc-ui-brand-soft);
+  border-color: var(--psmc-ui-brand-strong);
+  color: var(--psmc-ui-brand-strong);
+}
+
+.psmc-ui-toggle-button[data-focus-visible] {
+  outline: var(--psmc-ui-focus-ring-width) solid var(--psmc-ui-brand-strong);
+  outline-offset: var(--psmc-ui-focus-ring-offset);
+}
+
+.psmc-ui-toggle-button[data-disabled] {
+  border-color: var(--psmc-ui-line);
+  color: var(--psmc-ui-ink-subtle);
+  cursor: not-allowed;
+}
+
+/* The segmented control: a pill with a 1px line-strong border and segment-inset padding. */
+.psmc-ui-toggle-button-group {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--psmc-ui-hairline-gap);
+  padding: var(--psmc-ui-segment-inset);
+  border: var(--psmc-ui-border-thin) solid var(--psmc-ui-line-strong);
+  border-radius: var(--psmc-ui-radius-pill);
+  background: var(--psmc-ui-surface-raised);
+}
+
+/* Segments are borderless, segment-height, ink-muted. Hover turns them ink, and the selected one is
+   brand-soft with brand-strong text. These rules come after the base button rules, so they win. */
+.psmc-ui-toggle-button-group .psmc-ui-toggle-button {
+  height: var(--psmc-ui-segment-height);
+  border: 0;
+  border-radius: var(--psmc-ui-radius-pill);
+  background: transparent;
+  color: var(--psmc-ui-ink-muted);
+}
+
+.psmc-ui-toggle-button-group .psmc-ui-toggle-button[data-hovered] {
+  color: var(--psmc-ui-ink);
+}
+
+.psmc-ui-toggle-button-group .psmc-ui-toggle-button[data-selected] {
+  background: var(--psmc-ui-brand-soft);
+  color: var(--psmc-ui-brand-strong);
+}
+
+.psmc-ui-toggle-button-group .psmc-ui-toggle-button[data-disabled] {
+  background: transparent;
+  color: var(--psmc-ui-ink-subtle);
+}

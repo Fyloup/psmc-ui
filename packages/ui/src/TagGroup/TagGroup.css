@@ -1,0 +1,110 @@
+/* TagGroup and Tag (openspec task 4.3, reference .psmc-taglist and .psmc-chip). The label comes from
+   shared/field/field.css. A tag is a chip-height pill with a 1px line-strong border, the tag text style and
+   the space-3 side padding. Selection, hover, focus and disabled come from React Aria data attributes only.
+   The remove button is chip-remove square with a 14px X (icon-xs). */
+
+.psmc-ui-tag-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--psmc-ui-space-2);
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+.psmc-ui-tag-group__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--psmc-ui-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  outline: none;
+}
+
+.psmc-ui-tag-group__empty {
+  margin: 0;
+  font-family: var(--psmc-ui-text-caption-family);
+  font-size: var(--psmc-ui-text-caption-size);
+  line-height: var(--psmc-ui-text-caption-line-height);
+  font-weight: var(--psmc-ui-text-caption-weight);
+  color: var(--psmc-ui-ink-subtle);
+}
+
+.psmc-ui-chip {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--psmc-ui-space-1);
+  height: var(--psmc-ui-chip-height);
+  padding: 0 var(--psmc-ui-space-3);
+  border: var(--psmc-ui-border-thin) solid var(--psmc-ui-line-strong);
+  border-radius: var(--psmc-ui-radius-pill);
+  background: var(--psmc-ui-surface-raised);
+  color: var(--psmc-ui-ink);
+  font-family: var(--psmc-ui-text-tag-family);
+  font-size: var(--psmc-ui-text-tag-size);
+  line-height: var(--psmc-ui-text-tag-line-height);
+  font-weight: var(--psmc-ui-text-tag-weight);
+  white-space: nowrap;
+  cursor: default;
+  outline: none;
+}
+
+.psmc-ui-chip[data-allows-removing] {
+  padding-right: var(--psmc-ui-space-1);
+}
+
+.psmc-ui-chip[data-hovered] {
+  border-color: var(--psmc-ui-ink-subtle);
+}
+
+.psmc-ui-chip[data-selected] {
+  background: var(--psmc-ui-brand-soft);
+  border-color: var(--psmc-ui-brand-strong);
+  color: var(--psmc-ui-brand-strong);
+}
+
+.psmc-ui-chip[data-focus-visible] {
+  outline: var(--psmc-ui-focus-ring-width) solid var(--psmc-ui-brand-strong);
+  outline-offset: var(--psmc-ui-focus-ring-offset);
+}
+
+.psmc-ui-chip[data-disabled] {
+  border-color: var(--psmc-ui-line);
+  color: var(--psmc-ui-ink-subtle);
+  cursor: not-allowed;
+}
+
+.psmc-ui-chip__remove {
+  flex: none;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--psmc-ui-chip-remove);
+  height: var(--psmc-ui-chip-remove);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--psmc-ui-radius-pill);
+  background: transparent;
+  color: var(--psmc-ui-ink-subtle);
+  cursor: pointer;
+  outline: none;
+}
+
+.psmc-ui-chip__remove > svg {
+  display: block;
+  width: var(--psmc-ui-icon-xs);
+  height: var(--psmc-ui-icon-xs);
+}
+
+.psmc-ui-chip__remove[data-hovered] {
+  background: var(--psmc-ui-brand-soft);
+  color: var(--psmc-ui-brand-strong);
+}
+
+.psmc-ui-chip__remove[data-focus-visible] {
+  outline: var(--psmc-ui-focus-ring-width) solid var(--psmc-ui-brand-strong);
+  outline-offset: 0;
+}

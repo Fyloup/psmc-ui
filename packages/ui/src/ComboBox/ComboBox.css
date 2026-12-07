@@ -1,0 +1,109 @@
+@import "../shared/field/field.css";
+@import "../shared/collection/option.css";
+
+/* ComboBox (openspec task 4.2, reference .psmc-input with a chevron and the combo popover). The label, the
+   control box, the field button and the error come from shared/field/field.css, and the options from
+   shared/collection/option.css. The list surface is the Select list surface: as wide as the field, padded
+   space-2, and scrolling above listbox-max-height. States come from React Aria data attributes only. */
+
+.psmc-ui-combo-box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--psmc-ui-space-2);
+  box-sizing: border-box;
+  width: var(--psmc-ui-field-width);
+  max-width: 100%;
+}
+
+.psmc-ui-combo-box__control {
+  display: flex;
+  align-items: center;
+  gap: var(--psmc-ui-space-2);
+  padding-right: var(--psmc-ui-space-1);
+  cursor: text;
+}
+
+.psmc-ui-combo-box__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-overflow: ellipsis;
+}
+
+.psmc-ui-combo-box__input::placeholder {
+  color: var(--psmc-ui-ink-subtle);
+}
+
+/* The chevron turns 180 degrees while the list is open. Under reduced motion it does not animate. */
+.psmc-ui-combo-box__chevron {
+  width: var(--psmc-ui-icon-md);
+  height: var(--psmc-ui-icon-md);
+  transition: transform 0.15s;
+}
+
+.psmc-ui-combo-box[data-open] .psmc-ui-combo-box__chevron {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .psmc-ui-combo-box__chevron {
+    transition: none;
+  }
+}
+
+/* The open control takes the brand-strong border, as the reference .psmc-input.is-open. An invalid combo
+   keeps the danger border while open (declared after). */
+.psmc-ui-combo-box[data-open] .psmc-ui-combo-box__control {
+  border-color: var(--psmc-ui-brand-strong);
+}
+
+.psmc-ui-combo-box[data-invalid] .psmc-ui-combo-box__control {
+  border-color: var(--psmc-ui-danger);
+}
+
+/* The list surface: as wide as the field, padding space-2, scrolling above listbox-max-height. The surface
+   comes from the Popover (surface-raised, 1px line border, radius-md, no shadow). */
+.psmc-ui-combo-box__popover {
+  display: flex;
+  flex-direction: column;
+  width: var(--trigger-width);
+  min-width: 0;
+  padding: var(--psmc-ui-space-2);
+}
+
+.psmc-ui-combo-box__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--psmc-ui-hairline-gap);
+  min-height: 0;
+  max-height: calc(
+    var(--psmc-ui-listbox-max-height) -
+    2 *
+    var(--psmc-ui-space-2) -
+    2 *
+    var(--psmc-ui-border-thin)
+  );
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+  outline: none;
+}
+
+/* The empty message: one line in ink-subtle, in the option text size (reference .psmc-popover-text). */
+.psmc-ui-combo-box__empty {
+  margin: 0;
+  padding: var(--psmc-ui-space-2) var(--psmc-ui-space-3);
+  font-family: var(--psmc-ui-text-body-sm-family);
+  font-size: var(--psmc-ui-text-body-sm-size);
+  line-height: var(--psmc-ui-text-body-sm-line-height);
+  font-weight: var(--psmc-ui-text-body-sm-weight);
+  color: var(--psmc-ui-ink-subtle);
+}

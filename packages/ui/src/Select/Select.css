@@ -1,4 +1,5 @@
 @import "../shared/field/field.css";
+@import "../shared/collection/option.css";
 
 /* Select (openspec task 8.1, reference .psmc-field, .psmc-input, .psmc-popover.is-list and
    .psmc-listbox). The label, description, error and the control box with its hover, focus, invalid and
@@ -100,81 +101,4 @@
   overflow: auto;
   list-style: none;
   outline: none;
-}
-
-/* Sections: a rule between each section and the one before it. */
-.psmc-ui-select__section {
-  display: flex;
-  flex-direction: column;
-  gap: var(--psmc-ui-hairline-gap);
-}
-
-.psmc-ui-select__section + .psmc-ui-select__section {
-  margin-top: var(--psmc-ui-space-1);
-  padding-top: var(--psmc-ui-space-1);
-  border-top: var(--psmc-ui-border-thin) solid var(--psmc-ui-line);
-}
-
-.psmc-ui-select__section-title {
-  margin: 0;
-  padding: var(--psmc-ui-space-3) var(--psmc-ui-space-3) var(--psmc-ui-space-1);
-  font-family: var(--psmc-ui-text-overline-family);
-  font-size: var(--psmc-ui-text-overline-size);
-  line-height: var(--psmc-ui-text-overline-line-height);
-  font-weight: var(--psmc-ui-text-overline-weight);
-  letter-spacing: var(--psmc-ui-text-overline-letter-spacing);
-  text-transform: var(--psmc-ui-text-overline-transform);
-  color: var(--psmc-ui-ink-subtle);
-}
-
-/* Options: 40px, body-sm, radius-sm. Hovered and focused options take brand-soft. The keyboard ring is
-   the inset ring (focus-ring-inset). */
-.psmc-ui-select__option {
-  display: flex;
-  align-items: center;
-  gap: var(--psmc-ui-space-3);
-  box-sizing: border-box;
-  min-height: var(--psmc-ui-option-height);
-  padding: 0 var(--psmc-ui-space-3);
-  border-radius: var(--psmc-ui-radius-sm);
-  font-family: var(--psmc-ui-text-body-sm-family);
-  font-size: var(--psmc-ui-text-body-sm-size);
-  line-height: var(--psmc-ui-text-body-sm-line-height);
-  font-weight: var(--psmc-ui-text-body-sm-weight);
-  color: var(--psmc-ui-ink);
-  cursor: default;
-  outline: none;
-}
-
-.psmc-ui-select__option[data-hovered],
-.psmc-ui-select__option[data-focused] {
-  background: var(--psmc-ui-brand-soft);
-}
-
-.psmc-ui-select__option[data-focus-visible] {
-  outline: var(--psmc-ui-focus-ring-width) solid var(--psmc-ui-brand-strong);
-  outline-offset: var(--psmc-ui-focus-ring-inset);
-}
-
-.psmc-ui-select__option[data-disabled] {
-  color: var(--psmc-ui-ink-subtle);
-  cursor: not-allowed;
-}
-
-.psmc-ui-select__option-label {
-  flex: 1 1 auto;
-  min-width: 0;
-}
-
-/* The check of the selected option sits on the right. Other options keep the space, unseen. */
-.psmc-ui-select__check {
-  flex: none;
-  width: var(--psmc-ui-icon-md);
-  height: var(--psmc-ui-icon-md);
-  color: var(--psmc-ui-brand-strong);
-  visibility: hidden;
-}
-
-.psmc-ui-select__option[data-selected] .psmc-ui-select__check {
-  visibility: visible;
 }

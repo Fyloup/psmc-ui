@@ -90,3 +90,55 @@
   color: var(--psmc-ui-ink-subtle);
   cursor: not-allowed;
 }
+
+/* The field button: a round 36px control at the end of a field, for example the clear button of a
+   SearchField, the steppers of a NumberField and the chevron of a ComboBox (design.md P4, reference
+   .psmc-field-btn). The icon is ink-subtle, turns brand-strong on hover over a brand-soft disc, and is
+   line-strong when disabled. The keyboard ring has no offset, so it sits on the disc. */
+.psmc-ui-field-button {
+  flex: none;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--psmc-ui-control-sm);
+  height: var(--psmc-ui-control-sm);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--psmc-ui-radius-pill);
+  background: transparent;
+  color: var(--psmc-ui-ink-subtle);
+  cursor: pointer;
+  outline: none;
+}
+
+.psmc-ui-field-button > svg {
+  display: block;
+  width: var(--psmc-ui-icon-md);
+  height: var(--psmc-ui-icon-md);
+}
+
+.psmc-ui-field-button[data-hovered] {
+  background: var(--psmc-ui-brand-soft);
+  color: var(--psmc-ui-brand-strong);
+}
+
+.psmc-ui-field-button[data-focus-visible] {
+  outline: var(--psmc-ui-focus-ring-width) solid var(--psmc-ui-brand-strong);
+  outline-offset: 0;
+}
+
+.psmc-ui-field-button[data-disabled] {
+  background: transparent;
+  color: var(--psmc-ui-line-strong);
+  cursor: not-allowed;
+}
+
+/* The vertical divider between the field's text and its field buttons (reference .psmc-field-divider). */
+.psmc-ui-field-divider {
+  flex: none;
+  width: var(--psmc-ui-border-thin);
+  height: var(--psmc-ui-separator-vertical);
+  background: var(--psmc-ui-line);
+}

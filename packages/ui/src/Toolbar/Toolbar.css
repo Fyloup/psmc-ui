@@ -1,0 +1,32 @@
+/* Toolbar (openspec task 2.2, reference .psmc-toolbar). The pill, its padding and gaps use tokens. The
+   vertical Separator rule inside the toolbar is in Separator.css (24px). States come from React Aria data
+   attributes only (library-conventions spec). */
+
+.psmc-ui-toolbar {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--psmc-ui-space-1);
+  padding: var(--psmc-ui-space-1);
+  border: var(--psmc-ui-border-thin) solid var(--psmc-ui-line);
+  border-radius: var(--psmc-ui-radius-pill);
+  background: var(--psmc-ui-surface-raised);
+}
+
+/* An icon-only ToggleButton in a toolbar is a tertiary action: no border, brand-strong icon, and a
+   brand-soft disc when hovered or selected (design.md P9, the tertiary IconButton hover disc). */
+.psmc-ui-toolbar .psmc-ui-toggle-button--icon-only {
+  border: 0;
+  background: transparent;
+  color: var(--psmc-ui-brand-strong);
+}
+
+.psmc-ui-toolbar .psmc-ui-toggle-button--icon-only[data-hovered],
+.psmc-ui-toolbar .psmc-ui-toggle-button--icon-only[data-selected] {
+  background: var(--psmc-ui-brand-soft);
+}
+
+.psmc-ui-toolbar .psmc-ui-toggle-button--icon-only[data-disabled] {
+  background: transparent;
+  color: var(--psmc-ui-ink-subtle);
+}

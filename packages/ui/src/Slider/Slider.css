@@ -1,0 +1,98 @@
+@import "../shared/field/field.css";
+
+/* Slider (openspec task 3.3, reference .psmc-slider). The label and the value output share a row. The
+   track box is slider-hit high and holds the rail, the fill and the thumbs, which React Aria positions with
+   inline styles (left in percent, translated to centre on the track). The rail and the fill are drawn at
+   the same height, centred in the track box. States come from React Aria data attributes only. */
+
+.psmc-ui-slider {
+  display: flex;
+  flex-direction: column;
+  gap: var(--psmc-ui-space-2);
+  box-sizing: border-box;
+  width: var(--psmc-ui-slider-width);
+  max-width: 100%;
+}
+
+.psmc-ui-slider__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--psmc-ui-space-2);
+}
+
+.psmc-ui-slider__value {
+  font-family: var(--psmc-ui-text-body-sm-family);
+  font-size: var(--psmc-ui-text-body-sm-size);
+  line-height: var(--psmc-ui-text-body-sm-line-height);
+  font-weight: var(--psmc-ui-text-body-sm-weight);
+  color: var(--psmc-ui-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.psmc-ui-slider__track {
+  position: relative;
+  height: var(--psmc-ui-slider-hit);
+  touch-action: none;
+  cursor: pointer;
+}
+
+/* The rail and the fill share one band: top offset (slider-hit minus slider-track) / 2, the track height. */
+.psmc-ui-slider__rail {
+  position: absolute;
+  top: calc((var(--psmc-ui-slider-hit) - var(--psmc-ui-slider-track)) / 2);
+  left: 0;
+  right: 0;
+  height: var(--psmc-ui-slider-track);
+  border-radius: var(--psmc-ui-radius-pill);
+  background: var(--psmc-ui-line);
+}
+
+/* SliderFill is as tall as the track box (React Aria sets its height inline), so the visible band is drawn
+   by its pseudo-element at the rail's position. */
+.psmc-ui-slider__fill::before {
+  content: "";
+  position: absolute;
+  top: calc((var(--psmc-ui-slider-hit) - var(--psmc-ui-slider-track)) / 2);
+  left: 0;
+  right: 0;
+  height: var(--psmc-ui-slider-track);
+  border-radius: var(--psmc-ui-radius-pill);
+  background: var(--psmc-ui-brand);
+}
+
+/* A thumb is a round surface-raised disc with a brand ring. The hover ring is the thicker token. */
+.psmc-ui-slider__thumb {
+  box-sizing: border-box;
+  position: absolute;
+  top: 50%;
+  width: var(--psmc-ui-slider-thumb);
+  height: var(--psmc-ui-slider-thumb);
+  border: var(--psmc-ui-slider-thumb-border) solid var(--psmc-ui-brand);
+  border-radius: var(--psmc-ui-radius-pill);
+  background: var(--psmc-ui-surface-raised);
+  cursor: grab;
+  outline: none;
+}
+
+.psmc-ui-slider__thumb[data-hovered] {
+  border-width: var(--psmc-ui-slider-thumb-border-hover);
+}
+
+.psmc-ui-slider__thumb[data-dragging] {
+  cursor: grabbing;
+}
+
+.psmc-ui-slider__thumb[data-focus-visible] {
+  outline: var(--psmc-ui-focus-ring-width) solid var(--psmc-ui-brand-strong);
+  outline-offset: var(--psmc-ui-focus-ring-offset);
+}
+
+.psmc-ui-slider[data-disabled] .psmc-ui-slider__fill::before {
+  background: var(--psmc-ui-line-strong);
+}
+
+.psmc-ui-slider[data-disabled] .psmc-ui-slider__thumb {
+  border-color: var(--psmc-ui-line-strong);
+  cursor: not-allowed;
+}

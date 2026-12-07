@@ -1,0 +1,8 @@
+language js
+
+or {
+  `<input $attrs />` where { $attrs <: contains `type="number"` },
+  `<input $attrs>$_</input>` where { $attrs <: contains `type="number"` }
+} as $el where {
+  register_diagnostic(span=$el, message="Use NumberField from @fyloup/psmc-ui instead of a raw number input.")
+}

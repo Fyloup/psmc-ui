@@ -65,7 +65,7 @@ function parseInventory(markdown: string): InventoryRow[] {
       .split("|")
       .slice(1, -1)
       .map((cell) => cell.trim());
-    const name = /^`([A-Za-z0-9]+)`$/.exec(cells[0] ?? "")?.[1];
+    const name = /^`([A-Za-z0-9_]+)`$/.exec(cells[0] ?? "")?.[1];
     const entry = /^`([^`]+)`$/.exec(cells[1] ?? "")?.[1];
     if (!name || !entry) throw new Error(`Unreadable inventory row: ${line}`);
     return { name, entry };

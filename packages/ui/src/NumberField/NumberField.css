@@ -1,0 +1,40 @@
+@import "../shared/field/field.css";
+
+/* NumberField (openspec task 3.2, reference .psmc-field with .psmc-input and two .psmc-field-btn). The
+   label, description, error, control box, field button and divider come from shared/field/field.css.
+   The default width is the number-field-width token (the reference uses 120 to 200px). */
+
+.psmc-ui-number-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--psmc-ui-space-2);
+  box-sizing: border-box;
+  width: var(--psmc-ui-number-field-width);
+  max-width: 100%;
+}
+
+.psmc-ui-number-field__control {
+  display: flex;
+  align-items: center;
+  gap: var(--psmc-ui-space-2);
+  padding-right: var(--psmc-ui-space-1);
+  cursor: text;
+}
+
+.psmc-ui-number-field__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+.psmc-ui-number-field__input::placeholder {
+  color: var(--psmc-ui-ink-subtle);
+}

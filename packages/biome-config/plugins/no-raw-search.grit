@@ -1,0 +1,8 @@
+language js
+
+or {
+  `<input $attrs />` where { $attrs <: contains `type="search"` },
+  `<input $attrs>$_</input>` where { $attrs <: contains `type="search"` }
+} as $el where {
+  register_diagnostic(span=$el, message="Use SearchField from @fyloup/psmc-ui instead of a raw search input.")
+}

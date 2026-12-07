@@ -1,11 +1,10 @@
-import { Check, ChevronDown } from "@fyloup/psmc-icons";
+import { ChevronDown } from "@fyloup/psmc-icons";
 import { type ForwardedRef, forwardRef, type ReactNode } from "react";
 import {
   Select as AriaSelect,
   type SelectProps as AriaSelectProps,
   Button,
   composeRenderProps,
-  Header,
   ListBox,
   ListBoxItem,
   type ListBoxItemProps,
@@ -15,6 +14,10 @@ import {
 } from "react-aria-components";
 import { Popover } from "../Popover/Popover.tsx";
 import { joinClasses } from "../shared/classes.ts";
+import {
+  OptionCheck,
+  SectionHeader,
+} from "../shared/collection/CollectionParts.tsx";
 import {
   FieldDescription,
   FieldError,
@@ -96,11 +99,11 @@ export const SelectItem = forwardRef(function SelectItem(
       {...rest}
       ref={ref}
       className={composeRenderProps(className, (custom) =>
-        joinClasses("psmc-ui-select__option", custom),
+        joinClasses("psmc-ui-option", custom),
       )}
     >
-      <span className="psmc-ui-select__option-label">{children}</span>
-      <Check aria-hidden="true" className="psmc-ui-select__check" />
+      <span className="psmc-ui-option__label">{children}</span>
+      <OptionCheck />
     </ListBoxItem>
   );
 });
@@ -128,9 +131,9 @@ export const SelectSection = forwardRef(function SelectSection(
     <ListBoxSection
       {...rest}
       ref={ref}
-      className={joinClasses("psmc-ui-select__section", className)}
+      className={joinClasses("psmc-ui-list-section", className)}
     >
-      <Header className="psmc-ui-select__section-title">{title}</Header>
+      <SectionHeader>{title}</SectionHeader>
       {children}
     </ListBoxSection>
   );

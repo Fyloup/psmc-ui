@@ -18,7 +18,7 @@
 - **THEN** no label is shown and the input's accessible name is "Search projects"
 
 ### Requirement: NumberField
-`NumberField` SHALL wrap React Aria `NumberField` with its props unchanged and share the TextField anatomy and states. The control SHALL show the value with tabular numerals and end with 36px decrement (`Minus`) and increment (`Plus`) buttons separated from the input by a `separator-vertical` high `line` divider. Its default width SHALL be `number-field-width`.
+`NumberField` SHALL wrap React Aria `NumberField` with its props unchanged and share the TextField anatomy and states. The control SHALL show the value with tabular numerals and end with a 36px decrement (`Minus`) button, a `separator-vertical` high `line` divider and a 36px increment (`Plus`) button, in that order. Its default width SHALL be `number-field-width`.
 
 #### Scenario: Formatted value
 - **WHEN** `<NumberField label="Budget" defaultValue={1250} formatOptions={{ style: "currency", currency: "EUR" }} />` is rendered in the `fr-FR` locale
@@ -64,12 +64,12 @@ A hovered thumb SHALL show a `slider-thumb-border-hover` border. A keyboard-focu
 - **WHEN** a DropZone with a FileTrigger child is reached with the Tab key
 - **THEN** the "Choose file" button can be focused and opens the file picker, so dropping is never the only way to add a file
 
-### Requirement: DropZone invalid styling
-DropZone SHALL accept the visual props `isInvalid` and `errorMessage`. When `isInvalid` is set, the border SHALL be `danger` and `errorMessage` SHALL render below the zone in `caption` `danger` with the 16px alert icon, as the zone's accessible description unless the consumer passes its own `aria-describedby`. psmc-ui SHALL NOT validate files: the consumer decides when a file is invalid.
+### Requirement: DropZone has no invalid state
+DropZone SHALL NOT accept `isInvalid` or `errorMessage`. React Aria's DropZone has no invalid state and does not forward `aria-describedby`, so the consumer reports rejected files next to the zone, for example with a Toast. psmc-ui SHALL NOT validate files.
 
-#### Scenario: Wrong file type
-- **WHEN** the consumer rejects a dropped file and renders `<DropZone isInvalid errorMessage="Only PDF files are accepted.">`
-- **THEN** the border is `danger`, the message is shown below the zone, and it is the zone's accessible description
+#### Scenario: Rejected file
+- **WHEN** the consumer rejects a dropped file
+- **THEN** the DropZone keeps its default look and the consumer shows the reason outside it
 
 ### Requirement: FileTrigger
 `FileTrigger` SHALL be React Aria `FileTrigger`, re-exported unchanged, so consumers can open the file picker from a psmc-ui `Button` without a DropZone.

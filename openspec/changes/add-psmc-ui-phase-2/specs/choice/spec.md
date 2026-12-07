@@ -54,4 +54,4 @@ With `selectionMode`, a selected tag SHALL be `brand-soft` with a `brand-strong`
 
 #### Scenario: Remove button named
 - **WHEN** a removable tag "Design" is rendered
-- **THEN** its remove button has an accessible name provided by React Aria and is not a separate tab stop
+- **THEN** its remove button has an accessible name provided by React Aria, and Tab reaches it only from its focused tag, as React Aria provides

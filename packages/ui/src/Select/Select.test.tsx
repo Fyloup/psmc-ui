@@ -109,7 +109,7 @@ describe("Select", () => {
     await userEvent.click(screen.getByRole("button", { name: /France/ }));
     const france = await screen.findByRole("option", { name: "France" });
     expect(france).toHaveAttribute("data-selected", "true");
-    expect(france.querySelector(".psmc-ui-select__check")).not.toBeNull();
+    expect(france.querySelector(".psmc-ui-option__check")).not.toBeNull();
     expect(screen.getByRole("option", { name: "Belgium" })).not.toHaveAttribute(
       "data-selected",
     );
@@ -126,7 +126,7 @@ describe("Select", () => {
     );
     const europe = await screen.findByRole("group", { name: "Europe" });
     const asia = screen.getByRole("group", { name: "Asia" });
-    expect(europe).toHaveClass("psmc-ui-select__section");
+    expect(europe).toHaveClass("psmc-ui-list-section");
     expect(
       within(europe).getByRole("option", { name: "France" }),
     ).toBeInTheDocument();
@@ -134,7 +134,7 @@ describe("Select", () => {
       within(asia).getByRole("option", { name: "Japan" }),
     ).toBeInTheDocument();
     expect(
-      europe.querySelector(".psmc-ui-select__section-title"),
+      europe.querySelector(".psmc-ui-list-section__title"),
     ).toHaveTextContent("Europe");
   });
 

@@ -1,5 +1,9 @@
 import { render, screen } from "@testing-library/react";
-import { TextField as AriaTextField, Input } from "react-aria-components";
+import {
+  Button as AriaButton,
+  TextField as AriaTextField,
+  Input,
+} from "react-aria-components";
 import { describe, expect, it } from "vitest";
 import {
   expectNoAxeViolations,
@@ -112,5 +116,25 @@ describe("field parts", () => {
       expect(document.documentElement).toHaveAttribute("data-theme", theme);
       resetTheme();
     }
+  });
+});
+
+describe("field button", () => {
+  it("applies the field button class to a React Aria Button inside a field control", () => {
+    const { container } = render(
+      <AriaTextField aria-label="Search">
+        <div className="psmc-ui-field-control">
+          <Input />
+          <AriaButton className="psmc-ui-field-button" aria-label="Clear">
+            <span>x</span>
+          </AriaButton>
+        </div>
+      </AriaTextField>,
+    );
+    const button = screen.getByRole("button", { name: "Clear" });
+    expect(button).toHaveClass("psmc-ui-field-button");
+    expect(container.querySelector(".psmc-ui-field-control")).toContainElement(
+      button,
+    );
   });
 });

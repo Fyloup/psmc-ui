@@ -1,0 +1,56 @@
+@import "../shared/field/field.css";
+
+/* SearchField (openspec task 3.1, reference .psmc-field with a Search icon and the clear field button).
+   The label, description, error and control box come from shared/field/field.css, and the clear button is
+   the shared field button (design.md P4). Only the layout, the icon and the input are styled here. */
+
+.psmc-ui-search-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--psmc-ui-space-2);
+  box-sizing: border-box;
+  width: var(--psmc-ui-field-width);
+  max-width: 100%;
+}
+
+.psmc-ui-search-field__control {
+  display: flex;
+  align-items: center;
+  gap: var(--psmc-ui-space-2);
+  cursor: text;
+}
+
+/* The control's right padding is smaller when the clear button sits at its end (reference has-trailing). */
+.psmc-ui-search-field__control:has(.psmc-ui-field-button) {
+  padding-right: var(--psmc-ui-space-1);
+}
+
+.psmc-ui-search-field__icon {
+  flex: none;
+  width: var(--psmc-ui-icon-md);
+  height: var(--psmc-ui-icon-md);
+  color: var(--psmc-ui-ink-subtle);
+}
+
+.psmc-ui-search-field__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-overflow: ellipsis;
+}
+
+.psmc-ui-search-field__input::placeholder {
+  color: var(--psmc-ui-ink-subtle);
+}
+
+/* The browser's own search clear button and cancel icon are replaced by the PSMC field button. */
+.psmc-ui-search-field__input::-webkit-search-cancel-button {
+  display: none;
+}

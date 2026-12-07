@@ -132,6 +132,37 @@ describe("raw native controls (noRestrictedElements and GritQL plugins)", () => 
       );
     }
   });
+  it("flags raw search, number and file inputs, naming the PSMC replacement", () => {
+    const cases: [string, string][] = [
+      ["search", "Use SearchField from @fyloup/psmc-ui"],
+      ["number", "Use NumberField from @fyloup/psmc-ui"],
+      ["file", "Use FileTrigger or DropZone from @fyloup/psmc-ui"],
+    ];
+    for (const [type, message] of cases) {
+      expectFlagged(
+        {
+          "src/a.tsx": `export const x = <input type="${type}" name="n" />;\n`,
+        },
+        message,
+      );
+    }
+  });
+  it("flags raw progress, meter and details elements, naming the PSMC replacement", () => {
+    const cases: [string, string][] = [
+      ["progress", "Use ProgressBar from @fyloup/psmc-ui"],
+      ["meter", "Use Meter from @fyloup/psmc-ui"],
+      ["details", "Use Disclosure from @fyloup/psmc-ui"],
+    ];
+    for (const [tag, message] of cases) {
+      expectFlagged({ "src/a.tsx": `export const x = <${tag} />;\n` }, message);
+    }
+  });
+  it("allows hidden and text inputs", () => {
+    expectClean({
+      "src/a.tsx":
+        'export const x = [<input type="hidden" name="h" />, <input type="text" name="t" />];\n',
+    });
+  });
   it("flags role=dialog on any element", () => {
     expectFlagged(
       { "src/a.tsx": 'export const x = <div role="dialog" />;\n' },

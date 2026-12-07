@@ -1,4 +1,4 @@
-// Captures the Phase 1 reference previews (design/psmc/components/<Name>/preview.html) in both themes
+// Captures the Phase 1 and Phase 2 reference previews (design/psmc/components/<Name>/preview.html) in both themes
 // with the reference stylesheets (bundle.css, tokens.css) and React 19 (design.md D13).
 //
 //   bun tests/reference/capture.ts
@@ -31,6 +31,24 @@ export const PHASE_1_COMPONENTS = [
   "Popover",
   "Tooltip",
   "Tabs",
+];
+
+export const PHASE_2_COMPONENTS = [
+  "Menu",
+  "ComboBox",
+  "SearchField",
+  "NumberField",
+  "ToggleButton",
+  "Toolbar",
+  "Disclosure",
+  "Breadcrumbs",
+  "Toast",
+  "ProgressBar",
+  "Meter",
+  "TagGroup",
+  "ListBox",
+  "Slider",
+  "DropZone",
 ];
 
 // React 19 ships no UMD build, so the previews get a browser bundle built from tests/reference/vendor.ts.
@@ -83,7 +101,7 @@ if (process.argv[1] && process.argv[1].endsWith("capture.ts")) {
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
   let count = 0;
-  for (const name of PHASE_1_COMPONENTS) {
+  for (const name of [...PHASE_1_COMPONENTS, ...PHASE_2_COMPONENTS]) {
     for (const theme of ["light", "dark"] as const) {
       await page.goto(`http://localhost:6020/capture/${name}`, { waitUntil: "load" });
       await page.evaluate((t) => document.documentElement.setAttribute("data-theme", t), theme);

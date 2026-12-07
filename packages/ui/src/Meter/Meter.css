@@ -1,0 +1,64 @@
+@import "../shared/field/field.css";
+
+/* Meter (openspec task 6.2, reference .psmc-meter). The label and the value share a row. The 8px meter-track is
+   line, and the fill is as wide as React Aria's percentage. The tone chooses the fill: brand by default, success,
+   warning or danger. With the danger tone the value text is danger too. The default width is meter-width. */
+
+.psmc-ui-meter {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--psmc-ui-space-2);
+  width: var(--psmc-ui-meter-width);
+  max-width: 100%;
+}
+
+.psmc-ui-meter__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--psmc-ui-space-2);
+}
+
+.psmc-ui-meter__value {
+  font-family: var(--psmc-ui-text-body-sm-family);
+  font-size: var(--psmc-ui-text-body-sm-size);
+  line-height: var(--psmc-ui-text-body-sm-line-height);
+  font-weight: var(--psmc-ui-text-body-sm-weight);
+  color: var(--psmc-ui-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.psmc-ui-meter__track {
+  position: relative;
+  box-sizing: border-box;
+  height: var(--psmc-ui-meter-track);
+  overflow: hidden;
+  border-radius: var(--psmc-ui-radius-pill);
+  background: var(--psmc-ui-line);
+}
+
+.psmc-ui-meter__fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  border-radius: var(--psmc-ui-radius-pill);
+  background: var(--psmc-ui-brand);
+}
+
+.psmc-ui-meter--success .psmc-ui-meter__fill {
+  background: var(--psmc-ui-success);
+}
+
+.psmc-ui-meter--warning .psmc-ui-meter__fill {
+  background: var(--psmc-ui-warning);
+}
+
+.psmc-ui-meter--danger .psmc-ui-meter__fill {
+  background: var(--psmc-ui-danger);
+}
+
+.psmc-ui-meter--danger .psmc-ui-meter__value {
+  color: var(--psmc-ui-danger);
+}

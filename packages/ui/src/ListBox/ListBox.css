@@ -1,0 +1,23 @@
+@import "../shared/collection/option.css";
+
+/* ListBox (openspec task 4.1, reference .psmc-panel and .psmc-listbox). A surface-raised panel with a 1px
+   line border, radius-lg corners and space-2 padding. It is as wide as the field width and scrolls above
+   listbox-max-height. The options and sections come from shared/collection/option.css. There is no shadow. */
+
+.psmc-ui-listbox {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--psmc-ui-hairline-gap);
+  width: var(--psmc-ui-field-width);
+  max-width: 100%;
+  max-height: var(--psmc-ui-listbox-max-height);
+  margin: 0;
+  padding: var(--psmc-ui-space-2);
+  border: var(--psmc-ui-border-thin) solid var(--psmc-ui-line);
+  border-radius: var(--psmc-ui-radius-lg);
+  background: var(--psmc-ui-surface-raised);
+  overflow: auto;
+  list-style: none;
+  outline: none;
+}

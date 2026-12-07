@@ -1,0 +1,79 @@
+@import "../shared/field/field.css";
+
+/* Toast (openspec task 6.3, reference .psmc-toast-region and .psmc-toast). The region is fixed at the bottom right,
+   inset by space-6, a column of toast-width with space-3 gaps. Each toast is a surface-raised card with a 1px line
+   border and radius-md, and no shadow. Only the status icon takes a colour: the card border never changes. The
+   Toast entry has no movement, so reduced motion changes nothing. */
+
+.psmc-ui-toast-region {
+  position: fixed;
+  right: var(--psmc-ui-space-6);
+  bottom: var(--psmc-ui-space-6);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--psmc-ui-space-3);
+  width: var(--psmc-ui-toast-width);
+  max-width: calc(100% - 2 * var(--psmc-ui-space-6));
+}
+
+.psmc-ui-toast {
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--psmc-ui-space-3);
+  padding: var(--psmc-ui-space-4) var(--psmc-ui-space-2) var(--psmc-ui-space-4)
+    var(--psmc-ui-space-4);
+  border: var(--psmc-ui-border-thin) solid var(--psmc-ui-line);
+  border-radius: var(--psmc-ui-radius-md);
+  background: var(--psmc-ui-surface-raised);
+  color: var(--psmc-ui-ink);
+  outline: none;
+}
+
+.psmc-ui-toast__icon {
+  flex: none;
+  width: var(--psmc-ui-icon-lg);
+  height: var(--psmc-ui-icon-lg);
+  color: var(--psmc-ui-brand-strong);
+}
+
+.psmc-ui-toast__icon--success {
+  color: var(--psmc-ui-success);
+}
+
+.psmc-ui-toast__icon--danger {
+  color: var(--psmc-ui-danger);
+}
+
+.psmc-ui-toast__body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--psmc-ui-space-1);
+  min-width: 0;
+}
+
+.psmc-ui-toast__title {
+  margin: 0;
+  font-family: var(--psmc-ui-text-body-sm-family);
+  font-size: var(--psmc-ui-text-body-sm-size);
+  line-height: var(--psmc-ui-text-body-sm-line-height);
+  font-weight: var(--psmc-ui-text-body-sm-weight);
+  color: var(--psmc-ui-ink);
+}
+
+.psmc-ui-toast__description {
+  margin: 0;
+  font-family: var(--psmc-ui-text-body-sm-family);
+  font-size: var(--psmc-ui-text-body-sm-size);
+  line-height: var(--psmc-ui-text-body-sm-line-height);
+  font-weight: var(--psmc-ui-text-body-sm-weight);
+  color: var(--psmc-ui-ink-muted);
+}
+
+/* The action sits under the text, pulled left so its label lines up with the text (reference .psmc-toast-body). */
+.psmc-ui-toast__body .psmc-ui-button {
+  align-self: flex-start;
+  margin-left: calc(-1 * var(--psmc-ui-space-2));
+}

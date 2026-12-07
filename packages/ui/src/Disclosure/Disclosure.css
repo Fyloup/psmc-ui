@@ -1,0 +1,81 @@
+/* Disclosure and DisclosureGroup (openspec task 5.3, reference .psmc-disclosure). The group has a 1px line rule
+   below it and each section a rule above it, 640px at most. The trigger is in the description style. The plus
+   icon (icon-lg, brand-strong) turns 45 degrees when expanded, and does not turn under reduced motion. The
+   panel is body-sm in ink-muted with space-6 below. States come from React Aria data attributes only. */
+
+.psmc-ui-disclosure-group {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--psmc-ui-modal-md);
+  border-bottom: var(--psmc-ui-border-thin) solid var(--psmc-ui-line);
+}
+
+.psmc-ui-disclosure {
+  box-sizing: border-box;
+  border-top: var(--psmc-ui-border-thin) solid var(--psmc-ui-line);
+}
+
+.psmc-ui-disclosure__heading {
+  margin: 0;
+}
+
+.psmc-ui-disclosure__trigger {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--psmc-ui-space-4);
+  width: 100%;
+  margin: 0;
+  padding: var(--psmc-ui-space-4) 0;
+  border: 0;
+  border-radius: var(--psmc-ui-radius-xs);
+  background: transparent;
+  color: var(--psmc-ui-ink);
+  font-family: var(--psmc-ui-text-description-family);
+  font-size: var(--psmc-ui-text-description-size);
+  line-height: var(--psmc-ui-text-description-line-height);
+  font-weight: var(--psmc-ui-text-description-weight);
+  text-align: start;
+  cursor: pointer;
+  outline: none;
+}
+
+.psmc-ui-disclosure__trigger[data-focus-visible] {
+  outline: var(--psmc-ui-focus-ring-width) solid var(--psmc-ui-brand-strong);
+  outline-offset: var(--psmc-ui-focus-ring-offset);
+}
+
+.psmc-ui-disclosure__title {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.psmc-ui-disclosure__icon {
+  flex: none;
+  width: var(--psmc-ui-icon-lg);
+  height: var(--psmc-ui-icon-lg);
+  color: var(--psmc-ui-brand-strong);
+  transition: transform 0.2s;
+}
+
+.psmc-ui-disclosure[data-expanded] .psmc-ui-disclosure__icon {
+  transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .psmc-ui-disclosure__icon {
+    transition: none;
+  }
+}
+
+.psmc-ui-disclosure__panel {
+  box-sizing: border-box;
+  max-width: var(--psmc-ui-modal-md);
+  padding: 0 0 var(--psmc-ui-space-6);
+  font-family: var(--psmc-ui-text-body-sm-family);
+  font-size: var(--psmc-ui-text-body-sm-size);
+  line-height: var(--psmc-ui-text-body-sm-line-height);
+  font-weight: var(--psmc-ui-text-body-sm-weight);
+  color: var(--psmc-ui-ink-muted);
+}

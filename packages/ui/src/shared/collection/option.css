@@ -1,0 +1,119 @@
+/* Shared list option styling (design.md P1, reference .psmc-option, .psmc-kbd, .psmc-list-header and the
+   bundle.css option body). Select, ListBox, ComboBox and Menu use these rules, so every list reads the same.
+   The list surface, its padding and its scrolling stay in each component's stylesheet. States come from
+   React Aria data attributes only (library-conventions spec). */
+
+/* One option: 40px, body-sm, radius-sm. Hovered and focused options take brand-soft. The keyboard ring is
+   the inset ring (focus-ring-inset). */
+.psmc-ui-option {
+  display: flex;
+  align-items: center;
+  gap: var(--psmc-ui-space-3);
+  box-sizing: border-box;
+  min-height: var(--psmc-ui-option-height);
+  padding: 0 var(--psmc-ui-space-3);
+  border-radius: var(--psmc-ui-radius-sm);
+  font-family: var(--psmc-ui-text-body-sm-family);
+  font-size: var(--psmc-ui-text-body-sm-size);
+  line-height: var(--psmc-ui-text-body-sm-line-height);
+  font-weight: var(--psmc-ui-text-body-sm-weight);
+  color: var(--psmc-ui-ink);
+  cursor: default;
+  outline: none;
+}
+
+.psmc-ui-option[data-hovered],
+.psmc-ui-option[data-focused] {
+  background: var(--psmc-ui-brand-soft);
+}
+
+.psmc-ui-option[data-focus-visible] {
+  outline: var(--psmc-ui-focus-ring-width) solid var(--psmc-ui-brand-strong);
+  outline-offset: var(--psmc-ui-focus-ring-inset);
+}
+
+.psmc-ui-option[data-disabled] {
+  color: var(--psmc-ui-ink-subtle);
+  cursor: not-allowed;
+}
+
+.psmc-ui-option__label {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* Two-line option: the label, then the description in caption ink-subtle (ListBoxItem description). */
+.psmc-ui-option__body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  padding: var(--psmc-ui-space-2) 0;
+}
+
+.psmc-ui-option__description {
+  font-family: var(--psmc-ui-text-caption-family);
+  font-size: var(--psmc-ui-text-caption-size);
+  line-height: var(--psmc-ui-text-caption-line-height);
+  font-weight: var(--psmc-ui-text-caption-weight);
+  color: var(--psmc-ui-ink-subtle);
+}
+
+/* The check of the selected option sits on the right. Other options keep the space, unseen. */
+.psmc-ui-option__check {
+  flex: none;
+  width: var(--psmc-ui-icon-md);
+  height: var(--psmc-ui-icon-md);
+  color: var(--psmc-ui-brand-strong);
+  visibility: hidden;
+}
+
+.psmc-ui-option[data-selected] .psmc-ui-option__check {
+  visibility: visible;
+}
+
+/* The keyboard shortcut of a menu item, on the right in the mono face (Menu MenuItem shortcut). */
+.psmc-ui-option__shortcut {
+  flex: none;
+  margin-left: auto;
+  font-family: var(--psmc-ui-text-mono-family);
+  font-size: var(--psmc-ui-text-mono-size);
+  line-height: var(--psmc-ui-text-mono-line-height);
+  font-weight: var(--psmc-ui-text-mono-weight);
+  color: var(--psmc-ui-ink-subtle);
+}
+
+/* The matched text of a ComboBox option: an underline in brand-strong, with the text colour unchanged. */
+.psmc-ui-option mark {
+  background: none;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--psmc-ui-brand-strong);
+  text-decoration-thickness: var(--psmc-ui-underline-thick);
+  text-underline-offset: var(--psmc-ui-underline-offset);
+}
+
+/* Sections: an overline heading, and a rule between each section and the one before it. */
+.psmc-ui-list-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--psmc-ui-hairline-gap);
+}
+
+.psmc-ui-list-section + .psmc-ui-list-section {
+  margin-top: var(--psmc-ui-space-1);
+  padding-top: var(--psmc-ui-space-1);
+  border-top: var(--psmc-ui-border-thin) solid var(--psmc-ui-line);
+}
+
+.psmc-ui-list-section__title {
+  margin: 0;
+  padding: var(--psmc-ui-space-3) var(--psmc-ui-space-3) var(--psmc-ui-space-1);
+  font-family: var(--psmc-ui-text-overline-family);
+  font-size: var(--psmc-ui-text-overline-size);
+  line-height: var(--psmc-ui-text-overline-line-height);
+  font-weight: var(--psmc-ui-text-overline-weight);
+  letter-spacing: var(--psmc-ui-text-overline-letter-spacing);
+  text-transform: var(--psmc-ui-text-overline-transform);
+  color: var(--psmc-ui-ink-subtle);
+}

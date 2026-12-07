@@ -18,6 +18,17 @@ body {
   padding: var(--psmc-ui-space-6);
 }
 
+/* Toast stories: React Aria portals the toast region, so the story frame cannot contain it. The region is fixed to
+   the viewport corner in the component, and this story-only rule places it in the flow (the component stylesheet is
+   unchanged, and this file is not shipped). */
+.psmc-ui-toast-region {
+  position: absolute;
+  top: var(--psmc-ui-space-6);
+  left: var(--psmc-ui-space-6);
+  right: auto;
+  bottom: auto;
+}
+
 /* Layout helpers for stories only. */
 .psmc-ui-story-stack {
   display: flex;

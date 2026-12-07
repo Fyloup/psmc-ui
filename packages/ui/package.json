@@ -117,7 +117,82 @@
       "types": "./dist/Tabs/index.d.ts",
       "import": "./dist/Tabs/index.js"
     },
-    "./tabs.css": "./dist/tabs.css"
+    "./tabs.css": "./dist/tabs.css",
+    "./toggle-button": {
+      "types": "./dist/ToggleButton/index.d.ts",
+      "import": "./dist/ToggleButton/index.js"
+    },
+    "./toggle-button.css": "./dist/toggle-button.css",
+    "./toolbar": {
+      "types": "./dist/Toolbar/index.d.ts",
+      "import": "./dist/Toolbar/index.js"
+    },
+    "./toolbar.css": "./dist/toolbar.css",
+    "./search-field": {
+      "types": "./dist/SearchField/index.d.ts",
+      "import": "./dist/SearchField/index.js"
+    },
+    "./search-field.css": "./dist/search-field.css",
+    "./number-field": {
+      "types": "./dist/NumberField/index.d.ts",
+      "import": "./dist/NumberField/index.js"
+    },
+    "./number-field.css": "./dist/number-field.css",
+    "./slider": {
+      "types": "./dist/Slider/index.d.ts",
+      "import": "./dist/Slider/index.js"
+    },
+    "./slider.css": "./dist/slider.css",
+    "./drop-zone": {
+      "types": "./dist/DropZone/index.d.ts",
+      "import": "./dist/DropZone/index.js"
+    },
+    "./drop-zone.css": "./dist/drop-zone.css",
+    "./list-box": {
+      "types": "./dist/ListBox/index.d.ts",
+      "import": "./dist/ListBox/index.js"
+    },
+    "./list-box.css": "./dist/list-box.css",
+    "./combo-box": {
+      "types": "./dist/ComboBox/index.d.ts",
+      "import": "./dist/ComboBox/index.js"
+    },
+    "./combo-box.css": "./dist/combo-box.css",
+    "./tag-group": {
+      "types": "./dist/TagGroup/index.d.ts",
+      "import": "./dist/TagGroup/index.js"
+    },
+    "./tag-group.css": "./dist/tag-group.css",
+    "./menu": {
+      "types": "./dist/Menu/index.d.ts",
+      "import": "./dist/Menu/index.js"
+    },
+    "./menu.css": "./dist/menu.css",
+    "./breadcrumbs": {
+      "types": "./dist/Breadcrumbs/index.d.ts",
+      "import": "./dist/Breadcrumbs/index.js"
+    },
+    "./breadcrumbs.css": "./dist/breadcrumbs.css",
+    "./disclosure": {
+      "types": "./dist/Disclosure/index.d.ts",
+      "import": "./dist/Disclosure/index.js"
+    },
+    "./disclosure.css": "./dist/disclosure.css",
+    "./progress-bar": {
+      "types": "./dist/ProgressBar/index.d.ts",
+      "import": "./dist/ProgressBar/index.js"
+    },
+    "./progress-bar.css": "./dist/progress-bar.css",
+    "./meter": {
+      "types": "./dist/Meter/index.d.ts",
+      "import": "./dist/Meter/index.js"
+    },
+    "./meter.css": "./dist/meter.css",
+    "./toast": {
+      "types": "./dist/Toast/index.d.ts",
+      "import": "./dist/Toast/index.js"
+    },
+    "./toast.css": "./dist/toast.css"
   },
   "files": [
     "dist",

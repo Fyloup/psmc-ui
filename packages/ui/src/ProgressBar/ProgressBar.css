@@ -1,0 +1,71 @@
+@import "../shared/field/field.css";
+
+/* ProgressBar (openspec task 6.1, reference .psmc-progress). The label and the value text share a row. The track
+   is a slider-track high line rail, and the brand fill is as wide as React Aria's percentage. The indeterminate
+   fill is a 30% segment that moves along the track with keyframes. Under reduced motion it moves slowly (4s)
+   instead of stopping, so the bar still shows activity (design.md P7). The default width is meter-width, as the
+   reference uses the meter width for progress bars. */
+
+.psmc-ui-progress-bar {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--psmc-ui-space-2);
+  width: var(--psmc-ui-meter-width);
+  max-width: 100%;
+}
+
+.psmc-ui-progress-bar__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--psmc-ui-space-2);
+}
+
+.psmc-ui-progress-bar__value {
+  font-family: var(--psmc-ui-text-body-sm-family);
+  font-size: var(--psmc-ui-text-body-sm-size);
+  line-height: var(--psmc-ui-text-body-sm-line-height);
+  font-weight: var(--psmc-ui-text-body-sm-weight);
+  color: var(--psmc-ui-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.psmc-ui-progress-bar__track {
+  position: relative;
+  box-sizing: border-box;
+  height: var(--psmc-ui-slider-track);
+  overflow: hidden;
+  border-radius: var(--psmc-ui-radius-pill);
+  background: var(--psmc-ui-line);
+}
+
+.psmc-ui-progress-bar__fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  border-radius: var(--psmc-ui-radius-pill);
+  background: var(--psmc-ui-brand);
+}
+
+.psmc-ui-progress-bar__fill--indeterminate {
+  width: 30%;
+  animation: psmc-ui-progress-bar-slide 1.4s ease-in-out infinite;
+}
+
+@keyframes psmc-ui-progress-bar-slide {
+  from {
+    left: -30%;
+  }
+
+  to {
+    left: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .psmc-ui-progress-bar__fill--indeterminate {
+    animation-duration: 4s;
+  }
+}

@@ -8,7 +8,7 @@ Facts checked for this change:
 
 - `react-aria-components` 1.22.1 (installed, unchanged) exports every Phase 2 part: `Menu`, `MenuTrigger`, `MenuItem`, `MenuSection`, `SubmenuTrigger`, `Keyboard`, `ComboBox`, `SearchField`, `NumberField`, `ToggleButton`, `ToggleButtonGroup`, `Toolbar`, `Disclosure`, `DisclosureGroup`, `DisclosurePanel`, `Breadcrumbs`, `Breadcrumb`, `ProgressBar`, `Meter`, `TagGroup`, `TagList`, `Tag`, `ListBox`, `ListBoxItem`, `ListBoxSection`, `Slider`, `SliderTrack`, `SliderFill`, `SliderThumb`, `SliderOutput`, `DropZone` and `FileTrigger`. Toast exists only as `UNSTABLE_Toast`, `UNSTABLE_ToastRegion`, `UNSTABLE_ToastList`, `UNSTABLE_ToastContent` and `UNSTABLE_ToastQueue` (react-stately's `ToastQueue`, with `maxVisibleToasts` and a per-toast `timeout`).
 - Data attributes used for styling: `data-expanded` (Disclosure), `data-drop-target` (DropZone), `data-dragging` and `data-hovered` (SliderThumb), `data-selected` (ToggleButton, Tag, options), `data-has-submenu` and `data-open` (MenuItem), `data-empty` (SearchField, TagList), `data-current` (Breadcrumb), `data-allows-removing` (Tag).
-- `ComboBox` has `allowsEmptyCollection`, and `ListBox` and `TagList` have `renderEmptyState`. `DropZone` accepts `aria-describedby` but has no invalid state.
+- `ComboBox` has `allowsEmptyCollection`, and `ListBox` and `TagList` have `renderEmptyState`. `DropZone` has no invalid state, and its focusable element (a visually hidden button) takes only `aria-label` and `aria-labelledby`: `aria-describedby` is filtered out.
 - `bundle.css` has rules for every Phase 2 component (`psmc-option`, `psmc-kbd`, `psmc-list-header`, `psmc-field-btn`, `psmc-toggle`, `psmc-segmented`, `psmc-toolbar`, `psmc-chip`, `psmc-slider-*`, `psmc-meter`, `psmc-progress`, `psmc-toast-*`, `psmc-breadcrumbs`, `psmc-disclosure-*`, `psmc-dropzone`). Most raw values map to existing tokens (for example 36px is `control-sm`, 32px `chip-height`, 380px `toast-width`, 1.5px `border-strong`, 2px `hairline-gap`, 24px divider `separator-vertical`). The exceptions are listed in P0.
 - The Phase 1 `Select` keeps its option, check and section styles in `Select.css`.
 
@@ -61,14 +61,13 @@ One folder per README: `ToggleButton/` (ToggleButton, ToggleButtonGroup), `Toolb
 
 Visual props added, all of which change appearance only:
 - Fields (SearchField, NumberField, ComboBox, Slider, ProgressBar, Meter, TagGroup): `label`, and where the field family has them, `description`, `errorMessage` and `isOptional`, through the shared field parts.
-- ToggleButton `icon`. MenuItem `icon` and `shortcut`. ListBoxItem `description`. MenuSection, ComboBoxSection and ListBoxSection `title`. ComboBox `emptyMessage`. Meter `tone`. Disclosure `title` and `level` (heading level, default 3). DropZone `title`, `description`, `isInvalid` and `errorMessage`.
+- ToggleButton `icon`. MenuItem `icon` and `shortcut`. ListBoxItem `description`. MenuSection, ComboBoxSection and ListBoxSection `title`. ComboBox `emptyMessage`. Meter `tone`. Disclosure `title` and `level` (heading level, default 3). DropZone `title` and `description`.
 
 ### P4. Field buttons join the shared field parts
 The 36px round field button (`psmc-field-btn`: `ink-subtle` icon, `brand-soft` hover, `line-strong` when disabled) is used by the SearchField clear button, the NumberField steppers and the ComboBox chevron. It moves into `shared/field/field.css` as `psmc-ui-field-button`, applied to React Aria `Button`s, with the `separator-vertical` `line` divider for NumberField.
 
-### P5. DropZone error description follows the Button precedent
-React Aria's DropZone has no invalid state, but the README needs one, so `isInvalid` and `errorMessage` are visual props. The message gets an id from `useId`, and DropZone passes `aria-describedby` to it only when the consumer gave none. This is the pattern the owner approved for the pending Button label (D7): an id link between a PSMC-rendered text and the React Aria element, with no state or event logic.
-- *Alternative*: leave the message unlinked. Rejected because a screen reader user would not hear why the file was refused.
+### P5. DropZone has no invalid state
+The README shows an invalid DropZone, but React Aria 1.22.1's DropZone has no invalid state and drops `aria-describedby`, so an error message could not be linked without adding behaviour. The owner chose to drop `isInvalid` and `errorMessage`: DropZone ships its default, hover, focus, drop-target and disabled looks only. Consumers report rejected files next to the zone, for example with a Toast, and the skill says so. The PARITY.md entry records the README invalid state as not reproduced.
 
 ### P6. Toast
 - `UNSTABLE_ToastRegion` is React Aria's region with the PSMC class: fixed at the bottom right, inset by `space-6`, a column of `toast-width` with `space-3` gaps. Its children default to rendering each queued toast as `UNSTABLE_Toast`. A consumer may still pass React Aria's render function.
@@ -107,7 +106,7 @@ One changeset: `@fyloup/psmc-ui` minor (0.2.0), `@fyloup/psmc-tokens` minor (new
 - [Drag-and-drop and pointer-drag states are flaky in screenshots] → The drop target is produced by dispatched drag events, which React Aria handles synchronously. Slider dragging is not captured, only hover and focus.
 - [Toasts are fixed to the viewport corner, so stories could overlap other content] → A story-only class places the region in the story frame. The component CSS is unchanged.
 - [jsdom has limited drag-and-drop and layout support] → DropZone and Slider unit tests cover keyboard paths and attributes. Drop target and thumb positions are checked in Playwright.
-- [The DropZone `aria-describedby` link is a small piece of wiring] → It follows the owner-approved D7 pattern and is limited to an id link. It is listed in the summary for the owner's review.
+- [DropZone shows no invalid state although the README does] → The owner chose this over unlinked or name-linked messages (P5); the skill tells consumers how to report rejected files.
 
 ## Migration Plan
 

@@ -4,7 +4,7 @@ import { defineConfig, devices } from "@playwright/test";
 // Baselines are only generated in the pinned Playwright container (tests/visual/docker.sh).
 export default defineConfig({
   testDir: ".",
-  testMatch: /(stories|overlays|forms)\.spec\.ts/,
+  testMatch: /(stories|overlays|forms|actions|status|navigation)\.spec\.ts/,
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,

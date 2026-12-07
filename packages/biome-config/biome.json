@@ -79,7 +79,10 @@
             "elements": {
               "button": "Use Button from @fyloup/psmc-ui instead of a raw <button>.",
               "dialog": "Use Modal with Dialog from @fyloup/psmc-ui instead of a raw <dialog>.",
-              "select": "Use Select from @fyloup/psmc-ui instead of a raw <select>."
+              "select": "Use Select from @fyloup/psmc-ui instead of a raw <select>.",
+              "progress": "Use ProgressBar from @fyloup/psmc-ui instead of a raw <progress>.",
+              "meter": "Use Meter from @fyloup/psmc-ui instead of a raw <meter>.",
+              "details": "Use Disclosure from @fyloup/psmc-ui instead of a raw <details>."
             }
           }
         }
@@ -93,6 +96,9 @@
     { "path": "./plugins/no-raw-radio.grit", "resolutionKind": "config" },
     { "path": "./plugins/no-raw-range.grit", "resolutionKind": "config" },
     { "path": "./plugins/no-raw-date.grit", "resolutionKind": "config" },
+    { "path": "./plugins/no-raw-search.grit", "resolutionKind": "config" },
+    { "path": "./plugins/no-raw-number.grit", "resolutionKind": "config" },
+    { "path": "./plugins/no-raw-file.grit", "resolutionKind": "config" },
     { "path": "./plugins/no-role-dialog.grit", "resolutionKind": "config" },
     {
       "path": "./plugins/css-colour-functions.grit",

@@ -49,4 +49,16 @@ export const contrastPairs: ContrastPair[] = [
     kind: "non-text",
     component: "Field focus ring",
   },
+  {
+    fg: "ink-subtle",
+    bg: "surface-raised",
+    kind: "non-text",
+    component: "Field button icon",
+  },
+  {
+    fg: "brand-strong",
+    bg: "brand-soft",
+    kind: "non-text",
+    component: "Field button hovered icon",
+  },
 ];

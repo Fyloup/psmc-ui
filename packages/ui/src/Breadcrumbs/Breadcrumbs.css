@@ -1,0 +1,52 @@
+/* Breadcrumbs (openspec task 5.2, reference .psmc-breadcrumbs). A body-sm row with space-2 gaps. The psmc-ui
+   Link inside a Breadcrumb is restyled here (design.md P8): ink-muted text, an underline that appears on hover
+   in ink, and the focus ring. The separator is ink-subtle, and the current page is ink. States come from React
+   Aria data attributes and aria-current only. */
+
+.psmc-ui-breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--psmc-ui-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--psmc-ui-text-body-sm-family);
+  font-size: var(--psmc-ui-text-body-sm-size);
+  line-height: var(--psmc-ui-text-body-sm-line-height);
+  font-weight: var(--psmc-ui-text-body-sm-weight);
+  color: var(--psmc-ui-ink-muted);
+}
+
+.psmc-ui-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--psmc-ui-space-2);
+}
+
+.psmc-ui-breadcrumb__separator {
+  color: var(--psmc-ui-ink-subtle);
+}
+
+.psmc-ui-breadcrumbs .psmc-ui-link {
+  color: var(--psmc-ui-ink-muted);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: var(--psmc-ui-underline-offset);
+}
+
+.psmc-ui-breadcrumbs .psmc-ui-link:hover,
+.psmc-ui-breadcrumbs .psmc-ui-link[data-hovered] {
+  color: var(--psmc-ui-ink);
+  text-decoration-color: currentColor;
+}
+
+.psmc-ui-breadcrumbs .psmc-ui-link[data-focus-visible] {
+  outline: var(--psmc-ui-focus-ring-width) solid var(--psmc-ui-brand-strong);
+  outline-offset: var(--psmc-ui-focus-ring-offset);
+  border-radius: var(--psmc-ui-radius-xs);
+}
+
+.psmc-ui-breadcrumbs [aria-current] {
+  color: var(--psmc-ui-ink);
+}
