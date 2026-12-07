@@ -1,13 +1,13 @@
 {
   "name": "@fyloup/psmc-ui",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "private": false,
   "type": "module",
   "description": "PSMC UI components built on React Aria Components.",
   "license": "UNLICENSED",
   "dependencies": {
     "@fyloup/psmc-icons": "0.1.0",
-    "@fyloup/psmc-tokens": "0.1.0",
+    "@fyloup/psmc-tokens": "0.2.0",
     "react-aria": "3.53.1",
     "react-aria-components": "1.22.1"
   },

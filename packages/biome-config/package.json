@@ -1,6 +1,6 @@
 {
   "name": "@fyloup/psmc-biome-config",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": false,
   "type": "module",
   "description": "Biome shareable config that steers consumers to psmc-ui and the PSMC design tokens.",
