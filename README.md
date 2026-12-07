@@ -2,7 +2,7 @@
 
 React components for the PSMC design system, built on React Aria Components. psmc-ui only applies the PSMC look. React Aria provides the props, behaviour and accessibility, and psmc-ui does not change them.
 
-Phase 1 is in progress. The specification and design are in `openspec/changes/add-psmc-ui-phase-1`.
+Phases 1 and 2 are implemented. The specifications are in `openspec/specs/`, and changes in progress or archived are in `openspec/changes/`. The Storybook documentation is at https://fyloup.github.io/psmc-ui/.
 
 ## Packages
 

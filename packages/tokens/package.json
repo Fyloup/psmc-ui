@@ -22,7 +22,8 @@
     "./grid.css": "./dist/grid.css"
   },
   "files": [
-    "dist"
+    "dist",
+    "README.md"
   ],
   "sideEffects": [
     "**/*.css"
