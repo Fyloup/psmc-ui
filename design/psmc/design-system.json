@@ -263,10 +263,10 @@
     "Icons"
   ],
   "lastChange": {
-    "at": "2026-11-27T11:14:00Z",
+    "at": "2026-12-07T09:18:00Z",
     "by": "Philippe Sirvente-Maroto",
     "via": "Claude",
-    "note": "Tokens manquants de la phase 1 : famille stroke, opacity, soulignements, infobulle, styles button-sm, button-lg, overline"
+    "note": "8 tokens : segment-height, segment-inset, slider-hit, slider-width, meter-width, number-field-width (size) ; slider-thumb-border, slider-thumb-border-hover (stroke)"
   },
   "layout": "files",
   "libraries": [

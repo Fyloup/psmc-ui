@@ -1,8 +1,8 @@
 {
   "source": {
     "url": "https://claude.ai/artifact/2YAkmuQkhdMtxemUEBUg28",
-    "artifactVersion": "1795778026-8418",
-    "syncedAt": "2026-11-27"
+    "artifactVersion": "1796635097-6195",
+    "syncedAt": "2026-12-07"
   },
   "note": "Read-only mirror of the PSMC Claude Design system. Do not edit by hand; sync with .claude/skills/sync-psmc-design.",
   "files": {
@@ -136,8 +136,8 @@
     "components/bundle.css": "202d7999f24ef08cb73511ce2f542432334d418a10177f39a7008eee06cd33e3",
     "components/bundle.js": "8f33fb056e8f4918c426a40a9942ca41aa13592d82cc21d794ed635126e9b8ca",
     "components/index.d.ts": "05b3d378000c839f026af0dfffaaf44028308b3cec4d266848e613c42ab2ebc2",
-    "design-system.json": "ee63107f1af5e0ec3513e6c8c4290d3b9d31cc6fb63bc1558f91d0e1f02d43fe",
+    "design-system.json": "51a9849b59c50f7c2d157e7ecab077406d8289c88a4e45619149b522d244a4e1",
     "tokens.css": "46a5c97b366c2cb0db67992fcf49d1c32c7ac7a7af3a0642a6e648d5f726b429",
-    "tokens.json": "1b568fa7130d104429e1b2793e473d4315e38194d071330d2de1dd731463b5aa"
+    "tokens.json": "291dc22b1bd9ec1326a7d7d05e554c6905582bdf29229418695435ba69dd70e5"
   }
 }
