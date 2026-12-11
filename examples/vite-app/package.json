@@ -10,13 +10,13 @@
   },
   "dependencies": {
     "@fyloup/psmc-icons": "0.1.0",
-    "@fyloup/psmc-ui": "0.2.0",
+    "@fyloup/psmc-ui": "0.3.0",
     "@internationalized/date": "3.12.4",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@fyloup/psmc-biome-config": "0.2.0",
+    "@fyloup/psmc-biome-config": "0.3.0",
     "vite": "8.4.0"
   }
 }
