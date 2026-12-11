@@ -1,0 +1,43 @@
+/* Status pill (reference .psmc-status): badge-height, pill radius and a soft background per status. */
+.psmc-ui-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--psmc-ui-space-1);
+  box-sizing: border-box;
+  height: var(--psmc-ui-badge-height);
+  padding: 0 var(--psmc-ui-space-2);
+  border-radius: var(--psmc-ui-radius-pill);
+  white-space: nowrap;
+}
+
+.psmc-ui-status__icon {
+  display: inline-flex;
+  width: var(--psmc-ui-icon-xs);
+  height: var(--psmc-ui-icon-xs);
+  flex: none;
+}
+
+.psmc-ui-status__icon > svg {
+  width: 100%;
+  height: 100%;
+}
+
+.psmc-ui-status--success {
+  background: var(--psmc-ui-success-soft);
+  color: var(--psmc-ui-success);
+}
+
+.psmc-ui-status--warning {
+  background: var(--psmc-ui-warning-soft);
+  color: var(--psmc-ui-warning);
+}
+
+.psmc-ui-status--danger {
+  background: var(--psmc-ui-danger-soft);
+  color: var(--psmc-ui-danger);
+}
+
+.psmc-ui-status--info {
+  background: var(--psmc-ui-brand-soft);
+  color: var(--psmc-ui-brand-strong);
+}

@@ -132,6 +132,28 @@ describe("raw native controls (noRestrictedElements and GritQL plugins)", () => 
       );
     }
   });
+  it("flags the other native date inputs, naming DateField or DatePicker", () => {
+    for (const type of ["datetime-local", "month", "week"]) {
+      expectFlagged(
+        {
+          "src/a.tsx": `export const x = <input type="${type}" name="n" />;\n`,
+        },
+        "Use DateField or DatePicker from @fyloup/psmc-ui",
+      );
+    }
+  });
+  it("flags a raw time input, naming TimeField", () => {
+    expectFlagged(
+      { "src/a.tsx": 'export const x = <input type="time" name="n" />;\n' },
+      "Use TimeField from @fyloup/psmc-ui",
+    );
+  });
+  it("flags a raw table, naming Table", () => {
+    expectFlagged(
+      { "src/a.tsx": "export const x = <table />;\n" },
+      "Use Table from @fyloup/psmc-ui",
+    );
+  });
   it("flags raw search, number and file inputs, naming the PSMC replacement", () => {
     const cases: [string, string][] = [
       ["search", "Use SearchField from @fyloup/psmc-ui"],

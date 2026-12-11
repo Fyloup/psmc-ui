@@ -1,0 +1,51 @@
+@import "../shared/field/field.css";
+
+/* DateField and TimeField (reference .psmc-datefield). The label, description, error and control box come from
+   shared/field/field.css. The segments use tabular numerals, and the focused segment is brand-soft with brand-strong
+   text (design.md P4). The date pickers import this file for the same segments. */
+
+.psmc-ui-date-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--psmc-ui-space-2);
+  box-sizing: border-box;
+  width: var(--psmc-ui-field-width);
+  max-width: 100%;
+}
+
+.psmc-ui-date-field__control {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  font-variant-numeric: tabular-nums;
+  cursor: text;
+}
+
+.psmc-ui-date-segment {
+  box-sizing: border-box;
+  padding: var(--psmc-ui-date-segment-padding-y)
+    var(--psmc-ui-date-segment-padding-x);
+  border-radius: var(--psmc-ui-radius-xs);
+  color: var(--psmc-ui-ink);
+  font-variant-numeric: tabular-nums;
+  outline: none;
+  caret-color: var(--psmc-ui-brand-strong);
+}
+
+.psmc-ui-date-segment--literal {
+  padding: 0 var(--psmc-ui-date-segment-padding-y);
+  color: var(--psmc-ui-ink-subtle);
+}
+
+.psmc-ui-date-segment[data-placeholder] {
+  color: var(--psmc-ui-ink-subtle);
+}
+
+.psmc-ui-date-segment[data-focused] {
+  background: var(--psmc-ui-brand-soft);
+  color: var(--psmc-ui-brand-strong);
+}
+
+.psmc-ui-date-segment[data-disabled] {
+  color: var(--psmc-ui-ink-subtle);
+}

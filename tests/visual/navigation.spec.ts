@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures.ts";
 
 // Navigation behaviour that needs computed styles (openspec task 5.3): the Disclosure icon turns with a transition
 // normally, and without one under prefers-reduced-motion (the reduced-motion default of this suite is "reduce").

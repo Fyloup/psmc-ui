@@ -16,6 +16,13 @@ describe("utility re-exports (4.4)", () => {
     expect(ui.Group).toBe(rac.Group);
   });
 
+  it("re-exports the collection helpers unchanged (design.md P7)", () => {
+    expect(ui.useDragAndDrop).toBe(rac.useDragAndDrop);
+    expect(ui.useListData).toBe(rac.useListData);
+    expect(ui.useTreeData).toBe(rac.useTreeData);
+    expect(ui.useAsyncList).toBe(rac.useAsyncList);
+  });
+
   it("lists styles.css imports in the required order", () => {
     const css = readFileSync(
       join(import.meta.dirname, "..", "src", "styles.css"),

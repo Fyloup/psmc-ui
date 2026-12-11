@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures.ts";
 
 // Status behaviour that needs computed styles (openspec task 6.1): the indeterminate ProgressBar moves more
 // slowly under prefers-reduced-motion than otherwise, so it keeps showing activity (design.md P7).

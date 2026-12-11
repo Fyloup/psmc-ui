@@ -1,0 +1,169 @@
+/* Calendar and RangeCalendar (reference .psmc-calendar). The month heading sits between two tertiary sm icon
+   buttons. Days are round option-height circles in the calendar-day style; a range is one brand-soft band whose
+   ends are brand circles, and the band runs only towards the inside of the range (flipped under dir="rtl"). The
+   states come from React Aria's data attributes (design.md P6). */
+
+.psmc-ui-calendar {
+  box-sizing: border-box;
+  width: var(--psmc-ui-calendar-width);
+  color: var(--psmc-ui-ink);
+}
+
+.psmc-ui-calendar--multi {
+  width: auto;
+}
+
+.psmc-ui-calendar__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--psmc-ui-space-2);
+  margin-bottom: var(--psmc-ui-space-2);
+}
+
+.psmc-ui-calendar__heading {
+  margin: 0;
+  color: var(--psmc-ui-ink);
+  text-align: center;
+}
+
+.psmc-ui-calendar__months {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--psmc-ui-space-8);
+}
+
+.psmc-ui-calendar__grid {
+  border-collapse: separate;
+  border-spacing: 0 var(--psmc-ui-hairline-gap);
+  width: 100%;
+}
+
+.psmc-ui-calendar__weekday {
+  height: var(--psmc-ui-calendar-weekday-height);
+  padding: 0;
+  color: var(--psmc-ui-ink-subtle);
+  text-align: center;
+  vertical-align: middle;
+}
+
+/* The cell is the range band; the day is the circle inside it. */
+.psmc-ui-calendar__cell {
+  width: var(--psmc-ui-option-height);
+  height: var(--psmc-ui-option-height);
+  padding: 0;
+  text-align: center;
+  vertical-align: middle;
+  outline: none;
+}
+
+.psmc-ui-calendar__day {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--psmc-ui-option-height);
+  height: var(--psmc-ui-option-height);
+  margin: 0 auto;
+  border: var(--psmc-ui-border-strong) solid transparent;
+  border-radius: 50%;
+  color: var(--psmc-ui-ink);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.psmc-ui-calendar__cell[data-outside-month] .psmc-ui-calendar__day {
+  color: var(--psmc-ui-ink-subtle);
+}
+
+.psmc-ui-calendar__cell[data-today] .psmc-ui-calendar__day {
+  border-color: var(--psmc-ui-brand-strong);
+  color: var(--psmc-ui-brand-strong);
+}
+
+.psmc-ui-calendar__cell[data-unavailable] .psmc-ui-calendar__day {
+  color: var(--psmc-ui-ink-subtle);
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+.psmc-ui-calendar__cell[data-hovered] .psmc-ui-calendar__day {
+  background: var(--psmc-ui-brand-soft);
+}
+
+.psmc-ui-calendar__cell[data-focus-visible] .psmc-ui-calendar__day {
+  outline: var(--psmc-ui-focus-ring-width) solid var(--psmc-ui-brand-strong);
+  outline-offset: var(--psmc-ui-focus-ring-offset);
+}
+
+.psmc-ui-calendar__cell[data-selected] .psmc-ui-calendar__day {
+  border-color: var(--psmc-ui-brand);
+  background: var(--psmc-ui-brand);
+  color: var(--psmc-ui-on-brand);
+}
+
+/* Range: the band between the ends, and the ends as brand circles. */
+
+.psmc-ui-calendar--range .psmc-ui-calendar__cell[data-selected] {
+  background: var(--psmc-ui-brand-soft);
+}
+
+.psmc-ui-calendar--range .psmc-ui-calendar__cell[data-selection-start] {
+  background: linear-gradient(
+    to right,
+    transparent 50%,
+    var(--psmc-ui-brand-soft) 50%
+  );
+}
+
+.psmc-ui-calendar--range .psmc-ui-calendar__cell[data-selection-end] {
+  background: linear-gradient(
+    to left,
+    transparent 50%,
+    var(--psmc-ui-brand-soft) 50%
+  );
+}
+
+.psmc-ui-calendar--range
+  .psmc-ui-calendar__cell[data-selection-start][data-selection-end] {
+  background: none;
+}
+
+.psmc-ui-calendar--range
+  .psmc-ui-calendar__cell[data-selected]
+  .psmc-ui-calendar__day {
+  border-color: var(--psmc-ui-brand-soft);
+  background: transparent;
+  color: var(--psmc-ui-ink);
+}
+
+.psmc-ui-calendar--range
+  .psmc-ui-calendar__cell[data-selection-start]
+  .psmc-ui-calendar__day,
+.psmc-ui-calendar--range
+  .psmc-ui-calendar__cell[data-selection-end]
+  .psmc-ui-calendar__day {
+  border-color: var(--psmc-ui-brand);
+  background: var(--psmc-ui-brand);
+  color: var(--psmc-ui-on-brand);
+}
+
+[dir="rtl"]
+  .psmc-ui-calendar--range
+  .psmc-ui-calendar__cell[data-selection-start] {
+  background: linear-gradient(
+    to left,
+    transparent 50%,
+    var(--psmc-ui-brand-soft) 50%
+  );
+}
+
+[dir="rtl"]
+  .psmc-ui-calendar--range
+  .psmc-ui-calendar__cell[data-selection-end] {
+  background: linear-gradient(
+    to right,
+    transparent 50%,
+    var(--psmc-ui-brand-soft) 50%
+  );
+}

@@ -30,6 +30,10 @@ const UTILITIES = [
   "I18nProvider",
   "Virtualizer",
   "Group",
+  "useDragAndDrop",
+  "useListData",
+  "useTreeData",
+  "useAsyncList",
 ];
 
 const componentNames = Object.keys(ui)

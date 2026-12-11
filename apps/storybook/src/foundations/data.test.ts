@@ -40,6 +40,7 @@ describe("Foundations data from tokens.json (9.1)", () => {
       "spacing",
       "radius",
       "size",
+      "layout",
       "stroke",
       "opacity",
     ]);
@@ -103,9 +104,16 @@ describe("Foundations data from tokens.json (9.1)", () => {
     const groups = typeGroups(json);
     expect(groups.map((g) => g.group)).toEqual(["Display", "Text", "Code"]);
     const styles = groups.flatMap((g) => g.rows.map((r) => r.name));
-    expect(styles).toHaveLength(16);
+    expect(styles).toHaveLength(18);
     expect(styles).toEqual(
-      expect.arrayContaining(["overline", "button-sm", "button-lg", "heading"]),
+      expect.arrayContaining([
+        "overline",
+        "button-sm",
+        "button-lg",
+        "heading",
+        "badge",
+        "calendar-day",
+      ]),
     );
     expect(Object.keys(fontStacks(json))).toEqual(["sans", "mono"]);
   });

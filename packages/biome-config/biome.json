@@ -82,7 +82,8 @@
               "select": "Use Select from @fyloup/psmc-ui instead of a raw <select>.",
               "progress": "Use ProgressBar from @fyloup/psmc-ui instead of a raw <progress>.",
               "meter": "Use Meter from @fyloup/psmc-ui instead of a raw <meter>.",
-              "details": "Use Disclosure from @fyloup/psmc-ui instead of a raw <details>."
+              "details": "Use Disclosure from @fyloup/psmc-ui instead of a raw <details>.",
+              "table": "Use Table from @fyloup/psmc-ui instead of a raw <table>. Table handles static data too."
             }
           }
         }
@@ -96,6 +97,7 @@
     { "path": "./plugins/no-raw-radio.grit", "resolutionKind": "config" },
     { "path": "./plugins/no-raw-range.grit", "resolutionKind": "config" },
     { "path": "./plugins/no-raw-date.grit", "resolutionKind": "config" },
+    { "path": "./plugins/no-raw-time.grit", "resolutionKind": "config" },
     { "path": "./plugins/no-raw-search.grit", "resolutionKind": "config" },
     { "path": "./plugins/no-raw-number.grit", "resolutionKind": "config" },
     { "path": "./plugins/no-raw-file.grit", "resolutionKind": "config" },

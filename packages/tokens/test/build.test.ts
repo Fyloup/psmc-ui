@@ -156,8 +156,14 @@ describe("typography and fonts (2.2)", () => {
     const classes = [...typography.matchAll(/\.psmc-ui-text-([\w-]+) \{/g)].map(
       (m) => m[1],
     );
-    expect(classes).toHaveLength(16);
-    for (const name of ["overline", "button-sm", "button-lg"])
+    expect(classes).toHaveLength(18);
+    for (const name of [
+      "overline",
+      "button-sm",
+      "button-lg",
+      "badge",
+      "calendar-day",
+    ])
       expect(classes).toContain(name);
   });
 

@@ -1,10 +1,16 @@
-// Utilities re-exported unchanged from React Aria (library-conventions spec).
+// Utilities re-exported unchanged from React Aria (library-conventions spec). The collection helpers
+// (useDragAndDrop, useListData, useTreeData, useAsyncList) are needed because the consumer lint
+// forbids importing React Aria in apps.
 // React Aria's UNSAFE_PortalProvider is deliberately not re-exported (owner decision): overlays
 // portal to document.body by default.
 export { FocusRing, FocusScope } from "react-aria";
 export {
   Group,
   I18nProvider,
+  useAsyncList,
+  useDragAndDrop,
+  useListData,
+  useTreeData,
   Virtualizer,
   VisuallyHidden,
 } from "react-aria-components";
@@ -20,6 +26,13 @@ export {
   type ButtonSize,
   type ButtonVariant,
 } from "./Button/index.ts";
+// Phase 1 components.
+export {
+  Calendar,
+  type CalendarProps,
+  RangeCalendar,
+  type RangeCalendarProps,
+} from "./Calendar/index.ts";
 export { Card, type CardAction, type CardProps } from "./Card/index.ts";
 export {
   Checkbox,
@@ -36,6 +49,18 @@ export {
   type ComboBoxSectionProps,
 } from "./ComboBox/index.ts";
 export {
+  DateField,
+  type DateFieldProps,
+  TimeField,
+  type TimeFieldProps,
+} from "./DateField/index.ts";
+export {
+  DatePicker,
+  type DatePickerProps,
+  DateRangePicker,
+  type DateRangePickerProps,
+} from "./DatePicker/index.ts";
+export {
   Disclosure,
   DisclosureGroup,
   type DisclosureGroupProps,
@@ -49,7 +74,14 @@ export {
 } from "./DropZone/index.ts";
 export { Fieldset, type FieldsetProps } from "./Fieldset/index.ts";
 export { Form, type FormProps, type FormVariant } from "./Form/index.ts";
-// Phase 1 components.
+export {
+  DropIndicator,
+  type DropIndicatorProps,
+  GridList,
+  GridListItem,
+  type GridListItemProps,
+  type GridListProps,
+} from "./GridList/index.ts";
 export {
   IconButton,
   type IconButtonProps,
@@ -108,7 +140,32 @@ export {
 } from "./Select/index.ts";
 export { Separator, type SeparatorProps } from "./Separator/index.ts";
 export { Slider, type SliderProps } from "./Slider/index.ts";
+export {
+  StatusBadge,
+  type StatusBadgeProps,
+  type StatusBadgeStatus,
+} from "./StatusBadge/index.ts";
 export { Switch, type SwitchProps } from "./Switch/index.ts";
+export {
+  Cell,
+  type CellProps,
+  Column,
+  type ColumnProps,
+  ColumnResizer,
+  type ColumnResizerProps,
+  ResizableTableContainer,
+  type ResizableTableContainerProps,
+  Row,
+  type RowProps,
+  Table,
+  TableBody,
+  type TableBodyProps,
+  TableHeader,
+  type TableHeaderProps,
+  TableLoadMoreItem,
+  type TableLoadMoreItemProps,
+  type TableProps,
+} from "./Table/index.ts";
 export {
   Tab,
   TabList,
@@ -153,3 +210,9 @@ export {
   TooltipTrigger,
   type TooltipTriggerComponentProps,
 } from "./Tooltip/index.ts";
+export {
+  Tree,
+  TreeItem,
+  type TreeItemProps,
+  type TreeProps,
+} from "./Tree/index.ts";

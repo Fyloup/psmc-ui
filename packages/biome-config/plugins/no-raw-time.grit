@@ -1,0 +1,8 @@
+language js
+
+or {
+  `<input $attrs />` where { $attrs <: contains `type="time"` },
+  `<input $attrs>$_</input>` where { $attrs <: contains `type="time"` }
+} as $el where {
+  register_diagnostic(span=$el, message="Use TimeField from @fyloup/psmc-ui instead of a raw time input.")
+}

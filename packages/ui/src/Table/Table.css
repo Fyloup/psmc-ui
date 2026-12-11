@@ -1,0 +1,136 @@
+/* Table family (reference .psmc-table): a surface-raised panel, overline headers, body-sm cells, 1px line
+   rules between rows and none under the last row. Row states come from React Aria's data attributes. */
+
+.psmc-ui-table-panel {
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--psmc-ui-space-2) var(--psmc-ui-space-6) var(--psmc-ui-space-4);
+  background: var(--psmc-ui-surface-raised);
+  border-radius: var(--psmc-ui-radius-lg);
+  overflow-x: auto;
+}
+
+.psmc-ui-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--psmc-ui-ink);
+}
+
+.psmc-ui-resizable-table {
+  width: 100%;
+  overflow-x: auto;
+}
+
+/* Headers */
+
+.psmc-ui-column {
+  position: relative;
+  padding: var(--psmc-ui-space-4) var(--psmc-ui-space-3) var(--psmc-ui-space-3);
+  border-bottom: var(--psmc-ui-border-thin) solid var(--psmc-ui-line);
+  color: var(--psmc-ui-ink-subtle);
+  text-align: start;
+  white-space: nowrap;
+}
+
+.psmc-ui-column--end {
+  text-align: end;
+}
+
+.psmc-ui-column--sorted {
+  color: var(--psmc-ui-ink);
+}
+
+.psmc-ui-column__sort {
+  display: inline-block;
+  width: var(--psmc-ui-icon-xs);
+  height: var(--psmc-ui-icon-xs);
+  margin-inline-start: var(--psmc-ui-space-1);
+  vertical-align: middle;
+  color: var(--psmc-ui-brand-strong);
+}
+
+.psmc-ui-column--selection {
+  width: var(--psmc-ui-check-size);
+  padding-inline-end: 0;
+}
+
+/* Rows and cells. A row or cell draws no browser focus outline: only data-focus-visible shows the ring.
+   The base cell rule comes first, so the row states below keep the higher specificity. */
+
+.psmc-ui-row {
+  outline: none;
+}
+
+.psmc-ui-cell {
+  padding: var(--psmc-ui-space-3);
+  border-bottom: var(--psmc-ui-border-thin) solid var(--psmc-ui-line);
+  color: var(--psmc-ui-ink);
+  vertical-align: middle;
+  /* Only React Aria's keyboard focus shows a ring (data-focus-visible below), never the browser outline. */
+  outline: none;
+}
+
+.psmc-ui-row:last-child > .psmc-ui-cell {
+  border-bottom: 0;
+}
+
+.psmc-ui-cell--end {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.psmc-ui-cell--muted {
+  color: var(--psmc-ui-ink-muted);
+}
+
+.psmc-ui-cell--selection {
+  width: var(--psmc-ui-check-size);
+  padding-inline-end: 0;
+}
+
+.psmc-ui-row[data-hovered] > .psmc-ui-cell {
+  background: var(--psmc-ui-surface);
+}
+
+.psmc-ui-row[data-selected] > .psmc-ui-cell {
+  background: var(--psmc-ui-brand-soft);
+}
+
+.psmc-ui-row[data-focus-visible],
+.psmc-ui-cell[data-focus-visible] {
+  outline: var(--psmc-ui-focus-ring-width) solid var(--psmc-ui-brand-strong);
+  outline-offset: var(--psmc-ui-focus-ring-inset);
+}
+
+/* Column resizing: a 1px line in the column edge. */
+
+.psmc-ui-column-resizer {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  width: var(--psmc-ui-border-thin);
+  background: var(--psmc-ui-line);
+  cursor: col-resize;
+}
+
+.psmc-ui-column-resizer[data-hovered],
+.psmc-ui-column-resizer[data-resizing],
+.psmc-ui-column-resizer[data-focus-visible] {
+  background: var(--psmc-ui-brand-strong);
+}
+
+/* Empty state and loading row */
+
+.psmc-ui-table-empty {
+  padding: var(--psmc-ui-space-6) var(--psmc-ui-space-3);
+  text-align: center;
+  color: var(--psmc-ui-ink-subtle);
+}
+
+.psmc-ui-table-load-more > [role="rowheader"] {
+  padding: var(--psmc-ui-space-3);
+}
+
+.psmc-ui-table-load-more__bar {
+  padding: var(--psmc-ui-space-2) 0;
+}

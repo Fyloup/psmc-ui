@@ -1,8 +1,22 @@
 language js
 
 or {
-  `<input $attrs />` where { $attrs <: contains `type="date"` },
-  `<input $attrs>$_</input>` where { $attrs <: contains `type="date"` }
+  `<input $attrs />` where {
+    $attrs <: or {
+      contains `type="date"`,
+      contains `type="datetime-local"`,
+      contains `type="month"`,
+      contains `type="week"`
+    }
+  },
+  `<input $attrs>$_</input>` where {
+    $attrs <: or {
+      contains `type="date"`,
+      contains `type="datetime-local"`,
+      contains `type="month"`,
+      contains `type="week"`
+    }
+  }
 } as $el where {
   register_diagnostic(span=$el, message="Use DateField or DatePicker from @fyloup/psmc-ui instead of a raw date input.")
 }

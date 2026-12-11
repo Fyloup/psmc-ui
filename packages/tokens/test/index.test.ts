@@ -20,7 +20,8 @@ describe("typed token names (2.4)", () => {
     expect(tokens.stroke).toContain("focus-ring-width");
     expect(tokens.opacity).toContain("grid-opacity");
     expect(tokens.type).toContain("overline");
-    expect(tokens.type).toHaveLength(16);
+    expect(tokens.type).toHaveLength(18);
+    expect(tokens.layout).toContain("calendar-width");
   });
 
   it("types colour names as a union that rejects unknown names", () => {

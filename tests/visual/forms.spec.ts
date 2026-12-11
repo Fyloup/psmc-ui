@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures.ts";
 
 // Computed-style checks for the form components that jsdom cannot resolve (CSS is not applied there).
 // The stories are the same static builds the visual suite screenshots (design.md D11, D12).

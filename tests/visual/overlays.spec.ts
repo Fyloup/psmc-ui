@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures.ts";
 
 // Overlay behaviour that needs a real layout engine (task 6.3): a popover whose trigger sits on the
 // bottom edge of the viewport opens above it, 6px away (--psmc-ui-popover-offset).

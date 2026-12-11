@@ -1,12 +1,12 @@
 {
   "source": {
     "url": "https://claude.ai/artifact/2YAkmuQkhdMtxemUEBUg28",
-    "artifactVersion": "1796635097-6195",
+    "artifactVersion": "1796670566-c389",
     "syncedAt": "2026-12-07"
   },
   "note": "Read-only mirror of the PSMC Claude Design system. Do not edit by hand; sync with .claude/skills/sync-psmc-design.",
   "files": {
-    "README.md": "b1cad0ae9fdc1cc3fe3e7bd8ccdeee3d8f3b420d0021d80bed0fb832a7bd1ba6",
+    "README.md": "09c6a55673116cfae4626ad8e815e2a34f251b6858b2ec40cff48f235b542ad1",
     "archived/components/ProjectCard/README.md": "95461f0ebcf7f234fd72100e9bb6f4da908d4955394a8a7e2ebbe442d1851882",
     "archived/components/ProjectCard/preview.html": "170fc23e33e88b587d1527aad4198d8fd3b076a498c168997f7a2998ef2b4a2b",
     "assets/Icons/README.md": "3e320698a571645995099af7f6c584d4ce2e2e2768e5edc539e38358e6aea011",
@@ -73,8 +73,8 @@
     "components/DropZone/preview.html": "16efe2553d8738de33093d1a16fc43a0b13b9f6787db4543db1fb8c0e2cf178f",
     "components/Form/README.md": "d54c63a5ed0c42ede5b6e1a10d2e3c7c4e2fbcd574a435ab134a287dbdf3f5e6",
     "components/Form/preview.html": "ad6c3d4eb8fe0fc647f589003952ada707cea34a9c697876dcbe1476d09deb4d",
-    "components/GridList/README.md": "ffe5b9166a77af3d2923a3aadc0245cd3841c460983701dec686402fa35baba6",
-    "components/GridList/preview.html": "2faa67238420226ab70b81b803a7fc4c48c2b5c14999f3cd14a5cdc5c570dd0e",
+    "components/GridList/README.md": "4f2865091ee2df4ebda29fecbea41a599caa3f7ab9ef0c40805203008ad05e96",
+    "components/GridList/preview.html": "8f5765a1e614656b4fb074795bc7e1ff0b87151343d5c7372039f1e81eda1169",
     "components/IconButton/README.md": "f13563a4a7f4c8ec880540c02982152d56e7109e8922be4a0a00375d5c2b6a19",
     "components/IconButton/preview.html": "8b04d4a6d3ad8d46233d55dd36216ac1315f9f1d8b2aeed9cdd911e96232b161",
     "components/Link/README.md": "67569cdefc93818c6b544a666329c11f860879e9012600cc9f358548c2630a63",
@@ -109,9 +109,11 @@
     "components/Sheet/preview.html": "cf263a54c95d3486a35459b67f5ed502a105a1b3b941b87ff9454827bcba0164",
     "components/Slider/README.md": "87323dff7204d41dfd290caec2ad464bdd6ad1bbeabc393b91ced41850030171",
     "components/Slider/preview.html": "f93354e1a876c5a480b8a59136587b5efc201b0f0762d2e202ebe6123e5a5581",
+    "components/StatusBadge/README.md": "1d903db28c5f3e4df219f4d5efd4d72f0a388ab2726f580334d4b62648052104",
+    "components/StatusBadge/preview.html": "005b6b420eaf49083a563892a763225a341bc553a985ddcd0c202edc0e587361",
     "components/Switch/README.md": "73405e750b9d89b61eedc5db517b6726784d4183203a3df690cdfa72fe05464e",
     "components/Switch/preview.html": "26c083531229d7321a973c20fbc5b5cdaccf4fea65a05341875c81af08a9453c",
-    "components/Table/README.md": "b04a193c65604822932ff145e0b0f81956d95cc3991fdef8b2478674de603ffe",
+    "components/Table/README.md": "6345eab81742daff9b8e4a01b79ec9687256e8911ac1a8e906fe1dc2ec51eed5",
     "components/Table/preview.html": "3dfcfdbfbf799359628e4138089ee5269ef6710a5ccc9c68efd7036f061236cc",
     "components/Tabs/README.md": "c28cad2c27bfb43d4d53fd5ea8f148b0810d4a7630e9e5611ad377fdb79c2935",
     "components/Tabs/preview.html": "dcd92cbc5dd052a7e8fc34a5c0254c7430fd351000939e65789654d2871f3cb0",
@@ -133,11 +135,11 @@
     "components/Tooltip/preview.html": "507f5951afa85edb297d194b173e1d884b2b73b65a3ff6166e3381d41dd05395",
     "components/Tree/README.md": "93e4603beac6eba4e49b487562ee6e9744146f07a45c48abc29e138b5c9ea3c4",
     "components/Tree/preview.html": "0cbd03b9b3d90c92456b1616609302c5f6cf61219832f30d560a23df33ef11f2",
-    "components/bundle.css": "202d7999f24ef08cb73511ce2f542432334d418a10177f39a7008eee06cd33e3",
+    "components/bundle.css": "79628958bfa76b61557c79262cfb605822b46aa6bdd53a0e5b5b2e7cca596217",
     "components/bundle.js": "8f33fb056e8f4918c426a40a9942ca41aa13592d82cc21d794ed635126e9b8ca",
     "components/index.d.ts": "05b3d378000c839f026af0dfffaaf44028308b3cec4d266848e613c42ab2ebc2",
-    "design-system.json": "51a9849b59c50f7c2d157e7ecab077406d8289c88a4e45619149b522d244a4e1",
+    "design-system.json": "36260662ee131dd5f0bfd1598f5169728af15be61b053d2ccdac98703732a4c7",
     "tokens.css": "46a5c97b366c2cb0db67992fcf49d1c32c7ac7a7af3a0642a6e648d5f726b429",
-    "tokens.json": "291dc22b1bd9ec1326a7d7d05e554c6905582bdf29229418695435ba69dd70e5"
+    "tokens.json": "6e31a84087e8cf5d3905a91a633479e390aa7febc289727a6a03eede655e077d"
   }
 }

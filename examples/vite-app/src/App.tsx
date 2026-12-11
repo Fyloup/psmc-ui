@@ -1,15 +1,23 @@
 import {
   Button,
+  Cell,
   Checkbox,
+  Column,
+  DatePicker,
   Dialog,
   DialogTrigger,
   Form,
   Modal,
+  Row,
   Select,
   SelectItem,
+  StatusBadge,
   Switch,
   Tab,
   TabList,
+  Table,
+  TableBody,
+  TableHeader,
   TabPanel,
   Tabs,
   TextField,
@@ -22,15 +30,66 @@ const TOPICS = [
   { id: "research", label: "Research" },
 ];
 
+const PROJECTS = [
+  {
+    id: "design",
+    name: "Design system",
+    status: "success",
+    statusLabel: "Live",
+    budget: 18000,
+  },
+  {
+    id: "hr",
+    name: "HR portal",
+    status: "warning",
+    statusLabel: "At risk",
+    budget: 42500,
+  },
+  {
+    id: "mobile",
+    name: "Mobile app",
+    status: "info",
+    statusLabel: "In review",
+    budget: 9800,
+  },
+  {
+    id: "legacy",
+    name: "Legacy migration",
+    status: "danger",
+    statusLabel: "Blocked",
+    budget: 61200,
+  },
+] as const;
+
+const BUDGET = new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency: "EUR",
+  maximumFractionDigits: 0,
+});
+
+interface Sort {
+  column: string;
+  direction: "ascending" | "descending";
+}
+
+// The app sorts the rows (psmc-ui does not): the Budget header sets the sort, and the rows follow it.
+function sortProjects(sort: Sort | undefined) {
+  if (!sort) return PROJECTS;
+  const direction = sort.direction === "ascending" ? 1 : -1;
+  return [...PROJECTS].sort((a, b) => (a.budget - b.budget) * direction);
+}
+
 interface Submission {
   name: string;
   topic: string;
+  start: string;
   subscribe: boolean;
 }
 
 export function App() {
   const [isDark, setIsDark] = useState(false);
   const [submitted, setSubmitted] = useState<Submission | null>(null);
+  const [sort, setSort] = useState<Sort>();
 
   useEffect(() => {
     document.documentElement.setAttribute(
@@ -46,6 +105,7 @@ export function App() {
     setSubmitted({
       name: String(data.get("name")),
       topic: TOPICS.find((topic) => topic.id === topicId)?.label ?? topicId,
+      start: String(data.get("start")),
       subscribe: data.get("subscribe") === "on",
     });
   }
@@ -83,12 +143,14 @@ export function App() {
               </SelectItem>
             ))}
           </Select>
+          <DatePicker name="start" label="Start date" isRequired />
           <Checkbox name="subscribe">Send me product updates</Checkbox>
         </Form>
         {submitted ? (
           <p role="status" className="psmc-ui-text-body">
-            Submitted: name {submitted.name}, topic {submitted.topic}, product
-            updates {submitted.subscribe ? "on" : "off"}.
+            Submitted: name {submitted.name}, topic {submitted.topic}, start
+            date {submitted.start}, product updates{" "}
+            {submitted.subscribe ? "on" : "off"}.
           </p>
         ) : null}
       </section>
@@ -109,6 +171,42 @@ export function App() {
             </Dialog>
           </Modal>
         </DialogTrigger>
+      </section>
+
+      <section className="psmc-ui-example__section">
+        <Table
+          aria-label="Projects"
+          sortDescriptor={sort}
+          onSortChange={(next) =>
+            setSort({
+              column: String(next.column),
+              direction: next.direction ?? "ascending",
+            })
+          }
+        >
+          <TableHeader>
+            <Column id="name" isRowHeader>
+              Project
+            </Column>
+            <Column id="status">Status</Column>
+            <Column id="budget" align="end" allowsSorting>
+              Budget
+            </Column>
+          </TableHeader>
+          <TableBody items={sortProjects(sort)}>
+            {(project) => (
+              <Row id={project.id}>
+                <Cell>{project.name}</Cell>
+                <Cell>
+                  <StatusBadge status={project.status}>
+                    {project.statusLabel}
+                  </StatusBadge>
+                </Cell>
+                <Cell align="end">{BUDGET.format(project.budget)}</Cell>
+              </Row>
+            )}
+          </TableBody>
+        </Table>
       </section>
 
       <section className="psmc-ui-example__section">

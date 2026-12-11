@@ -49,8 +49,15 @@ function focus() {
 
 export const Default: Story = {};
 
+// React Aria tracks hover only on a tag that can be selected (or has an action), so the hovered tag is a filter, as
+// in the reference preview. The remove button's hover is the RemoveHover story.
 export const Hover: Story = {
   tags: ["pointer-hover"],
+  args: {
+    label: "Filter by stack",
+    selectionMode: "multiple",
+    onRemove: undefined,
+  },
   play: hover,
 };
 

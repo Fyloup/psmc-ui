@@ -48,6 +48,7 @@ function ColourTable() {
   const rows = colourRows(tokens);
   return (
     <div className="psmc-ui-foundations-panel">
+      {/* biome-ignore lint/correctness/noRestrictedElements: the Foundations pages document the tokens in reference tables, not app data */}
       <table className="psmc-ui-foundations-table">
         <thead className="psmc-ui-text-overline">
           <tr>
@@ -97,6 +98,7 @@ function TypeScaleTable() {
   return (
     <div className="psmc-ui-foundations-section">
       <div className="psmc-ui-foundations-panel">
+        {/* biome-ignore lint/correctness/noRestrictedElements: the Foundations pages document the tokens in reference tables, not app data */}
         <table className="psmc-ui-foundations-table">
           <thead className="psmc-ui-text-overline">
             <tr>
@@ -184,6 +186,7 @@ function sampleFor(family: string, name: string): ReactNode {
 function ValueTable({ family, rows }: { family: string; rows: ValueRow[] }) {
   return (
     <div className="psmc-ui-foundations-panel">
+      {/* biome-ignore lint/correctness/noRestrictedElements: the Foundations pages document the tokens in reference tables, not app data */}
       <table className="psmc-ui-foundations-table">
         <thead className="psmc-ui-text-overline">
           <tr>
@@ -226,6 +229,7 @@ function ReferenceIconTable() {
   const rows = iconRows(iconsReadme);
   return (
     <div className="psmc-ui-foundations-panel">
+      {/* biome-ignore lint/correctness/noRestrictedElements: the Foundations pages document the tokens in reference tables, not app data */}
       <table className="psmc-ui-foundations-table">
         <thead className="psmc-ui-text-overline">
           <tr>
@@ -274,9 +278,17 @@ function IconGalleryGrid() {
   );
 }
 
+// The tokens of the background grid. Listed by name: other tokens share the grid- prefix (the GridList's
+// grid-item-min-width and grid-item-media-ratio) but do not draw the background.
+const BACKGROUND_GRID_TOKENS = new Set([
+  "grid-pitch",
+  "grid-cross",
+  "grid-opacity",
+]);
+
 function GridTokens() {
   const rows = valueFamilies(tokens).flatMap((family) =>
-    family.rows.filter((row) => row.name.startsWith("grid-")),
+    family.rows.filter((row) => BACKGROUND_GRID_TOKENS.has(row.name)),
   );
   return (
     <Section
@@ -312,7 +324,7 @@ export const TypeScale: StoryObj = {
     return (
       <Section
         title="Type scale"
-        intro="The sixteen styles are the psmc-ui-text-<style> classes, generated from the type section of tokens.json."
+        intro="The eighteen styles are the psmc-ui-text-<style> classes, generated from the type section of tokens.json."
       >
         <TypeScaleTable />
       </Section>

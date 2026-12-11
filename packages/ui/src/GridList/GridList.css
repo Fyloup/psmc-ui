@@ -1,0 +1,236 @@
+/* GridList (reference .psmc-gridlist): rows of at least gridrow-min-height on a surface-raised panel, spaced by
+   hairline-gap. The grid layout (reference .psmc-gridlist.is-grid and .psmc-griditem) lays compact cards in
+   grid-item-min-width columns with space-4 gaps. Row states come from React Aria's data attributes. */
+
+.psmc-ui-grid-list-panel {
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--psmc-ui-space-2);
+  background: var(--psmc-ui-surface-raised);
+  border-radius: var(--psmc-ui-radius-lg);
+}
+
+.psmc-ui-grid-list-panel--grid {
+  padding: 0;
+  background: transparent;
+}
+
+.psmc-ui-grid-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--psmc-ui-hairline-gap);
+  margin: 0;
+  padding: 0;
+  outline-offset: 0;
+}
+
+.psmc-ui-grid-list--grid {
+  display: grid;
+  grid-template-columns: repeat(
+      auto-fill,
+      minmax(var(--psmc-ui-grid-item-min-width), 1fr)
+    );
+  gap: var(--psmc-ui-space-4);
+}
+
+/* The row keeps the content-box model, so gridrow-min-height is the content height and the padding adds to it,
+   as in the reference (a 60px content box with 8px padding above and below). */
+.psmc-ui-grid-list-item {
+  display: flex;
+  align-items: center;
+  gap: var(--psmc-ui-space-4);
+  min-height: var(--psmc-ui-gridrow-min-height);
+  padding: var(--psmc-ui-space-2) var(--psmc-ui-space-2) var(--psmc-ui-space-2)
+    var(--psmc-ui-space-4);
+  border-radius: var(--psmc-ui-radius-sm);
+  color: var(--psmc-ui-ink);
+  /* Only React Aria's keyboard focus shows a ring (data-focus-visible below), never the browser outline. */
+  outline: none;
+}
+
+.psmc-ui-grid-list-item[data-hovered] {
+  background: var(--psmc-ui-surface);
+}
+
+.psmc-ui-grid-list-item[data-selected] {
+  background: var(--psmc-ui-brand-soft);
+}
+
+.psmc-ui-grid-list-item[data-focus-visible] {
+  outline: var(--psmc-ui-focus-ring-width) solid var(--psmc-ui-brand-strong);
+  outline-offset: var(--psmc-ui-focus-ring-inset);
+}
+
+.psmc-ui-grid-list-item__media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--psmc-ui-media-sm);
+  height: var(--psmc-ui-media-sm);
+  flex: none;
+  border-radius: var(--psmc-ui-radius-sm);
+  background: var(--psmc-ui-brand-soft);
+  color: var(--psmc-ui-ink);
+}
+
+.psmc-ui-grid-list-item__media > svg {
+  width: var(--psmc-ui-icon-md);
+  height: var(--psmc-ui-icon-md);
+}
+
+.psmc-ui-grid-list-item__body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.psmc-ui-grid-list-item__title {
+  color: var(--psmc-ui-ink);
+  overflow-wrap: anywhere;
+}
+
+.psmc-ui-grid-list-item__description {
+  color: var(--psmc-ui-ink-subtle);
+}
+
+.psmc-ui-grid-list-item__actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--psmc-ui-space-1);
+}
+
+/* Grid layout: each item is a compact card. The media fills the top at grid-item-media-ratio, the checkbox sits
+   on its top corner, and the title and actions share the foot. Listed after the row states so the card states
+   replace them. */
+
+.psmc-ui-grid-list-item--grid {
+  position: relative;
+  box-sizing: border-box;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--psmc-ui-space-3);
+  min-height: 0;
+  padding: var(--psmc-ui-space-4);
+  border: var(--psmc-ui-border-thin) solid transparent;
+  border-radius: var(--psmc-ui-radius-lg);
+  background: var(--psmc-ui-surface-raised);
+}
+
+.psmc-ui-grid-list-item--grid[data-hovered] {
+  background: var(--psmc-ui-surface-raised);
+  border-color: var(--psmc-ui-line-strong);
+}
+
+.psmc-ui-grid-list-item--grid[data-selected] {
+  background: var(--psmc-ui-brand-soft);
+  border-color: var(--psmc-ui-brand-strong);
+}
+
+.psmc-ui-grid-list-item--grid[data-focus-visible] {
+  outline-offset: var(--psmc-ui-focus-ring-offset);
+}
+
+.psmc-ui-grid-list-item--grid[data-disabled] .psmc-ui-grid-list-item__title {
+  color: var(--psmc-ui-ink-subtle);
+}
+
+.psmc-ui-grid-list-item--grid > [role="gridcell"] > .psmc-ui-checkbox {
+  position: absolute;
+  inset-block-start: var(--psmc-ui-space-6);
+  inset-inline-start: var(--psmc-ui-space-6);
+  min-height: 0;
+}
+
+.psmc-ui-grid-list-item--grid
+  > [role="gridcell"]
+  > .psmc-ui-grid-list-item__media {
+  width: auto;
+  height: auto;
+  aspect-ratio: var(--psmc-ui-grid-item-media-ratio);
+  color: var(--psmc-ui-brand-strong);
+}
+
+.psmc-ui-grid-list-item--grid[data-selected]
+  > [role="gridcell"]
+  > .psmc-ui-grid-list-item__media {
+  background: var(--psmc-ui-surface-raised);
+}
+
+.psmc-ui-grid-list-item--grid
+  > [role="gridcell"]
+  > .psmc-ui-grid-list-item__media
+  > svg {
+  width: var(--psmc-ui-icon-xl);
+  height: var(--psmc-ui-icon-xl);
+}
+
+.psmc-ui-grid-list-item__foot {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--psmc-ui-space-2);
+}
+
+/* Drag and drop: the insertion line, shown only while it is the drop target. */
+
+.psmc-ui-drop-indicator {
+  height: var(--psmc-ui-drop-indicator);
+  border-radius: var(--psmc-ui-radius-xs);
+  background: transparent;
+}
+
+.psmc-ui-drop-indicator[data-drop-target] {
+  background: var(--psmc-ui-brand-strong);
+}
+
+/* In the grid layout the indicator leaves the grid flow, so it takes no cell, and the card after the drop position
+   draws a vertical line centred in the gap before it (after it, for a drop after the last card). */
+
+.psmc-ui-grid-list--grid > .psmc-ui-drop-indicator {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.psmc-ui-drop-indicator[data-drop-target]
+  + .psmc-ui-grid-list-item--grid::before,
+.psmc-ui-grid-list-item--grid:has(
+  + .psmc-ui-drop-indicator[data-drop-target]:last-child
+)::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  width: var(--psmc-ui-drop-indicator);
+  border-radius: var(--psmc-ui-radius-pill);
+  background: var(--psmc-ui-brand-strong);
+}
+
+.psmc-ui-drop-indicator[data-drop-target]
+  + .psmc-ui-grid-list-item--grid::before {
+  inset-inline-start: calc(
+    -1 *
+    var(--psmc-ui-space-2) -
+    var(--psmc-ui-border-thin) -
+    var(--psmc-ui-drop-indicator) /
+    2
+  );
+}
+
+.psmc-ui-grid-list-item--grid:has(
+  + .psmc-ui-drop-indicator[data-drop-target]:last-child
+)::after {
+  inset-inline-end: calc(
+    -1 *
+    var(--psmc-ui-space-2) -
+    var(--psmc-ui-border-thin) -
+    var(--psmc-ui-drop-indicator) /
+    2
+  );
+}
+
+.psmc-ui-grid-list-empty {
+  padding: var(--psmc-ui-space-6) var(--psmc-ui-space-3);
+  text-align: center;
+  color: var(--psmc-ui-ink-subtle);
+}

@@ -1,0 +1,119 @@
+/* Tree (reference .psmc-tree): row-height rows, indented by tree-indent per level, spaced by hairline-gap. The
+   chevron turns 90 degrees when the item is expanded. Row states come from React Aria's data attributes. */
+
+.psmc-ui-tree {
+  display: flex;
+  flex-direction: column;
+  gap: var(--psmc-ui-hairline-gap);
+  margin: 0;
+  padding: 0;
+  color: var(--psmc-ui-ink);
+}
+
+.psmc-ui-tree-item {
+  display: flex;
+  align-items: center;
+  gap: var(--psmc-ui-space-2);
+  box-sizing: border-box;
+  height: var(--psmc-ui-row-height);
+  /* The level is 0 for the top rows, so the first level starts at space-2 and each deeper level adds tree-indent. */
+  padding-inline: calc(
+      var(--psmc-ui-space-2) +
+      var(--psmc-ui-tree-level, 0) *
+      var(--psmc-ui-tree-indent)
+    )
+    var(--psmc-ui-space-3);
+  border-radius: var(--psmc-ui-radius-sm);
+  color: var(--psmc-ui-ink);
+  /* Only React Aria's keyboard focus shows a ring (data-focus-visible below), never the browser outline. */
+  outline: none;
+}
+
+.psmc-ui-tree-item[data-hovered] {
+  background: var(--psmc-ui-surface);
+}
+
+.psmc-ui-tree-item[data-selected] {
+  background: var(--psmc-ui-brand-soft);
+}
+
+.psmc-ui-tree-item[data-focus-visible] {
+  outline: var(--psmc-ui-focus-ring-width) solid var(--psmc-ui-brand-strong);
+  outline-offset: var(--psmc-ui-focus-ring-inset);
+}
+
+.psmc-ui-tree-item__toggle {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--psmc-ui-icon-lg);
+  height: var(--psmc-ui-icon-lg);
+  color: var(--psmc-ui-ink-subtle);
+}
+
+.psmc-ui-tree-item__chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+.psmc-ui-tree-item__chevron > svg {
+  width: var(--psmc-ui-icon-sm);
+  height: var(--psmc-ui-icon-sm);
+}
+
+.psmc-ui-tree-item[data-expanded] .psmc-ui-tree-item__chevron {
+  transform: rotate(90deg);
+}
+
+.psmc-ui-tree-item__icon {
+  display: inline-flex;
+  flex: none;
+  color: var(--psmc-ui-ink-subtle);
+}
+
+.psmc-ui-tree-item__icon > svg {
+  width: var(--psmc-ui-icon-md);
+  height: var(--psmc-ui-icon-md);
+}
+
+.psmc-ui-tree-item__title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--psmc-ui-ink);
+}
+
+/* Row actions (tertiary sm IconButtons) are hidden until the row is hovered or has keyboard focus inside it. They are
+   clipped, not removed: the buttons stay in the tab and arrow order, so a keyboard user reaches them and sees them
+   when they take focus (React Aria sets data-focus-visible-within on the row). */
+.psmc-ui-tree-item__actions {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--psmc-ui-space-1);
+  clip-path: inset(50%);
+}
+
+.psmc-ui-tree-item[data-hovered] .psmc-ui-tree-item__actions,
+.psmc-ui-tree-item[data-focus-visible-within] .psmc-ui-tree-item__actions,
+.psmc-ui-tree-item:focus-within .psmc-ui-tree-item__actions {
+  clip-path: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .psmc-ui-tree-item__chevron {
+    transition: none;
+  }
+}

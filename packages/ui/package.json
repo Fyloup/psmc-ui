@@ -68,6 +68,41 @@
       "import": "./dist/Separator/index.js"
     },
     "./separator.css": "./dist/separator.css",
+    "./table": {
+      "types": "./dist/Table/index.d.ts",
+      "import": "./dist/Table/index.js"
+    },
+    "./table.css": "./dist/table.css",
+    "./date-field": {
+      "types": "./dist/DateField/index.d.ts",
+      "import": "./dist/DateField/index.js"
+    },
+    "./date-field.css": "./dist/date-field.css",
+    "./calendar": {
+      "types": "./dist/Calendar/index.d.ts",
+      "import": "./dist/Calendar/index.js"
+    },
+    "./calendar.css": "./dist/calendar.css",
+    "./date-picker": {
+      "types": "./dist/DatePicker/index.d.ts",
+      "import": "./dist/DatePicker/index.js"
+    },
+    "./date-picker.css": "./dist/date-picker.css",
+    "./grid-list": {
+      "types": "./dist/GridList/index.d.ts",
+      "import": "./dist/GridList/index.js"
+    },
+    "./grid-list.css": "./dist/grid-list.css",
+    "./tree": {
+      "types": "./dist/Tree/index.d.ts",
+      "import": "./dist/Tree/index.js"
+    },
+    "./tree.css": "./dist/tree.css",
+    "./status-badge": {
+      "types": "./dist/StatusBadge/index.d.ts",
+      "import": "./dist/StatusBadge/index.js"
+    },
+    "./status-badge.css": "./dist/status-badge.css",
     "./tech-tag": {
       "types": "./dist/TechTag/index.d.ts",
       "import": "./dist/TechTag/index.js"
@@ -206,6 +241,7 @@
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
+    "@internationalized/date": "3.12.4",
     "@storybook/react-vite": "10.6.9",
     "storybook": "10.6.9"
   },

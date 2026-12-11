@@ -4,8 +4,12 @@ import { defineConfig, devices } from "@playwright/test";
 // Baselines are only generated in the pinned Playwright container (tests/visual/docker.sh).
 export default defineConfig({
   testDir: ".",
-  testMatch: /(stories|overlays|forms|actions|status|navigation)\.spec\.ts/,
-  fullyParallel: true,
+  testMatch:
+    /(stories|overlays|forms|actions|status|navigation|collections)\.spec\.ts/,
+  // One worker: with parallel Chromium instances the glyph rasterisation of the same page differed by a few pixels
+  // between runs (design.md P9), so the suite runs in one browser to keep every baseline reproducible.
+  fullyParallel: false,
+  workers: 1,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
   reporter: [
@@ -17,6 +21,16 @@ export default defineConfig({
     baseURL: process.env.STORYBOOK_URL ?? "http://localhost:6006",
     colorScheme: "light",
     reducedMotion: "reduce",
+    // Deterministic text rasterisation: without these flags Chromium's glyph anti-aliasing drifts by about 20 pixels
+    // between runs, above the 10 pixel tolerance below (design.md P9).
+    launchOptions: {
+      args: [
+        "--font-render-hinting=none",
+        "--disable-lcd-text",
+        "--disable-gpu",
+        "--force-color-profile=srgb",
+      ],
+    },
   },
   expect: {
     toHaveScreenshot: {

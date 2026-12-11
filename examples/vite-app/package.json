@@ -11,6 +11,7 @@
   "dependencies": {
     "@fyloup/psmc-icons": "0.1.0",
     "@fyloup/psmc-ui": "0.2.0",
+    "@internationalized/date": "3.12.4",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },

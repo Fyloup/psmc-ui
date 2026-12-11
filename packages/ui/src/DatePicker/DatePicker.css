@@ -1,0 +1,52 @@
+@import "../shared/field/field.css";
+@import "../DateField/DateField.css";
+
+/* DatePicker and DateRangePicker (reference .psmc-datefield with the calendar button). The control is the DateField
+   control with a 36px field button at its end. It takes the brand-strong border while the popover is open. The popover
+   is a floating surface with space-4 padding, aligned to the start of the field (design.md P4). */
+
+.psmc-ui-date-picker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--psmc-ui-space-2);
+  box-sizing: border-box;
+  width: var(--psmc-ui-field-width);
+  max-width: 100%;
+}
+
+.psmc-ui-date-picker__control {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  font-variant-numeric: tabular-nums;
+  cursor: text;
+}
+
+.psmc-ui-date-picker__control--open {
+  border-color: var(--psmc-ui-brand-strong);
+}
+
+.psmc-ui-date-picker__input {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+
+.psmc-ui-date-picker__separator {
+  padding: 0 var(--psmc-ui-space-2);
+  color: var(--psmc-ui-ink-subtle);
+}
+
+.psmc-ui-date-picker__control > .psmc-ui-field-button {
+  margin-inline-start: auto;
+}
+
+.psmc-ui-date-picker__popover {
+  box-sizing: border-box;
+  padding: var(--psmc-ui-space-4);
+}
+
+.psmc-ui-date-picker__dialog {
+  outline: none;
+}

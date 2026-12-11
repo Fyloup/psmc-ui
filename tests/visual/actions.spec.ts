@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures.ts";
 
 // Actions behaviour that needs a real layout engine (openspec task 2.2): the vertical Separator inside a
 // Toolbar is the 24px separator-vertical token high, and it sits centred in the toolbar pill.
