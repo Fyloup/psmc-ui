@@ -29,7 +29,7 @@ The config SHALL report an error when app code imports `react-aria-components`, 
 - **THEN** Biome reports an error naming the psmc-ui alternative
 
 ### Requirement: Raw native controls flagged
-The config SHALL report raw `<button>`, `<dialog>`, `<select>`, `<progress>`, `<meter>`, `<details>`, `<input type="checkbox">`, `<input type="radio">`, `<input type="range">`, `<input type="date">`, `<input type="search">`, `<input type="number">`, `<input type="file">` and any element with `role="dialog"` in JSX. Each message SHALL name the PSMC component to use instead. Other inputs, such as `<input type="hidden">`, SHALL stay allowed.
+The config SHALL report, in JSX, raw `<button>`, `<dialog>`, `<select>`, `<progress>`, `<meter>`, `<details>` and `<table>`, any `<input>` of type checkbox, radio, range, date, time, datetime-local, month, week, search, number or file, and any element with `role="dialog"`. Each message SHALL name the PSMC component to use instead. Other inputs, such as `type="hidden"`, SHALL stay allowed.
 
 #### Scenario: Raw button
 - **WHEN** app JSX contains `<button onClick={save}>Save</button>`
@@ -46,6 +46,10 @@ The config SHALL report raw `<button>`, `<dialog>`, `<select>`, `<progress>`, `<
 #### Scenario: Phase 2 replacements named
 - **WHEN** app JSX contains `<input type="search" />`, `<input type="number" />`, `<input type="file" />`, `<progress />`, `<meter />` or `<details>`
 - **THEN** Biome reports, respectively, `SearchField`, `NumberField`, `FileTrigger` or `DropZone`, `ProgressBar`, `Meter` and `Disclosure` from psmc-ui
+
+#### Scenario: Phase 3a replacements named
+- **WHEN** app JSX contains `<table>`, `<input type="time" />`, `<input type="datetime-local" />`, `<input type="month" />` or `<input type="week" />`
+- **THEN** Biome reports `Table` for the table, `TimeField` for the time input, and `DateField` or `DatePicker` for the other inputs
 
 ### Requirement: Colour literals and shadows rejected in CSS
 The config SHALL report CSS hex colours (Biome's built-in `noHexColors`), the colour functions `rgb()`, `hsl()`, `hwb()`, `lab()`, `lch()`, `oklab()`, `oklch()` and `color()`, named colours other than `transparent` and `currentColor`, and any `box-shadow` or `drop-shadow` declaration. Messages SHALL point to `--psmc-ui-` colour tokens and to 1px borders for elevation.

@@ -28,7 +28,7 @@ Every story SHALL render on the `psmc-ui-grid-bg` background by default. A story
 - **THEN** the a11y panel shows the violation, and no build or test fails because of the story
 
 ### Requirement: Stories cover every reference state
-Each component SHALL have stories covering every variant, size and state shown in its `design/psmc/components/<Name>/preview.html` (for example default, hover, focus, disabled, pending, invalid, selected, indeterminate, open, expanded, drop target). Hover and focus SHALL be produced by real interaction in the story, not by faking state attributes.
+Each component SHALL have stories covering every variant, size and state shown in its `design/psmc/components/<Name>/preview.html` (for example default, hover, focus, disabled, pending, invalid, selected, indeterminate, open, expanded, drop target, sorted, range). Hover and focus SHALL be produced by real interaction in the story, not by faking state attributes.
 
 #### Scenario: Button states
 - **WHEN** the Button stories are listed
@@ -45,6 +45,10 @@ Each component SHALL have stories covering every variant, size and state shown i
 #### Scenario: Drop target story
 - **WHEN** the DropZone drop-target story finishes loading
 - **THEN** React Aria has set `data-drop-target` because a drag over the zone was performed
+
+#### Scenario: Calendar stories with a fixed date
+- **WHEN** the Calendar, DatePicker and DateRangePicker stories are captured
+- **THEN** they show a fixed month and mark "today" through a fixed date, so the screenshot never depends on the day it runs
 
 ### Requirement: Foundations section
 Storybook SHALL contain a Foundations section that renders, from `tokens.json` and the icons package at build time, the colour tokens per theme with usage notes, the type scale, every other token family (spacing, radius, size, stroke, opacity), the grid background, and the PSMC reference icons with their Lucide component names.
